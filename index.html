@@ -2905,12 +2905,12 @@ function bindBudgetUI() {
    in this page or on GitHub). Read-only: it shows the values Excel last saved. Sections are found by their
    labels, so added rows don't break anything. Downloaded only when the file has changed.
    ===================================================================== */
-const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 17;   // bump PD_V when parsePD changes, so saved copies are re-read
+const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 18;   // bump PD_V when parsePD changes, so saved copies are re-read
 const P = { data: null, eTag: '', saved: '', checked: 0, root: null, busy: false, prop: 'overview', sched: 'next', q: '', rtype: '', rall: false, ill: 0, inv: 'usd', hold: '', pstk: '', pfnd: '', acOwner: '', acClass: '', acZero: false, acSort: { k: 'Peso Value', d: -1 }, open: {} };
 // Always owner only, whatever config.js says; family members never receive these sheets
 const OWNER_TABS = ['nwp'];
 const pdAllowed = tab => { const c = CFG.personalFile; return !!c && (OWNER || !(c.ownerOnly || OWNER_TABS.includes(tab) || (c.ownerOnlyTabs || []).includes(tab))) && filesAllowed(); };
-const pdSheets = () => ['real', 'shr', 'upt', 'ser', 'car', 'ins', 'rwd', 'usd', 'php', 'sgd', 'accounts', 'sndk', ...(OWNER ? OWNER_TABS : [])];
+const pdSheets = () => ['real', 'shr', 'upt', 'ser', 'car', 'ins', 'rwd', 'usd', 'php', 'sgd', 'accounts', 'sndk', 'pagibig', ...(OWNER ? OWNER_TABS : [])];
 const dayLabel = n => (typeof n === 'number' ? serialDate(n).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
 const php = (n, dp = 0) => '₱' + money(n, dp);
 const rm = (n, dp = 0) => 'RM ' + money(n, dp);
@@ -3139,7 +3139,7 @@ function parsePD(wb) {
     car: { vehicles: pdTable(car, iV, 0, 13), loan, schedule: iNo >= 0 ? pdTable(car, iL, iNo, 7) : null },
     ins: { policies: pdTable(ins, iPol, 0, 11), payments: pdTable(ins, iPay, 0, 4), ills },
     rwd: pdTable(rw, iW, 0, 12), inv: parseInv(wb), acct: parseAccounts(wb),
-    sndk: pdTry(parseSndk, wb), ...(OWNER ? { nwp: pdTry(parseNwp, wb) } : {}) };
+    sndk: pdTry(parseSndk, wb), pagibig: pdTry(parsePagIbig, wb), ...(OWNER ? { nwp: pdTry(parseNwp, wb) } : {}) };
 }
 
 async function loadPD(force = false) {
@@ -3517,9 +3517,38 @@ function phFunds() {
   const isMp2 = r => /\bMP2\b/i.test(r.Institution || ''), isRet = r => !isMp2(r) && /^(Pag[- ]?ibig|SSS)\b/i.test(r.Institution || '') && /retire|mandatory|regular/i.test(r['Account Type'] || '');
   return { mp2: A.filter(isMp2).filter(r => Math.abs(r['Current Amount']) >= 0.5), ret: A.filter(isRet).filter(r => Math.abs(r['Current Amount']) >= 0.5) };
 }
+// pagibig sheet, PagIbig table: contributions and dividends per Pag-IBIG account, from the Virtual Pag-IBIG app.
+// Family members get only the dashboard owner's rows, as with the Accounts sheet.
+function parsePagIbig(wb) {
+  if (!wb.Sheets.pagibig) return null;
+  const t = pdLoose(pdGrid(wb, 'pagibig'), null, 'Account Owner'), mine = CFG.personalFile.accountsOwner;
+  const keep = ['Account Owner', 'Program', 'Status', 'Initial Remittance', 'Last Remittance', 'No. of Contributions', 'Employee Share', 'Employer Share', 'Total Contributions', 'Total Dividends', 'Total Savings', 'As Of'];
+  const rows = t.rows.filter(r => OWNER || r['Account Owner'] === mine).map(r => Object.fromEntries(keep.map(k => [k, r[k]])));
+  return rows.length ? { rows } : null;
+}
+// Contributions and dividends earned on each Pag-IBIG account
+function phPagIbig() {
+  const t = P.data.pagibig;
+  if (!t || !t.rows.length) return '';
+  const mine = CFG.personalFile.accountsOwner, n = v => +v || 0;
+  const rows = [...t.rows].sort((a, b) => (a['Account Owner'] === mine ? 0 : 1) - (b['Account Owner'] === mine ? 0 : 1) || String(a.Program).localeCompare(String(b.Program)))
+    .map(r => ({ ...r, Earned: n(r['Total Contributions']) ? n(r['Total Dividends']) / n(r['Total Contributions']) : null }));
+  const sum = k => rows.reduce((x, r) => x + n(r[k]), 0), c = sum('Total Contributions'), dv = sum('Total Dividends');
+  const asOf = rows.map(r => r['As Of']).filter(v => typeof v === 'number').sort((a, b) => b - a)[0];
+  const many = new Set(rows.map(r => r['Account Owner'])).size > 1;
+  return `<h3 class="nw-h" style="margin-top:16px">Pag-IBIG Contributions and Dividends</h3>
+    <div class="b-kpis sn-pay">
+      ${kpi('Total Contributions', phpFmt(c), `${fmtN(sum('No. of Contributions'))} payments`)}
+      ${kpi('Dividends Earned', phpFmt(dv), c ? `${(dv / c * 100).toFixed(1)}% on top of contributions` : '')}
+      ${kpi('Total Savings', phpFmt(sum('Total Savings')), asOf ? 'As of ' + dayLabel(asOf) : '')}
+    </div>
+    ${invTable({ rows, total: { Program: 'Total', 'No. of Contributions': sum('No. of Contributions'), 'Total Contributions': c, 'Total Dividends': dv, 'Total Savings': sum('Total Savings'), Earned: c ? dv / c : null } },
+      [['Program', 'text', { label: 'Account' }], ...(many ? [['Account Owner', 'text', { label: 'Owner' }]] : []), ['Initial Remittance', 'date', { label: 'Since', hide: 1 }], ['Last Remittance', 'date', { label: 'Last Paid', hide: 1 }], ['No. of Contributions', 'qty', { label: 'Payments', hide: 1 }], ['Total Contributions', 'money', { label: 'Contributed' }], ['Total Dividends', 'money', { label: 'Dividends' }], ['Earned', 'pct', { label: 'Dividends / Contributed', hide: 1 }], ['Total Savings', 'money', { label: 'Savings' }]], phpFmt)}
+    <div class="nw-yn">From the Virtual Pag-IBIG app, entered in the pagibig sheet. Regular Savings counts your share and your employer's.</div>`;
+}
 function phRetire() {
   const mine = CFG.personalFile.accountsOwner, { mp2, ret } = phFunds();
-  if (!mp2.length && !ret.length) return '';
+  if (!mp2.length && !ret.length) return phPagIbig() ? `<div class="b-card"><h3>Pag-IBIG MP2 and Retirement</h3>${phPagIbig()}</div>` : '';
   const sum = list => list.reduce((x, r) => x + (r['Current Amount'] || 0), 0);
   const mineMp2 = mp2.filter(r => r['Account Owner'] === mine), others = mp2.filter(r => r['Account Owner'] !== mine);
   const total = sum(mp2), rate = (mp2[0] || {})['Net Return'] ?? (mp2[0] || {})['Gross Return'];
@@ -3546,6 +3575,7 @@ function phRetire() {
     </div>
     ${mp2.length ? invTable({ rows, total: { Account: 'Total', Balance: total, 'A Year': rows.reduce((x, r) => x + r['A Year'], 0) } }, cols, phpFmt) : ''}
     ${ret.length ? `<h3 class="nw-h" style="margin-top:16px">Retirement Funds</h3>${invTable({ rows: retRows }, [['Fund', 'text'], ['Type', 'text', { hide: 1 }], ...(retRows.some(r => r.Owner !== mine) ? [['Owner', 'text']] : []), ['Balance', 'money'], ['Dividend', 'pct', { hide: 1 }]], phpFmt)}` : ''}
+    ${phPagIbig()}
     ${plan}
   </div>`;
 }
