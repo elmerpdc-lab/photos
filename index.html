@@ -1801,13 +1801,33 @@ new IntersectionObserver(e => { if (e[0].isIntersecting) renderMore(); }, { root
    ===================================================================== */
 const LB = { list: [], i: 0, seq: 0 };
 
+// Phones: the back gesture (edge swipe) closes an open photo or file instead of leaving the site.
+// Opening one adds a history step; closing it with the on-screen controls removes that step again.
+// While that step is being removed, any URL the page sets (filters, tabs) is kept and restored.
+const OVL = { on: false, skip: false, url: null };
+const _replaceState = history.replaceState.bind(history);
+history.replaceState = (s, t, u) => { if (OVL.skip && u) OVL.url = u; _replaceState(OVL.on ? { ovl: 1 } : s, t, u); };
+function ovlOpen() { if (OVL.on) return; OVL.on = true; history.pushState({ ovl: 1 }, '', location.href); }
+function ovlClose() { if (!OVL.on) return; OVL.on = false; OVL.skip = true; OVL.url = null; history.back(); }
+window.addEventListener('popstate', () => {
+  if (OVL.skip) { OVL.skip = false; if (OVL.url) { _replaceState(null, '', OVL.url); OVL.url = null; } return; }
+  if (!OVL.on) return;
+  OVL.on = false;
+  if (!$('#lb').hidden) { closeLightbox(); if (!$('#fPanel').hidden) ovlOpen(); }
+  else if (!$('#fPanel').hidden) fpClose();
+});
+function fpHide() { $('#fPanel').hidden = true; ovlClose(); }
+function fpClose() { fpHide(); F.open = null; $$('#fRows .frow.on').forEach(r => r.classList.remove('on')); }
+
 function openLightbox(list, i) {
   LB.list = list; LB.i = i;
   $('#lb').hidden = false;
   document.body.style.overflow = 'hidden';
+  ovlOpen();
   showLightbox();
 }
 function closeLightbox() {
+  ovlClose();
   $('#lb').hidden = true;
   document.body.style.overflow = '';
   const v = $('#lbVid'); v.onerror = v.onloadedmetadata = null; v.pause(); v.removeAttribute('src'); v.load();
@@ -2555,7 +2575,7 @@ function setTab(tab) {
   $('#budgetLayout').hidden = tab !== 'budget';
   $('#pdLayout').hidden = !PD_TABS.includes(tab);
   document.querySelector('label.search').style.visibility = ['props', 'sndk', 'nwp'].includes(tab) ? 'hidden' : '';   // these tabs have nothing to search
-  $('#fPanel').hidden = true;
+  fpHide();
   toggleDrawer(false);
   if (tab !== 'photos') {
     selectMode = false; S.review = false; SEL.clear(); $('#selbar').hidden = true; document.body.classList.remove('selecting');
@@ -4498,7 +4518,7 @@ function openFile(it) {
   F.open = it.id;
   $$('#fRows .frow').forEach(r => r.classList.toggle('on', r.dataset.fid === it.id));
   const panel = $('#fPanel'), pv = $('#fpPreview');
-  panel.hidden = false;
+  panel.hidden = false; ovlOpen();
   $('#fpName').textContent = it.name;
   const t = FTYPES.find(x => x.key === it.type) || OTHER;
   $('#fpMeta').innerHTML = [
@@ -4561,17 +4581,17 @@ function bindFilesUI() {
       return;
     }
     const d = e.target.closest('[data-fdir]');
-    if (d) { F.folder = d.dataset.fdir; $('#fPanel').hidden = true; renderFiles(); scrollTo(0, 0); return; }
+    if (d) { F.folder = d.dataset.fdir; fpHide(); renderFiles(); scrollTo(0, 0); return; }
     const r = e.target.closest('[data-fid]'); if (r) openFile(F.byId.get(r.dataset.fid));
   });
   $('#fTitle').addEventListener('click', e => {
     const c = e.target.closest('[data-fcrumb]'); if (!c) return;
     F.folder = c.dataset.fcrumb; renderFiles(); scrollTo(0, 0);
   });
-  $('#fClose').onclick = () => { $('#fPanel').hidden = true; F.open = null; $$('#fRows .frow.on').forEach(r => r.classList.remove('on')); };
+  $('#fClose').onclick = fpClose;
   $('#fpMeta').addEventListener('click', e => {
     const b = e.target.closest('[data-fgoto]'); if (!b) return;
-    F.folder = b.dataset.fgoto; F.q = ''; F.deep = null; $('#q').value = ''; $('#fPanel').hidden = true; renderFiles(); scrollTo(0, 0);
+    F.folder = b.dataset.fgoto; F.q = ''; F.deep = null; $('#q').value = ''; fpHide(); renderFiles(); scrollTo(0, 0);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#fPanel').hidden) $('#fClose').click(); });
 }
