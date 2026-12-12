@@ -3416,6 +3416,23 @@ function renderIns() {
   const soon = [...t.rows].filter(r => typeof r[c('Next Payment')] === 'number').sort((a, b) => a[c('Next Payment')] - b[c('Next Payment')]);
   const nextDate = soon.length ? soon[0][c('Next Payment')] : null, nextDue = soon.filter(r => r[c('Next Payment')] === nextDate);
   const pays = P.data.ins.payments, ills = P.data.ins.ills, ill = ills[P.ill] || ills[0];
+  // Special paid-up bonus: from the policy's illustration (its "Special Paid-up Bonus" column), the latest amount
+  // up to the policy years paid so far, so the actual figures typed in from Sun Life's notices show here.
+  const bonusOf = r => {
+    const who = String(r[c('Insured')]), prov = String(r[c('Povider')] || '');
+    const x = ills.find(s => s.title.startsWith(who) && s.title.includes(prov));
+    if (!x) return '';
+    const h = x.table.head, iy = h.indexOf('Policy Year'), ib = h.findIndex(s => /special paid-up bonus/i.test(String(s)));
+    if (iy < 0 || ib < 0) return '';
+    const paid = pays.rows.filter(p => String(p[1]) === String(r[c('Policy No.')])).length;
+    let v = 0;
+    for (const row of x.table.rows) if (+row[iy] <= paid && +row[ib] > 0) v = +row[ib];
+    return v || '';
+  };
+  const bon = t.rows.map(bonusOf), showB = bon.some(v => v > 0), iB = c('Cash Surrender Value') + 1;
+  const addB = (a, v) => showB && iB > 0 ? [...a.slice(0, iB), v, ...a.slice(iB)] : a;
+  const polTable = { head: addB(t.head.map(h => h.replace('Povider', 'Provider')), 'Special Paid-Up Bonus'), rows: list.map(r => addB(r, bon[t.rows.indexOf(r)])),
+    total: q || P.insWho || !t.total ? null : addB(t.total, bon.reduce((a, v) => a + (+v || 0), 0)) };
   return `
     <div class="b-kpis">
       ${kpi('Total face amount', php(t.total ? t.total[c('Face Amount')] : 0), `${fmtN(t.rows.length)} policies`)}
@@ -3424,7 +3441,7 @@ function renderIns() {
       ${kpi('Paid so far', php(pays.total ? pays.total[2] : 0, 2))}
     </div>
     ${insCharts(t, c)}
-    <div class="b-card"><h3>Policies${P.insWho ? `: ${esc(String(P.insWho))} <button class="b-local" data-pins="">Show all</button>` : ''}</h3>${pdTableHTML({ head: t.head.map(h => h.replace('Povider', 'Provider')), rows: list, total: q || P.insWho ? null : t.total }, php)}</div>
+    <div class="b-card"><h3>Policies${P.insWho ? `: ${esc(String(P.insWho))} <button class="b-local" data-pins="">Show all</button>` : ''}</h3>${pdTableHTML(polTable, php)}</div>
     <div class="b-card"><h3>Payments made</h3>${pdTableHTML(pays, php)}</div>
     ${ill ? `<details class="b-card"${P.illOpen ? ' open' : ''}><summary>Policy illustrations (projections)</summary>
       <div class="b-months">${ills.map((x, i) => `<button data-pill="${i}" class="${x === ill ? 'on' : ''}">${esc(x.title.split('—')[0].trim())}</button>`).join('')}</div>${pdTableHTML(ill.table, php)}</details>` : ''}`;
