@@ -7,14 +7,15 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='7' width='26' height='19' rx='4' fill='%23c2562b'/><circle cx='16' cy='16.5' r='5.5' fill='%23fff'/><rect x='10' y='4' width='12' height='5' rx='2' fill='%23c2562b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Always fetch the latest settings (browsers otherwise reuse an old config.js for a while after an update) -->
 <script>document.write('<script src="config.js?v=' + Date.now() + '"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.30.0/lib/msal-browser.min.js"></script>
+<script>try { const t = JSON.parse(localStorage.getItem('fp.theme')); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
 :root {
-  --bg: #f6f4f0; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665e; --line: #e4dfd6;
-  --chip: #efebe4; --accent: #b24d24; --accent-soft: #f5e3d9; --accent-ink: #ffffff;
+  --bg: #f4f1ec; --panel: #ffffff; --ink: #1d1b18; --muted: #736d64; --line: #e7e2da;
+  --chip: #f0ece5; --accent: #b24d24; --accent-soft: #f7e6dc; --accent-ink: #ffffff;
   --tile-bg: #e8e3da; --shadow: 0 1px 2px rgba(30,20,10,.06), 0 4px 16px rgba(30,20,10,.06);
   --tile: 180px; --radius: 10px;
   color-scheme: light;
@@ -440,6 +441,481 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
   .lb-nav { width: 40px; height: 40px; }
   .lb-prev { left: 6px; } .lb-next { right: 6px; }
 }
+/* ---------- v2 Home ---------- */
+:root { --h-good: #1f8a5b; --h-good-bg: #e3f3ea; --h-good-ink: #17603f; --h-warn: #c77d00; --h-warn-bg: #fbefd6; --h-warn-ink: #7a4d00;
+  --h-bad: #c0392b; --h-bad-bg: #fbe3df; --h-bad-ink: #8f2a1f; --h-info-bg: #e6eefb; --h-info-ink: #1f4f99; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --h-good: #3fb37f; --h-good-bg: #173a2a; --h-good-ink: #8fe0b8; --h-warn: #e0a030; --h-warn-bg: #3d2e12; --h-warn-ink: #f2c879;
+  --h-bad: #e5605a; --h-bad-bg: #3f1d1a; --h-bad-ink: #f4a29c; --h-info-bg: #1a2a44; --h-info-ink: #9cc0f5; } }
+:root[data-theme="dark"] { --h-good: #3fb37f; --h-good-bg: #173a2a; --h-good-ink: #8fe0b8; --h-warn: #e0a030; --h-warn-bg: #3d2e12; --h-warn-ink: #f2c879;
+  --h-bad: #e5605a; --h-bad-bg: #3f1d1a; --h-bad-ink: #f4a29c; --h-info-bg: #1a2a44; --h-info-ink: #9cc0f5; }
+#homeLayout { max-width: 1240px; margin: 0 auto; padding: 22px 20px 64px; }
+.h-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.h-hero h2 { font: 600 30px/1.15 Fraunces, Georgia, serif; margin: 0; letter-spacing: -.01em; }
+.h-today { color: var(--muted); margin: 4px 0 0; }
+.h-sync { display: flex; flex-wrap: wrap; gap: 6px; }
+.h-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; color: var(--muted); }
+.h-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--h-good); flex: none; }
+.h-chip.old i { background: var(--h-warn); }
+.h-alerts { display: grid; gap: 8px; margin-bottom: 16px; }
+.h-alert { display: flex; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--h-warn); box-shadow: var(--shadow); }
+.h-alert.bad { border-left-color: var(--h-bad); } .h-alert.good { border-left-color: var(--h-good); }
+.h-alert .ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--h-warn-bg); color: var(--h-warn-ink); font-weight: 700; font-size: 13px; }
+.h-alert.bad .ic { background: var(--h-bad-bg); color: var(--h-bad-ink); } .h-alert.good .ic { background: var(--h-good-bg); color: var(--h-good-ink); }
+.h-alert b { font-weight: 600; } .h-alert span { color: var(--muted); }
+.h-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.h-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 16px 18px; min-width: 0; }
+button.h-card { text-align: left; width: 100%; display: block; }
+button.h-card:hover, .h-go:hover { border-color: var(--muted); }
+.h-kpi .lbl { font-size: 12.5px; color: var(--muted); font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.h-kpi .val { font: 600 26px/1.2 Fraunces, Georgia, serif; margin: 8px 0 2px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-kpi .sub { font-size: 12.5px; color: var(--muted); }
+.h-bar { position: relative; height: 6px; background: var(--chip); border-radius: 99px; margin-top: 10px; }
+.h-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; max-width: 100%; }
+.h-bar > i.warn { background: var(--h-warn); } .h-bar > i.good { background: var(--h-good); }
+.h-bar > b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--ink); border-radius: 1px; opacity: .55; }
+.h-pill { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; background: var(--chip); color: var(--muted); }
+.h-pill.good { background: var(--h-good-bg); color: var(--h-good-ink); } .h-pill.warn { background: var(--h-warn-bg); color: var(--h-warn-ink); }
+.h-pill.bad { background: var(--h-bad-bg); color: var(--h-bad-ink); } .h-pill.info { background: var(--h-info-bg); color: var(--h-info-ink); }
+.h-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.h-col { display: grid; gap: 14px; min-width: 0; }
+.h-card h3 { font: 600 17px/1.3 Fraunces, Georgia, serif; margin: 0; }
+.h-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.h-head p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.h-link { background: none; border: 0; color: var(--accent); font-weight: 500; font-size: 13px; padding: 0; white-space: nowrap; }
+.h-link:hover { text-decoration: underline; }
+.h-list { display: grid; }
+.h-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.h-row:first-child { border-top: 0; }
+.h-cal { width: 44px; text-align: center; border-radius: 10px; background: var(--chip); padding: 4px 0 5px; line-height: 1.1; }
+.h-cal small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.h-cal b { font: 600 18px/1.1 Fraunces, Georgia, serif; }
+.h-cal.soon { background: var(--accent-soft); } .h-cal.soon small { color: var(--accent); }
+.h-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); color: var(--muted); flex: none; }
+.h-ic.ins { background: var(--h-info-bg); color: var(--h-info-ink); } .h-ic.prop { background: var(--accent-soft); color: var(--accent); }
+.h-ic.pay { background: var(--h-good-bg); color: var(--h-good-ink); } .h-ic.car { background: var(--h-warn-bg); color: var(--h-warn-ink); }
+.h-t { min-width: 0; } .h-t b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-t span { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.h-amt span { display: block; margin-top: 3px; } .h-amt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.h-amt.in { color: var(--h-good-ink); }
+.h-cats { display: grid; gap: 11px; }
+.h-cat .top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.h-cat .top span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.h-cat .h-bar { margin-top: 6px; }
+.h-prog { display: grid; gap: 14px; }
+.h-prog .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.h-prog .top b { font-weight: 600; } .h-prog .top span { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.h-prog .note { color: var(--muted); font-size: 12.5px; margin-top: 5px; }
+.h-otd { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.h-otd .tile { flex: 0 0 132px; height: 132px; }
+.h-empty { color: var(--muted); font-size: 13px; padding: 6px 0; }
+.h-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 12px; }
+.h-legend i { display: inline-block; width: 10px; height: 6px; border-radius: 3px; background: var(--accent); margin-right: 5px; vertical-align: middle; }
+.h-legend i.mk { width: 2px; height: 11px; background: var(--ink); opacity: .55; }
+@media (max-width: 1180px) { .h-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  #homeLayout { padding: 16px 12px 48px; } .h-hero h2 { font-size: 25px; } .h-kpis { gap: 10px; }
+  .h-card { padding: 14px; } .h-kpi .val { font-size: 21px; } .h-row { gap: 10px; } .h-otd .tile { flex-basis: 108px; height: 108px; }
+}
+.h-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; align-items: start; }
+.h-sub { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 4px 0 8px; font-size: 13px; }
+.h-sub b { font-weight: 600; } .h-sub span { color: var(--muted); font-size: 12.5px; }
+.h-otd + .h-sub { margin-top: 14px; }
+button.h-row, button.h-pr { background: none; border: 0; border-top: 1px solid var(--line); text-align: left; width: 100%; color: inherit; font: inherit; border-radius: 0; }
+button.h-row:first-child { border-top: 0; }
+button.h-row:hover .h-t b, button.h-pr:hover b { color: var(--accent); }
+button.h-pr { border-top: 0; padding: 0; }
+#hStatus .h-prog { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px 28px; }
+#hStatus { margin-top: 14px; }
+@media (max-width: 1180px) { .h-top { grid-template-columns: minmax(0, 1fr); } }
+/* ---------- v2 shell: dark sidebar, slim top bar, bottom bar on phones (from the mockup) ---------- */
+:root { --rail: #1f1c19; --rail-2: #2b2723; --rail-ink: #d8d1c7; --rail-muted: #8f877c; --rail-w: 248px; }
+:root[data-theme="dark"] { --rail: #0d0c0b; --rail-2: #1d1b18; --rail-muted: #8a8378; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #0d0c0b; --rail-2: #1d1b18; --rail-muted: #8a8378; } }
+#app { padding-left: var(--rail-w); }
+.rail { position: fixed; top: 0; left: 0; bottom: 0; width: var(--rail-w); z-index: 25; background: var(--rail); color: var(--rail-ink); padding: 22px 14px 16px; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: thin; }
+.rbrand { display: flex; align-items: center; gap: 10px; font: 600 17.5px/1 Fraunces, Georgia, serif; white-space: nowrap; padding: 2px 10px 10px; color: #fff; }
+.rbrand i { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; flex: none; }
+.railnav { display: flex; flex-direction: column; gap: 2px; }
+.railnav[hidden] { display: none; }
+.navlabel { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--rail-muted); padding: 16px 12px 6px; }
+.railnav button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 12px; border: 0; background: none; border-radius: 9px; color: var(--rail-ink); text-align: left; font-size: 13.5px; position: relative; }
+.railnav button svg { flex: none; opacity: .8; }
+.railnav button:hover { background: var(--rail-2); color: #fff; }
+.railnav button.on { background: var(--rail-2); color: #fff; font-weight: 600; }
+.railnav button.on::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--accent); }
+.railnav button[hidden], .navlabel[hidden] { display: none; }
+.rail-foot { margin-top: auto; border-top: 1px solid var(--rail-2); padding: 14px 6px 0; display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+.rail-foot .avatar { width: 32px; height: 32px; flex: none; }
+.rf-t { min-width: 0; flex: 1; }
+.rf-t b { display: block; color: #fff; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-t small { display: block; color: var(--rail-muted); font-size: 11px; }
+.rail-foot #btnSignOut { display: inline-block; border: 1px solid var(--rail-2); background: none; color: var(--rail-ink); border-radius: 99px; padding: 4px 10px; font-size: 12px; white-space: nowrap; }
+.rail-foot #btnSignOut:hover { background: var(--rail-2); color: #fff; }
+.topbar { border-bottom: 0; }
+header.top { padding: 14px 28px; gap: 12px; }
+.crumb { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.crumb b { color: var(--ink); font-weight: 600; }
+.search { max-width: 440px; margin: 0 0 0 auto; }
+.iconbtn { width: 36px; height: 36px; }
+.bottomnav, .railscrim { display: none; }
+/* Home in the mockup's card style */
+#homeLayout { padding: 6px 28px 64px; max-width: 1320px; margin: 0; }
+.h-hero { margin: 6px 0 22px; }
+.h-hero h2 { font-size: 28px; }
+.h-chip { background: none; border: 0; box-shadow: none; padding: 0 0 0 12px; font-size: 12px; }
+.h-card { border-radius: 14px; padding: 18px 20px; }
+.h-card h3 { font: 650 14.5px/1.3 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.h-head { margin-bottom: 14px; align-items: flex-start; }
+.h-head p { font-size: 12px; margin-top: 3px; }
+.h-link { font-weight: 600; font-size: 12.5px; }
+.h-ic { border-radius: 10px; width: 36px; height: 36px; }
+.h-t b { font-size: 13px; } .h-t span { font-size: 11.5px; } .h-amt { font-size: 13px; }
+.h-otd { gap: 10px; }
+.h-otd .tile { flex: 0 0 168px; height: 126px; border-radius: 11px; overflow: hidden; }
+.h-alert { border-radius: 14px; }
+@media (max-width: 860px) {
+  #app { padding-left: 0; }
+  .rail { transform: translateX(-100%); transition: transform .2s; z-index: 32; width: min(280px, 84vw); }
+  .rail.open { transform: none; box-shadow: 8px 0 30px rgba(0,0,0,.35); }
+  .railscrim:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 31; background: rgba(0,0,0,.45); }
+  header.top { padding: 10px 12px; }
+  .cr-root { display: none; }
+  .crumb b { font: 600 19px/1.2 Fraunces, Georgia, serif; }
+  #homeLayout .h-hero h2 { font-size: 22px; }
+  .search { max-width: none; margin: 0; }
+  .bottomnav:not([hidden]) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; inset: auto 0 0 0; z-index: 28; background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .bottomnav button { border: 0; background: none; display: grid; justify-items: center; gap: 3px; font-size: 10.5px; color: var(--muted); padding: 4px 0; border-radius: 10px; }
+  .bottomnav button.on { color: var(--accent); font-weight: 600; }
+  .bottomnav button[hidden] { display: none; }
+  body.has-bn { padding-bottom: 64px; }
+  body.has-bn .banner { bottom: 80px; } body.has-bn .selbar { bottom: 78px; }
+  #homeLayout { padding: 4px 12px 32px; }
+  .h-hero h2 { font-size: 23px; } .h-card { padding: 15px; } .h-chip { padding: 0 12px 0 0; }
+  .h-otd .tile { flex-basis: 136px; height: 102px; }
+}
+.h-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+.h-files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 22px; align-items: start; }
+.h-pins { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 18px; }
+.h-pg { display: grid; align-content: start; }
+.h-pg-l { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 6px 0 4px; }
+button.h-pin { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: center; padding: 7px 8px; margin: 0 -8px; background: none; border: 0; border-radius: 10px; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+button.h-pin:hover { background: var(--chip); }
+button.h-pin:hover b { color: var(--accent); }
+.h-pin-ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .02em; color: #fff; background: var(--c); }
+.h-pin-ic.dir { background: var(--accent-soft); color: var(--accent); }
+.h-own { font-style: normal; font-size: 10px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 0 5px; margin-right: 6px; }
+.h-recent { border-left: 1px solid var(--line); padding-left: 22px; }
+.h-files.solo { grid-template-columns: minmax(0, 1fr); } .h-files.solo .h-recent { border: 0; padding: 0; }
+@media (max-width: 600px) { .h-pins { grid-template-columns: minmax(0, 1fr); } .h-pg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; } .h-pg-l { grid-column: 1 / -1; } button.h-pin { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; } .h-pin-ic { width: 30px; height: 30px; } .h-pin .h-t b { white-space: normal; line-height: 1.25; } .h-upd { display: none; } }
+.h-upd { font-style: normal; }
+@media (max-width: 1000px) { .h-files { grid-template-columns: minmax(0, 1fr); } .h-recent { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 8px; } }
+/* ---- v2 Photos: full-width grid, filters slide in from the right ---- */
+#photosLayout.layout { display: block; }
+#photosLayout main { padding: 6px 28px 64px; max-width: 1320px; }
+aside.filters { position: fixed; top: 0; bottom: 0; left: auto; right: 0; height: 100vh; width: min(340px, 88vw); z-index: 33; background: var(--panel); border-left: 1px solid var(--line); border-right: 0; box-shadow: -12px 0 32px rgba(0,0,0,.18); transform: translateX(105%); transition: transform .22s; padding: 18px 20px 40px; overflow-y: auto; visibility: hidden; }
+aside.filters.open { transform: none; visibility: visible; }
+.flt-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px; }
+.flt-head h3 { font: 600 20px/1.2 Fraunces, Georgia, serif; margin: 0; }
+.fgroup h3 { font-size: 11px; font-weight: 650; letter-spacing: .06em; color: var(--muted); }
+.summary { align-items: flex-end; margin: 6px 0 18px; gap: 10px; }
+.ph-title h2 { font: 600 28px/1.15 Fraunces, Georgia, serif; margin: 0; letter-spacing: -.01em; }
+.ph-title .count { display: block; color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+.summary .btn { padding: 6px 14px; font-size: 13px; }
+.flt-n { font-size: 11px; font-weight: 700; background: var(--accent); color: var(--accent-ink, #fff); border-radius: 99px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; padding: 0 5px; }
+#photosLayout .panel { border-radius: 14px; padding: 18px 20px 12px; margin-bottom: 16px; }
+#photosLayout .panel-head h3 { font: 650 14.5px/1.3 Inter, system-ui, sans-serif; }
+#photosLayout .panel-head small { font-size: 12.5px; }
+#photosLayout .strip .tile { flex: 0 0 168px; height: 126px; aspect-ratio: auto; border-radius: 11px; }
+.group-h { font: 650 15px/1.3 Inter, system-ui, sans-serif; margin: 22px 0 10px; }
+#photosLayout .grid { gap: 6px; }
+#photosLayout .grid .tile { border-radius: 8px; }
+@media (max-width: 860px) {
+  #photosLayout main { padding: 4px 12px 32px; }
+  .ph-title h2 { font-size: 22px; } .ph-title .count { font-size: 12.5px; }
+  .summary .seg button { padding: 6px 10px; }
+  #photosLayout .panel { padding: 14px 14px 10px; }
+  #photosLayout .strip .tile { flex-basis: 136px; height: 102px; }
+  #photosLayout .grid { gap: 4px; } #photosLayout .grid .tile { border-radius: 6px; }
+}
+/* ---- v2 Files: same pattern as Photos ---- */
+#filesLayout.layout { display: block; }
+#filesLayout main { padding: 6px 28px 64px; max-width: 1320px; }
+#fTitle { gap: 2px 8px; }
+#fTitle .crumb:not(:last-child), #fTitle .sep { font-size: 17px; }
+#filesLayout .flist { border-radius: 14px; box-shadow: var(--shadow); }
+#filesLayout .frow { padding: 10px 18px; }
+#filesLayout .fhead { padding: 10px 18px; }
+#filesLayout .frow .nm b { font-weight: 600; }
+@media (max-width: 860px) {
+  #filesLayout main { padding: 4px 12px 32px; }
+  #fTitle .crumb:not(:last-child), #fTitle .sep { font-size: 14px; }
+  #filesLayout .frow, #filesLayout .fhead { padding: 9px 12px; }
+}
+/* ---- v2 Budget and Expense ---- */
+#budgetLayout { max-width: 1320px; margin: 0; padding: 6px 28px 64px; }
+#budgetLayout .b-head { margin: 6px 0 14px; }
+#budgetLayout .b-head h2 { font: 600 28px/1.15 Fraunces, Georgia, serif; letter-spacing: -.01em; }
+#budgetLayout .b-sub { font-size: 13.5px; }
+#budgetLayout .b-card, #budgetLayout .b-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+#budgetLayout .b-card { padding: 18px 20px; margin-bottom: 14px; min-width: 0; }
+#budgetLayout .b-card h3, #budgetLayout details.b-card > summary { font: 650 14.5px/1.3 Inter, system-ui, sans-serif; margin: 0 0 4px; }
+.bx-months { margin: 0 0 16px; }
+.bx-months button { font-size: 13px; padding: 6px 14px; }
+.bx-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.bx-kpis .b-kpi { padding: 16px 18px; }
+.bx-kpis .l { font-size: 12.5px; }
+.bx-kpis .v { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 10px 0 6px; }
+.bx-kpis .n { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.bx-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.bx-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.bx-h .sum { font-weight: 650; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+.bx-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.bx-idle { min-width: 0; }
+button.bx-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(80px, 1fr) auto; gap: 14px; align-items: center; padding: 9px 8px; margin: 0 -8px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.bx-row:first-child { border-top: 0; }
+button.bx-row:hover b { color: var(--accent); }
+button.bx-row.on { background: var(--accent-soft); border-radius: 8px; }
+.bx-n { min-width: 0; } .bx-n b { display: block; font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bx-n small { display: block; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bx-bar { position: relative; height: 8px; border-radius: 99px; background: var(--chip); }
+.bx-bar i { position: absolute; left: 0; top: 0; bottom: 0; min-width: 2px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 55%, var(--chip)); }
+.bx-bar i.over { background: var(--accent); }
+.bx-bar b { position: absolute; top: -4px; width: 2px; height: 16px; margin-left: -1px; background: var(--ink); border-radius: 1px; box-shadow: 0 0 0 1.5px var(--panel); }
+.bx-st { text-align: right; }
+.bx-tot { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0 0; margin-top: 4px; border-top: 2px solid var(--line); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.bx-tot span { font-weight: 650; }
+#bTxCard .b-filters { margin: 10px 0 8px; }
+#budgetLayout .b-3 { gap: 14px; }
+#budgetLayout details.b-card > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+#budgetLayout details.b-card > summary::-webkit-details-marker { display: none; }
+#budgetLayout details.b-card > summary::after { content: '▾'; color: var(--muted); transition: transform .15s; }
+#budgetLayout details.b-card[open] > summary::after { transform: rotate(180deg); }
+@media (max-width: 1180px) { .bx-2 { grid-template-columns: minmax(0, 1fr); } .bx-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  #budgetLayout { padding: 4px 12px 32px; }
+  #budgetLayout .b-head h2 { display: none; }   /* the top bar already names the screen */
+  #budgetLayout .b-head { margin: 2px 0 10px; }
+  #budgetLayout .b-card { padding: 15px; }
+  .bx-months { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .bx-months button { flex: none; }
+  .bx-kpis { gap: 10px; } .bx-kpis .b-kpi { padding: 13px 14px; } .bx-kpis .v { font-size: 21px; margin: 6px 0 4px; }
+  button.bx-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+  .bx-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+.bx-idle > summary { list-style: none; cursor: pointer; padding: 10px 0 4px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); }
+.bx-idle > summary::-webkit-details-marker { display: none; }
+.bx-idle > summary b { font-weight: inherit; }
+.bx-idle > summary::before { content: '▸ '; } .bx-idle[open] > summary::before { content: '▾ '; }
+.bx-idle > summary small { display: block; font-weight: 400; font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bx-idle[open] > summary small { display: none; }
+/* ---- v2 Collections ---- */
+.coll-strip { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.coll-strip.all { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); overflow: visible; }
+.tile.coll { flex: 0 0 300px; aspect-ratio: auto; height: 168px; border-radius: 12px; scroll-snap-align: start; }
+.coll-strip.all .tile.coll { height: 150px; }
+.tile.coll::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0) 55%); pointer-events: none; }
+.coll-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #fff; text-align: left; pointer-events: none; }
+.coll-cap b { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.coll-cap small { display: block; font-size: 11.5px; opacity: .85; margin-top: 2px; }
+.tile.coll .ph { align-items: start; padding-top: 14px; }
+.tile.coll:hover img { transform: scale(1.04); }
+.h-coll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; scroll-snap-type: x proximity; }
+.tile.coll.sm { flex: 0 0 190px; height: 108px; border-radius: 11px; }
+.tile.coll.sm .coll-cap { left: 10px; right: 10px; bottom: 8px; } .tile.coll.sm .coll-cap b { font-size: 13.5px; }
+.tile.coll.sm .ph { display: none; }
+.h-seg { display: inline-flex; gap: 4px; }
+.h-seg button { border: 0; background: none; padding: 3px 10px; border-radius: 99px; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.h-seg button.on { background: var(--chip); color: var(--ink); }
+@media (max-width: 860px) {
+  .tile.coll { flex-basis: 230px; height: 132px; }
+  .tile.coll.sm { flex-basis: 150px; height: 88px; }
+  .coll-strip.all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .coll-strip.all .tile.coll { height: 104px; }
+}
+/* Home: keep the photos card compact */
+#homeLayout .h-coll, #homeLayout .h-otd { scrollbar-width: none; padding-bottom: 0; }
+#homeLayout .h-coll::-webkit-scrollbar, #homeLayout .h-otd::-webkit-scrollbar { display: none; }
+#homeLayout .tile.coll.sm { flex-basis: 176px; height: 96px; }
+#homeLayout .h-otd .tile { flex: 0 0 128px; height: 96px; border-radius: 10px; }
+#homeLayout .h-tabs { margin: 0 0 10px; align-items: center; } #homeLayout .h-tabs .h-link { font-size: 12.5px; }
+@media (max-width: 860px) { #homeLayout .tile.coll.sm { flex-basis: 150px; height: 88px; } #homeLayout .h-otd .tile { flex-basis: 117px; height: 88px; } #homeLayout .h-seg button { padding: 4px 9px; font-size: 13px; } }
+.h-seg button { white-space: nowrap; }
+@media (max-width: 600px) { #homeLayout .h-tabs > span { display: none; } }
+/* ---- Home Files card, take 2: tabs, three group panels, quiet rows ---- */
+#homeLayout .h-pins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#homeLayout .h-pg { background: color-mix(in srgb, var(--chip) 55%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px 8px; align-content: start; }
+#homeLayout .h-pg-l { display: flex; align-items: center; gap: 7px; margin: 0 4px 6px; font-size: 11px; letter-spacing: .06em; }
+#homeLayout .h-pg-l svg { color: var(--accent); }
+#homeLayout button.h-pin { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 6px 6px; border-radius: 8px; }
+#homeLayout button.h-pin:hover { background: var(--panel); }
+#homeLayout .h-pin-ic { width: 28px; height: 28px; flex: none; border-radius: 7px; font-size: 8.5px; }
+#homeLayout .h-pin-ic.dir { background: var(--panel); border: 1px solid var(--line); }
+.h-pin-t { flex: 1; min-width: 0; font-weight: 550; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#homeLayout .h-own { margin: 0; flex: none; }
+.h-lock { flex: none; display: grid; color: var(--muted); }
+.h-new { flex: none; font-size: 11px; font-weight: 600; color: var(--h-good-ink); background: var(--h-good-bg); border-radius: 99px; padding: 1px 7px; white-space: nowrap; }
+.h-recent2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; }
+button.h-rc { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.h-rc:hover b { color: var(--accent); }
+.h-rc .h-pin-ic { width: 28px; height: 28px; flex: none; border-radius: 7px; font-size: 8.5px; }
+.h-rc-t { flex: 1; min-width: 0; } .h-rc-t b { display: block; font-weight: 550; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-rc-t span { display: block; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-rc small { flex: none; font-size: 12px; color: var(--muted); }
+@media (max-width: 1000px) { #homeLayout .h-pins { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h-recent2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  #homeLayout .h-pins { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #homeLayout .h-pg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6px; }
+  #homeLayout .h-pg-l { grid-column: 1 / -1; }
+  .h-pin-t { white-space: normal; line-height: 1.25; font-size: 13px; }
+  #homeLayout .h-pin .h-new { display: none; }
+}
+/* ---- v2 Accounts (first of the workbook screens; header/card rules apply where data-tab is redesigned) ---- */
+#pdLayout[data-tab="acct"] { max-width: 1320px; margin: 0; padding: 6px 28px 64px; }
+#pdLayout[data-tab="acct"] .b-head { margin: 6px 0 12px; }
+#pdLayout[data-tab="acct"] .b-head h2 { font: 600 28px/1.15 Fraunces, Georgia, serif; letter-spacing: -.01em; margin: 0; }
+#pdLayout[data-tab="acct"] .b-card, #pdLayout[data-tab="acct"] .b-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+#pdLayout[data-tab="acct"] .b-card { padding: 18px 20px; margin-bottom: 14px; min-width: 0; }
+#pdLayout[data-tab="acct"] .b-card h3 { font: 650 14.5px/1.3 Inter, system-ui, sans-serif; margin: 0 0 4px; }
+.ac-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 16px; }
+.ac-owners { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+.ac-owners button { padding: 5px 14px; }
+.ac-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+@media (min-width: 1900px) { .ac-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ac-kpis .b-kpi { padding: 16px 18px; min-width: 0; }
+.ac-kpis .l { font-size: 12.5px; } .ac-kpis .v { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin: 10px 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-kpis .n { font-size: 12px; }
+#pdLayout[data-tab="acct"] .bx-2 .b-card { margin-bottom: 0; }
+#pdLayout[data-tab="acct"] .bx-2 { margin-bottom: 22px; }
+#pdLayout[data-tab="acct"] .bx-h { align-items: center; margin-bottom: 12px; }
+.ac-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 10px; }
+.ac-head h3 { font: 600 20px/1.2 Fraunces, Georgia, serif; margin: 0; }
+.ac-head .b-filters { margin: 0; gap: 12px; flex: 1; justify-content: flex-end; }
+.ac-head .b-filters .sum { margin-left: 0; }
+.ac-grp { padding: 0 !important; overflow: hidden; }
+button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ac-gh .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ac-gh b { font-size: 14.5px; font-weight: 650; } .ac-gh small { color: var(--muted); font-size: 12.5px; }
+.ac-gt { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ac-car { color: var(--muted); transition: transform .15s; } .ac-grp.shut .ac-car { transform: rotate(-90deg); }
+.ac-rows { border-top: 1px solid var(--line); }
+.ac-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--line); }
+.ac-row:first-child { border-top: 0; }
+.ac-row:not(:has(.ac-who)) { grid-template-columns: 32px minmax(0, 1fr) auto; }
+.ac-ini { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.ac-n { min-width: 0; } .ac-n b { display: block; font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-n small { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-who { font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--chip); border-radius: 99px; padding: 2px 9px; }
+.ac-v { text-align: right; font-variant-numeric: tabular-nums; } .ac-v b { display: block; font-weight: 650; font-size: 13.5px; }
+.ac-v small { display: block; color: var(--muted); font-size: 11.5px; }
+.ac-row.neg .ac-v b { color: var(--accent); }
+#pdLayout[data-tab="acct"] .bx-2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+@media (max-width: 1180px) { #pdLayout[data-tab="acct"] .bx-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  #pdLayout[data-tab="acct"] { padding: 4px 12px 32px; }
+  #pdLayout[data-tab="acct"] .b-head h2 { display: none; }
+  #pdLayout[data-tab="acct"] .b-card { padding: 15px; }
+  .ac-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ac-kpis .b-kpi { padding: 13px 14px; } .ac-kpis .v { font-size: 19px; margin: 6px 0 3px; }
+  .ac-head .b-filters { justify-content: flex-start; }
+  button.ac-gh { padding: 12px 14px; } .ac-row { padding: 9px 14px; gap: 10px; grid-template-columns: 30px minmax(0, 1fr) auto !important; }
+  .ac-who { display: none; } .ac-ini { width: 30px; height: 30px; }
+}
+/* ---- v2 workbook screens (class v2 on #pdLayout): shared header, cards, KPIs, tables ---- */
+#pdLayout.v2 { max-width: 1320px; margin: 0; padding: 6px 28px 64px; }
+#pdLayout.v2 .b-head { margin: 6px 0 14px; }
+#pdLayout.v2 .b-head h2 { font: 600 28px/1.15 Fraunces, Georgia, serif; letter-spacing: -.01em; margin: 0; }
+#pdLayout.v2 .b-card, #pdLayout.v2 .b-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+#pdLayout.v2 .b-card { padding: 18px 20px; margin-bottom: 14px; min-width: 0; }
+#pdLayout.v2 .b-card h3, #pdLayout.v2 details.b-card > summary { font: 650 14.5px/1.3 Inter, system-ui, sans-serif; margin: 0 0 10px; }
+#pdLayout.v2 details.b-card > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; margin: 0; }
+#pdLayout.v2 details.b-card > summary::-webkit-details-marker { display: none; }
+#pdLayout.v2 details.b-card > summary::after { content: '▾'; color: var(--muted); transition: transform .15s; }
+#pdLayout.v2 details.b-card[open] > summary { margin-bottom: 12px; }
+#pdLayout.v2 details.b-card[open] > summary::after { transform: rotate(180deg); }
+#pdLayout.v2 .b-kpis { gap: 14px; margin-bottom: 14px; }
+#pdLayout.v2 .b-kpi { padding: 16px 18px; min-width: 0; }
+#pdLayout.v2 .b-kpi .l { font-size: 12.5px; }
+#pdLayout.v2 .b-kpi .v { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin: 10px 0 4px; }
+#pdLayout.v2 .b-kpi .n { font-size: 12px; line-height: 1.4; }
+#pdLayout.v2 .b-t { font-size: 13.5px; }
+#pdLayout.v2 .b-t th { font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; padding: 8px 10px; }
+#pdLayout.v2 .b-t td { padding: 9px 10px; }
+#pdLayout.v2 .b-t tbody tr:not(.tot):hover td { background: color-mix(in srgb, var(--chip) 60%, transparent); }
+#pdLayout.v2 .b-t tr.tot td { border-top: 1px solid var(--line); background: color-mix(in srgb, var(--chip) 45%, transparent); }
+#pdLayout.v2 .nw-yn, #pdLayout.v2 .note { font-size: 12px; color: var(--muted); }
+.seg-pill { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px; flex-wrap: wrap; }
+.seg-pill button { padding: 6px 16px; }
+.inv-tabs { position: sticky; top: var(--top, 64px); z-index: 6; margin: 18px 0 14px; padding: 6px 0; background: var(--bg); }
+.inv-acc { margin: 2px 0 12px; }
+@media (max-width: 860px) {
+  #pdLayout.v2 { padding: 4px 12px 32px; }
+  #pdLayout.v2 .b-head h2 { display: none; }
+  #pdLayout.v2 .b-card { padding: 15px; }
+  #pdLayout.v2 .b-kpis { gap: 10px; } #pdLayout.v2 .b-kpi { padding: 13px 14px; } #pdLayout.v2 .b-kpi .v { font-size: 19px; margin: 6px 0 3px; }
+  .inv-tabs { overflow-x: auto; scrollbar-width: none; } .inv-tabs .seg-pill { flex-wrap: nowrap; width: max-content; }
+  .seg-pill button { padding: 5px 12px; }
+  #pdLayout.v2 .b-t td, #pdLayout.v2 .b-t th { padding: 8px 7px; }
+}
+#pdLayout.v2 .nw-tabs .bx-h { align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+#pdLayout.v2 .nw-tabs .bx-h h3 { margin: 0; }
+#pdLayout.v2 .nw-ytd .b-kpi { box-shadow: none; background: color-mix(in srgb, var(--chip) 35%, var(--panel)); }
+#pdLayout.v2 details .pd-facts .b-card { box-shadow: none; }
+@media (max-width: 600px) { #pdLayout.v2[data-tab="nwp"] > * .b-kpis, #pdLayout.v2[data-tab="nwp"] .b-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ins-who { margin: 2px 0 14px; }
+.ins-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+#pdLayout.v2 .ins-grid .b-card { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.ins-top { display: flex; align-items: center; gap: 12px; }
+.ins-av { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; }
+.ins-nm { min-width: 0; flex: 1; } .ins-nm b { display: block; font-size: 14.5px; } .ins-nm small { color: var(--muted); font-size: 12px; }
+.ins-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ins-facts div { background: color-mix(in srgb, var(--chip) 35%, var(--panel)); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+.ins-facts small { display: block; color: var(--muted); font-size: 11px; } .ins-facts b { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ins-yrs { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 6px; }
+.ins-dots { display: grid; gap: 3px; } .ins-dots i { height: 8px; border-radius: 3px; background: var(--chip); } .ins-dots i.p { background: var(--accent); }
+#pdLayout.v2 .ins-charts { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+#pdLayout.v2 .ins-charts .b-card { margin: 0; }
+@media (min-width: 1101px) { #pdLayout.v2 .ins-charts .nw-chart { min-width: 0; } }
+@media (max-width: 1100px) { .ins-grid, #pdLayout.v2 .ins-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .ins-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } #pdLayout.v2[data-tab="ins"] .b-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#pdLayout.v2 .pr-2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; align-items: start; }
+#pdLayout.v2 .pr-2 > .b-card { margin: 0; }
+#pdLayout.v2 .pr-tabs { margin-top: 2px; }
+#pdLayout.v2[data-tab="props"] .pd-cards { gap: 14px; margin-bottom: 14px; }
+#pdLayout.v2[data-tab="props"] .pd-card { border-radius: 14px; box-shadow: var(--shadow); padding: 16px 18px; }
+@media (max-width: 1100px) { #pdLayout.v2 .pr-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { #pdLayout.v2[data-tab="props"] .b-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#pdLayout.v2 .rw-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pdLayout.v2[data-tab="rwd"] .ac-head { margin-top: 6px; }
+#pdLayout.v2[data-tab="rwd"] .ac-grp { margin-bottom: 12px; }
+@media (max-width: 860px) { #pdLayout.v2[data-tab="rwd"] button.ac-gh { padding: 12px 14px; } #pdLayout.v2[data-tab="rwd"] .ac-row { padding: 9px 14px; gap: 10px; } }
+@media (max-width: 600px) { #pdLayout.v2 .rw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ac-gh b, .ac-gh small { white-space: nowrap; }
+@media (max-width: 600px) {
+  #pdLayout.v2[data-tab="rwd"] .ac-head .seg-pill { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  #pdLayout.v2[data-tab="rwd"] .ac-head .seg-pill button { flex: none; }
+  #pdLayout.v2[data-tab="rwd"] .ac-gh b { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+}
+#pdLayout.v2 .sk-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 600px) { #pdLayout.v2 .sk-kpis, #pdLayout.v2[data-tab="sndk"] .b-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#pdLayout.v2 .b-card .b-kpi { box-shadow: none; background: color-mix(in srgb, var(--chip) 35%, var(--panel)); }
+.sk-sec { margin: 22px 0 12px; } .sk-sec h3 { font: 600 20px/1.2 Fraunces, Georgia, serif; margin: 0; }
+/* Sandisk: salary and stocks side by side on wide screens, with smaller charts */
+.sk-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 18px; align-items: start; }
+.sk-col { min-width: 0; }
+.sk-col:first-child .sk-sec { margin-top: 4px; }
+@media (min-width: 1200px) {
+  .sk-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sk-col .sk-sec { margin-top: 4px; }
+  .sk-col .nw-chart { min-width: 0; }
+  .sk-col .sn-hold-body { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .sk-col .sn-donut { width: 96px; height: 96px; }
+  #pdLayout.v2 .sk-col .sn-hold .b-t td, #pdLayout.v2 .sk-col .sn-hold .b-t th { padding: 8px 6px; }
+  .sk-col .sn-hold .b-t tr > :nth-child(3) { display: none; }   /* share count: already in the Unvested Value box */
+  #pdLayout.v2 .sk-col .sn-pay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pdLayout.v2 .sk-col .sk-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #pdLayout.v2 .sk-col .b-kpi .v { font-size: 19px; }
+}
+#pdLayout.v2[data-tab="sndk"] .sk-grants .b-t td, #pdLayout.v2[data-tab="sndk"] .sk-grants .b-t th { padding: 8px 5px; }
+#pdLayout.v2[data-tab="sndk"] .sk-grants .b-t { font-size: 12px; }
 </style>
 </head>
 <body>
@@ -499,41 +975,44 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
 
 <!-- ============ app ============ -->
 <div id="app" hidden>
+  <aside class="rail" id="rail">
+    <div class="rbrand"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></i><span class="js-title">Family Dashboard</span></div>
+  <nav class="railnav" id="tabs" aria-label="Sections" hidden>
+    <div class="navlabel">Home</div>
+    <button data-tab="home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
+    <button data-tab="photos"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg>Photos</button>
+    <button data-tab="files"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Files</button>
+    <div class="navlabel">Money</div>
+    <button data-tab="budget"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Expenses</button>
+    <button data-tab="acct" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="9" width="17" height="11" rx="2"/><path d="M16 14.5h2"/></svg>Accounts</button>
+    <button data-tab="inv" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="m5 15 5-5 4 3 5-7"/></svg>Investments</button>
+    <button data-tab="nwp" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/><path d="m4 6 6-3 6 5 5-4"/></svg>Net Worth</button>
+    <div class="navlabel">Family and assets</div>
+    <button data-tab="ins" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg>Insurance</button>
+    <button data-tab="props" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Properties</button>
+    <button data-tab="rwd" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.8l-5.5 2.9 1.2-6.1-4.5-4.2 6.1-.8z"/></svg>Rewards</button>
+    <button data-tab="sndk" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Sandisk</button>
+  </nav>
+    <div class="rail-foot"><div class="avatar" id="avatar">·</div><div class="rf-t"><b id="whoName"></b><small id="whoRole"></small></div><button id="btnSignOut">Sign out</button></div>
+  </aside>
+  <div class="railscrim" id="railScrim" hidden></div>
   <div class="topbar" id="topbar">
   <header class="top">
-    <div class="brand">
-      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 3 15h4v12a1 1 0 0 0 1 1h6v-8h4v8h6a1 1 0 0 0 1-1V15h4z" fill="var(--accent)"/></svg>
-      <span class="js-title">Family Dashboard</span>
-    </div>
+    <div class="crumb"><span class="cr-root"><span class="js-title">Family Dashboard</span> / </span><b id="crumb">Home</b></div>
     <label class="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="q" placeholder="Search places, events, names, years…" autocomplete="off" aria-label="Search photos">
+      <input type="search" id="q" placeholder="Search places, events, names, years…" autocomplete="off" aria-label="Search">
     </label>
-    <button class="iconbtn" id="btnRefresh" title="Check for new photos" aria-label="Check for new photos">
+    <button class="iconbtn" id="btnTheme" title="Light or dark" aria-label="Switch light or dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="iconbtn" id="btnRefresh" title="Check for new photos" aria-label="Check for updates">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
     </button>
-    <div class="who">
-      <div class="avatar" id="avatar">·</div>
-      <span class="name" id="whoName"></span>
-      <button class="btn" id="btnSignOut" style="padding:5px 12px;font-size:13px">Sign out</button>
-    </div>
   </header>
-  <nav class="tabbar" id="tabs" role="tablist" aria-label="Section" hidden>
-    <button data-tab="photos" class="on" role="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg>Photos</button>
-    <button data-tab="files" role="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Files</button>
-    <button data-tab="budget" role="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Budget and Expense</button>
-    <button data-tab="props" role="tab" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Properties</button>
-    <button data-tab="ins" role="tab" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg>Insurance</button>
-    <button data-tab="rwd" role="tab" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.8l-5.5 2.9 1.2-6.1-4.5-4.2 6.1-.8z"/></svg>Rewards</button>
-    <button data-tab="inv" role="tab" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="m5 15 5-5 4 3 5-7"/></svg>Investments</button>
-    <button data-tab="acct" role="tab" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="9" width="17" height="11" rx="2"/><path d="M16 14.5h2"/></svg>Accounts</button>
-    <button data-tab="sndk" role="tab" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Sandisk</button>
-    <button data-tab="nwp" role="tab" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/><path d="m4 6 6-3 6 5 5-4"/></svg>Net Worth</button>
-  </nav>
   </div>
 
   <div class="layout" id="photosLayout">
-    <aside class="filters" id="filters">
+    <aside class="filters" id="filters" aria-label="Photo filters">
+      <div class="flt-head"><h3>Filters</h3><button class="iconbtn" id="btnFltClose" title="Close" aria-label="Close filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="fgroup owner-box" id="ownerBox" hidden>
         <h3>Only You See This</h3>
         <button class="btn" id="btnReview">Review clutter</button>
@@ -572,10 +1051,10 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
     <main>
       <div class="b-state" id="buildNote" role="status">Loading photos…</div>
       <div class="summary">
-        <button class="btn mobile-only" id="btnFilters2" style="padding:5px 12px">Filters</button>
-        <h2 id="viewTitle">All Photos</h2>
-        <span class="count" id="viewCount"></span>
+        <div class="ph-title"><h2 id="viewTitle">All Photos</h2><span class="count" id="viewCount"></span></div>
         <span class="spacer"></span>
+        <button class="btn" id="btnFilters2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<b class="flt-n" id="fltCount" hidden></b></button>
+        <button class="btn" id="btnSelect2" hidden>Select</button>
         <button class="btn" id="btnMap" style="padding:5px 12px;font-size:13px" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           Map
@@ -598,6 +1077,11 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
         <div class="map-note" id="mapNote"></div>
       </section>
 
+      <section class="panel coll-panel" id="collPanel" hidden>
+        <div class="panel-head"><h3>Memories</h3><button class="h-link" id="collMore" hidden>Show all</button></div>
+        <div class="coll-strip" id="collStrip"></div>
+      </section>
+
       <section class="panel" id="timelinePanel">
         <div class="panel-head"><h3>Through the Years</h3><small id="timelineHint">Tap a year to filter</small></div>
         <div class="timeline" id="timeline"></div>
@@ -613,9 +1097,11 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
     </main>
   </div>
 
+  <div id="homeLayout" hidden><div id="homeBody"></div></div>
+
   <!-- Files tab (owner only): every document in EEE except the photo folders -->
   <div id="budgetLayout" hidden>
-    <div class="b-head"><h2>Budget and Expense</h2><p class="b-sub" id="bSub"></p></div>
+    <div class="b-head"><h2>Expenses</h2><p class="b-sub" id="bSub"></p></div>
     <div class="b-state" id="bState" hidden></div>
     <div id="bBody"></div>
   </div>
@@ -628,7 +1114,8 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
   </div>
 
   <div class="layout" id="filesLayout" hidden>
-    <aside class="filters" id="fFilters">
+    <aside class="filters" id="fFilters" aria-label="File filters">
+      <div class="flt-head"><h3>Filters</h3><button class="iconbtn" id="fFltClose" title="Close" aria-label="Close filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="fgroup">
         <h3>Type</h3>
         <div class="chips ftypes" id="fTypes"></div>
@@ -641,10 +1128,9 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
     </aside>
     <main>
       <div class="summary">
-        <button class="btn mobile-only" id="fBtnFilters" style="padding:5px 12px">Filters</button>
-        <h2 id="fTitle">Files</h2>
-        <span class="count" id="fCount"></span>
+        <div class="ph-title"><h2 id="fTitle">Files</h2><span class="count" id="fCount"></span></div>
         <span class="spacer"></span>
+        <button class="btn" id="fBtnFilters"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<b class="flt-n" id="fFltCount" hidden></b></button>
         <button class="btn" id="fDeep" hidden style="padding:5px 12px;font-size:13px">Search inside documents</button>
         <div class="seg" id="fSort" role="group" aria-label="Sort files">
           <button data-fsort="name">Name</button><button data-fsort="date">Date</button><button data-fsort="size">Size</button>
@@ -699,6 +1185,13 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
   </div>
 </div>
 <div class="banner" id="throttle" hidden style="padding:8px 18px"></div>
+<nav class="bottomnav" id="bottomNav" aria-label="Sections" hidden>
+  <button data-bn="home"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
+  <button data-bn="photos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg>Photos</button>
+  <button data-bn="files"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Files</button>
+  <button data-bn="budget"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Money</button>
+  <button data-bn="more"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
+</nav>
 <div class="banner" id="banner" hidden><span id="bannerText"></span><button id="bannerBtn">Show</button></div>
 
 <!-- ============ lightbox ============ -->
@@ -1281,13 +1774,14 @@ function readHash() {
   S.map = h.get('m') === '1' || !!S.bounds;
   $('#q').value = S.q;
   const hasPhotoFilter = ['q', 'y', 'f', 'p', 't', 'c', 'r', 'b', 'm', 's'].some(k => h.has(k));   // older links to a photo view
-  TAB_WANTED = ['photos', 'files', 'budget', ...PD_TABS].includes(h.get('tab')) ? h.get('tab') : hasPhotoFilter ? 'photos' : 'files';
+  TAB_WANTED = ['home', 'photos', 'files', 'budget', ...PD_TABS].includes(h.get('tab')) ? h.get('tab') : hasPhotoFilter ? 'photos' : 'home';
   if (h.get('pp')) P.prop = h.get('pp');
   if (h.get('iv')) P.inv = h.get('iv');
   B.month = h.get('bm') || '';
   F.q = h.get('fq') || ''; F.folder = h.get('ff') || ''; F.type = h.get('ft') || '';
 }
 function writeHash() {
+  if (TAB === 'home') return history.replaceState(null, '', '#tab=home');
   if (TAB === 'files') return writeFilesHash();
   if (TAB === 'budget') return writeBudgetHash();
   if (PD_TABS.includes(TAB)) return writePDHash();
@@ -1403,6 +1897,8 @@ function renderChrome({ view, yearCounts, folderCounts, folderTotal, placeCounts
   if (chips.length > 1) chips.push(`<button class="chip" data-clear="all">Clear all</button>`);
   $('#activeFilters').innerHTML = chips.join('');
   $('#activeFilters').hidden = !chips.length;
+  const nf = chips.length - (chips.length > 1 ? 1 : 0) + (S.types.size === 1 ? 1 : 0);   // showing only photos or only videos counts too
+  $('#fltCount').textContent = nf; $('#fltCount').hidden = !nf;
 
   // Segmented controls
   $$('#sortSeg button').forEach(b => b.classList.toggle('on', b.dataset.sort === S.sort));
@@ -1431,6 +1927,7 @@ function renderChrome({ view, yearCounts, folderCounts, folderTotal, placeCounts
   renderFolders(folderCounts, folderTotal);
   renderPlaces(placeCounts, placeTotal);
   renderTags(tagCounts);
+  renderCollections(base);
   renderOnThisDay(base);
 }
 
@@ -1684,6 +2181,89 @@ function useMapArea() {
   else S.bounds = [b.getSouth(), wrap(b.getWest()), b.getNorth(), wrap(b.getEast())];
   MAP.keepView = true;
   apply();
+}
+
+/* Collections: tags, places travelled to, and named event folders (trips, parties), each a card with a cover photo. */
+const COLL_SKIP = /^(google photos|camera|photostosave|whatsapp|media|sent|images?|whatsapp images|whatsapp video|raw|old|originals?|other photos|pictures|restored|dcim|100\w*|screenshots?|downloads?|edited|edits|backup|misc|unsorted|photos?|videos?|from .*|n\d{2,3}|landscape|portrait|new folder.*|google photos albums?|albums?|we ?chat|collage|ogq|photo ?editor|photos ?to ?save.*|hdr|snapseed|instagram|messenger|viber|line|telegram|facebook|fb|screen.*|wallpapers?|whatsapp.*|camera roll|icloud.*|takeout|archive.*|temp|tmp|mix(ed)?|profile pictures?|workout.*|pokemon.*|selfies?|memes?|stickers?|gifs?)$/i;
+const COLL_DATE = /^(\d{4}([ _.\-]\d{1,2}){0,2}|\d{4}\s*-\s*\d{4})$/;
+let COLL = { key: '', list: [] };
+function collLabel(seg) {
+  let t = seg.replace(/^\d{4}([ _.\-]\d{2}){0,2}[ _\-]*/, '').replace(/,?\s*\d{4}([ _.\-]\d{2}){0,2}$/, '').replace(/[_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
+  if (!t) return '';
+  return t === t.toLowerCase() ? t.replace(/\b\w/g, c => c.toUpperCase()) : t;
+}
+function buildCollections(base) {
+  const key = ITEMS.length + ':' + base.length + ':' + PL.state + ':' + TAGS.size;
+  if (COLL.key === key) return COLL.list;
+  const groups = new Map(), add = (id, kind, label, filter, it) => {
+    let g = groups.get(id); if (!g) groups.set(id, g = { id, kind, label, filter, items: [] });
+    g.items.push(it);
+  };
+  let home = '';
+  const countries = new Map();
+  for (const it of base) if (it.placePrefixes.length) countries.set(it.placePrefixes[0], (countries.get(it.placePrefixes[0]) || 0) + 1);
+  home = [...countries].sort((a, b) => b[1] - a[1])[0]?.[0] || '';   // where most photos were taken: not a trip
+  for (const it of base) {
+    if (it.inbox || it.cat) continue;
+    for (const t of it.tags) add('t:' + t.toLowerCase(), 'tag', t, { tag: t }, it);
+    const pp = it.placePrefixes;
+    if (pp.length && pp[0] !== home) add('p:' + pp[0], 'place', pp[0].split('/').pop(), { place: pp[0] }, it);
+    else if (pp.length > 1 && pp[0] === home && it.placeSrc === 'gps') add('p:' + pp[1], 'place', pp[1].split('/').pop(), { place: pp[1] }, it);
+    const segs = it.dir.split('/');
+    for (let i = 0; i < segs.length; i++) {
+      const sg = segs[i];
+      if (COLL_DATE.test(sg) || COLL_SKIP.test(sg)) continue;
+      const label = collLabel(sg);
+      if (!label || label.length < 3 || COLL_SKIP.test(label)) continue;
+      add('f:' + segs.slice(0, i + 1).join('/'), 'event', label, { folder: segs.slice(0, i + 1).join('/') }, it);
+      break;
+    }
+  }
+  const min = { tag: 3, place: 20, event: 12 };
+  const list = [...groups.values()].filter(g => g.items.length >= min[g.kind]).map(g => {
+    const pics = g.items.filter(i => i.kind === 'photo').sort((a, b) => a.t - b.t);
+    const ts = g.items.map(i => i.t).filter(Boolean);
+    const y0 = Math.min(...g.items.map(i => i.y || 9999)), y1 = Math.max(...g.items.map(i => i.y || 0));
+    const mid = ts.sort((a, b) => a - b)[Math.floor(ts.length / 2)] || 0;
+    return { ...g, n: g.items.length, last: mid, spread: y1 - y0 > 2, cover: pics[Math.floor(pics.length / 3)] || g.items[0],
+             years: y0 > y1 ? '' : y0 === y1 ? String(y0) : y0 + '–' + y1 };
+  });
+  const order = { tag: 0, place: 1, event: 2 };
+  // events newest first by their middle date; folders gathered over many years go after the real events
+  list.sort((a, b) => order[a.kind] - order[b.kind] || (a.kind === 'event' ? (a.spread - b.spread) || b.last - a.last : b.n - a.n));
+  // a place that is also an event folder name (e.g. "Japan" and "Japan Visit") stays; duplicates of the same label within a kind don't
+  const seen = new Set();
+  COLL = { key, list: list.filter(c => { const k = c.kind + c.label.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }) };
+  return COLL.list;
+}
+function collCard(c, small) {
+  const el = makeTile(c.cover);
+  el.classList.add('coll'); if (small) el.classList.add('sm');
+  el.querySelectorAll('.badge, .view, .lock').forEach(x => x.remove());
+  el.setAttribute('aria-label', `${c.label}, ${c.n} photos`);
+  el.insertAdjacentHTML('beforeend', `<span class="coll-cap"><b>${esc(c.label)}</b><small>${c.kind === 'tag' ? 'Tag · ' : c.kind === 'place' ? 'Place · ' : ''}${c.years ? c.years + ' · ' : ''}${fmtN(c.n)}</small></span>`);
+  el.dataset.coll = c.id;
+  return el;
+}
+function openCollection(id) {
+  const c = COLL.list.find(x => x.id === id); if (!c) return;
+  S.q = ''; $('#q').value = ''; S.years.clear(); S.bounds = null; S.only = ''; S.review = false;
+  S.folder = c.filter.folder || ''; S.place = c.filter.place || ''; S.tag = c.filter.tag || '';
+  if (TAB !== 'photos') setTab('photos');
+  apply(); scrollTo(0, 0);
+}
+let collAll = false;
+function renderCollections(base) {
+  const panel = $('#collPanel');
+  if (S.q || S.years.size || S.folder || S.place || S.tag || S.bounds || S.only || S.review) { panel.hidden = true; return; }
+  const list = buildCollections(base);
+  if (!list.length) { panel.hidden = true; return; }
+  panel.hidden = false;
+  const strip = $('#collStrip');
+  strip.classList.toggle('all', collAll);
+  strip.replaceChildren(...list.slice(0, collAll ? list.length : 24).map(c => collCard(c)));
+  $('#collMore').hidden = list.length <= 4;
+  $('#collMore').textContent = collAll ? 'Show fewer' : `Show all ${list.length}`;
 }
 
 function renderOnThisDay(base) {
@@ -2037,10 +2617,15 @@ function bindUI() {
   });
 
   $('#btnFilters2').onclick = () => toggleDrawer(true);
+  $('#btnFltClose').onclick = () => toggleDrawer(false);
+  $('#collStrip').addEventListener('click', e => { const c = e.target.closest('[data-coll]'); if (c) openCollection(c.dataset.coll); });
+  $('#collMore').onclick = () => { collAll = !collAll; apply({ keepGrid: true }); };
+  $('#btnSelect2').onclick = () => $('#btnSelect').click();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $$('aside.filters.open').length) toggleDrawer(false); });
   $('#scrim').onclick = () => toggleDrawer(false);
   $('#btnSignIn').onclick = signIn;
   $('#btnSignOut').onclick = $('#btnSignOut2').onclick = $('#btnSignOut3').onclick = () => { if (DEMO) location.href = location.pathname; else signOut(); };
-  $('#btnRefresh').onclick = async () => { if (PD_TABS.includes(TAB)) return loadPD(true); if (TAB === 'budget') return loadBudget(true); if (TAB === 'files') return refreshFiles(true); placesRead = null; placesForce = true; await Promise.all([loadReview(), loadTags()]); await refresh(true, true); loadInbox(true); };
+  $('#btnRefresh').onclick = async () => { if (TAB === 'home') return loadHome(true); if (PD_TABS.includes(TAB)) return loadPD(true); if (TAB === 'budget') return loadBudget(true); if (TAB === 'files') return refreshFiles(true); placesRead = null; placesForce = true; await Promise.all([loadReview(), loadTags()]); await refresh(true, true); loadInbox(true); };
   $('#bannerBtn').onclick = () => { $('#banner').hidden = true; if (PENDING) { const p = PENDING; PENDING = null; useCatalog(p.raw, p.when); } };
   $('#btnLink').onclick = async () => {
     const link = $('#linkInput').value.trim();
@@ -2320,7 +2905,7 @@ async function ownerAction(kind, items) {
 }
 
 function renderOwner() {
-  $('#ownerBox').hidden = !OWNER;
+  $('#ownerBox').hidden = !OWNER; $('#btnSelect2').hidden = !OWNER;
   if (!OWNER) return;
   const n = ITEMS.filter(it => S.types.has(it.kind === 'video' ? 'video' : 'photo') && isClutter(it)).length;
   const p = ITEMS.filter(it => it.priv).length;
@@ -2565,23 +3150,29 @@ function keepTabInView() {
 }
 function setTab(tab) {
   if (PD_TABS.includes(tab) && !pdAllowed(tab)) tab = 'files';
-  if (tab === 'files' && !filesAllowed()) tab = 'photos';
+  if ((tab === 'files' || tab === 'home') && !filesAllowed()) tab = 'photos';
   if (tab === 'budget' && !budgetAllowed()) tab = 'photos';
   TAB = tab;
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   keepTabInView();
+  railOpen(false);
+  $('#homeLayout').hidden = tab !== 'home';
   $('#photosLayout').hidden = tab !== 'photos';
   $('#filesLayout').hidden = tab !== 'files';
   $('#budgetLayout').hidden = tab !== 'budget';
   $('#pdLayout').hidden = !PD_TABS.includes(tab);
-  document.querySelector('label.search').style.visibility = ['props', 'sndk', 'nwp'].includes(tab) ? 'hidden' : '';   // these tabs have nothing to search
+  document.querySelector('label.search').style.visibility = ['home', 'props', 'sndk', 'nwp'].includes(tab) ? 'hidden' : '';   // these tabs have nothing to search
   fpHide();
   toggleDrawer(false);
   if (tab !== 'photos') {
     selectMode = false; S.review = false; SEL.clear(); $('#selbar').hidden = true; document.body.classList.remove('selecting');
     $('#mapPanel').hidden = true;
   }
-  if (PD_TABS.includes(tab)) {
+  if (tab === 'home') {
+    $('#btnRefresh').title = 'Check photos, files and both workbooks for changes';
+    history.replaceState(null, '', '#tab=home');
+    loadHome();
+  } else if (PD_TABS.includes(tab)) {
     $('#q').placeholder = { ins: 'Search policies…', rwd: 'Search rewards…', inv: 'Search holdings…', acct: 'Search accounts…' }[tab] || '';
     $('#q').value = P.q;
     $('#btnRefresh').title = 'Check for changes to the personal dashboard workbook';
@@ -2606,6 +3197,7 @@ function setTab(tab) {
     $('#btnRefresh').title = 'Check for new photos';
     apply();
   }
+  navSync();
   scrollTo(0, 0);
 }
 
@@ -2811,12 +3403,12 @@ function budgetCharts(d, months, rowsC) {
   });
   if (d.avgTotal) svg += `<line x1="${L}" x2="${W - R}" y1="${y(d.avgTotal)}" y2="${y(d.avgTotal)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W - R}" y="${y(d.avgTotal) - 5}" text-anchor="end" class="nw-lbl">Monthly avg ${rmF(d.avgTotal)}</text>`;
   const legend = keys.filter(k => data.some(m => m.get(k))).map(k => `<span><i style="background:${col(k)}"></i>${esc(k)}</span>`).join('');
-  return `${donut}
+  return { donut, trend: `
     ${n > 1 ? `<div class="b-card"><h3>Spending by Month</h3>
       <div class="b-months sn-view" role="group" aria-label="Show"><button data-btrend="reg" class="${withOne ? '' : 'on'}">Regular</button><button data-btrend="all" class="${withOne ? 'on' : ''}">With One-Offs</button></div>
       <div class="b-scroll"><svg class="nw-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spending by month and category">${svg}</svg></div>
       <div class="nw-legend">${legend}<span><i class="ln dash"></i>Monthly avg</span></div>
-      <div class="nw-yn">Tap a month to open it. ${withOne ? 'One-offs are included.' : 'One-offs (such as the car) are left out; the monthly avg line is for all spending.'}</div></div>` : ''}`;
+      <div class="nw-yn">Tap a month to open it. ${withOne ? 'One-offs are included.' : 'One-offs (such as the car) are left out; the monthly avg line is for all spending.'}</div></div>` : ''}` };
 }
 function renderBudget() {
   const d = B.data; if (!d) return;
@@ -2846,38 +3438,48 @@ function renderBudget() {
     return '<tr>' + Array.from({ length: w }, (_, i) => { const v = r[i]; return isHead ? `<th>${esc(v == null ? '' : String(v))}</th>` : typeof v === 'number' ? `<td class="r">${money(v, Number.isInteger(v) ? 0 : 2)}</td>` : `<td>${esc(v == null ? '' : String(v))}</td>`; }).join('') + '</tr>'; }).join('')}</tbody></table></div>`; };
   const opt = (name, label, list) => `<select data-bf="${name}" aria-label="${label}"><option value="">${label}: all</option>${list.map(v => `<option value="${esc(v)}"${B[name] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
   const uniq = k => [...new Set(d.tx.map(t => t[k]).filter(Boolean))].sort();
+  const ch = budgetCharts(d, months, rowsC);
+  const over = actualT - d.avgTotal, dayF = (() => { const now = new Date(), ym = now.toISOString().slice(0, 7); if (ym !== B.month) return 1; const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(); return now.getDate() / dim; })();
+  const pill = (cls, t) => `<span class="h-pill ${cls}">${t}</span>`;
+  const avgRow = c => {
+    const x = c.actual - c.avg, st = Math.abs(x) < 0.5 ? pill('', 'On average') : x > 0 ? pill('warn', '▲ ' + money(x) + ' over') : pill('', '▼ ' + money(-x) + ' under');
+    return `<button class="bx-row${B.cat === c.name ? ' on' : ''}" data-bcat="${esc(c.name)}" title="${esc(c.name)}: actual ${money(c.actual, 2)}${c.one ? ', of which one-off ' + money(c.one, 2) : ''}, monthly avg ${money(c.avg, 2)}">
+      <span class="bx-n"><b>${esc(c.name)}</b><small>${money(c.actual)} of ${money(c.avg)} avg${c.one ? ' · ' + money(c.one) + ' one-off' : ''}</small></span>
+      <span class="bx-bar"><i class="${x > 0.5 ? 'over' : ''}" style="width:${(c.actual / scale * 100).toFixed(1)}%"></i>${c.avg ? `<b style="left:${(c.avg / scale * 100).toFixed(1)}%"></b>` : ''}</span>
+      <span class="bx-st">${st}</span></button>`;
+  };
+  const spentRows = rowsC.filter(c => c.actual || c.one || c.name === B.cat), idle = rowsC.filter(c => !spentRows.includes(c));
+  const avgRows = spentRows.map(avgRow).join('') + (idle.length ? `<details class="bx-idle"><summary><b>${idle.length} more with nothing spent yet</b><small>${esc(idle.map(c => c.name).join(', '))}</small></summary>${idle.map(avgRow).join('')}</details>` : '');
   $('#bBody').innerHTML = `
     ${d.check && d.check !== 'OK' ? `<div class="b-state">The workbook's own check says: ${esc(d.check)}</div>` : ''}
-    <div class="b-months" role="group" aria-label="Month">${months.map(m => `<button data-bm="${m}" class="${m === B.month ? 'on' : ''}">${ymLabel(m)}</button>`).join('')}</div>
-    <div class="b-kpis">
-      <div class="b-kpi"><div class="l">Actual spending in ${ymLabel(B.month)}</div><div class="v">${money(actualT)}</div><div class="n">PHP ${money(spent.reduce((a, x) => a + x.php, 0))}</div></div>
-      <div class="b-kpi"><div class="l">Monthly avg</div><div class="v">${money(d.avgTotal)}</div><div class="n">Actual is ${vs(actualT, d.avgTotal)}</div></div>
-      <div class="b-kpi"><div class="l">One-offs, included in actual</div><div class="v">${money(oneT)}</div><div class="n">Without them, actual is ${money(regT)}</div></div>
-      ${left ? `<div class="b-kpi"><div class="l">${left.myr < 0 ? 'Monthly shortfall' : 'Monthly left over'} (estimate)</div><div class="v">${money(Math.abs(left.myr))}</div></div>` : ''}
+    <div class="b-months bx-months" role="group" aria-label="Month">${months.map(m => `<button data-bm="${m}" class="${m === B.month ? 'on' : ''}">${ymLabel(m)}</button>`).join('')}</div>
+    <div class="b-kpis bx-kpis">
+      <div class="b-kpi"><div class="l">Spent in ${ymLabel(B.month)}</div><div class="v">RM ${money(actualT)}</div><div class="n">${pill(over > 0.5 ? 'warn' : 'good', over > 0.5 ? 'Above average' : 'Within average')} PHP ${money(spent.reduce((a, x) => a + x.php, 0))}</div></div>
+      <div class="b-kpi"><div class="l">Usual month</div><div class="v">RM ${money(d.avgTotal)}</div><div class="n">${Math.round(actualT / (d.avgTotal || 1) * 100)}% spent${dayF < 1 ? `, ${Math.round(dayF * 100)}% of the month gone` : ''}</div></div>
+      <div class="b-kpi"><div class="l">One-offs, included</div><div class="v">RM ${money(oneT)}</div><div class="n">Without them: RM ${money(regT)}</div></div>
+      ${left ? `<div class="b-kpi"><div class="l">${left.myr < 0 ? 'Monthly shortfall' : 'Monthly left over'} (estimate)</div><div class="v">RM ${money(Math.abs(left.myr))}</div><div class="n">${pill(left.myr < 0 ? 'bad' : 'good', left.myr < 0 ? 'Short each month' : 'Left over')}</div></div>` : ''}
     </div>
-    ${budgetCharts(d, months, rowsC)}
-    <div class="b-card">
-      <h3>Spending against Monthly avg</h3>
-      <p class="note">Bar: actual. Tick: Monthly avg.</p>
-      <div class="b-scroll"><table class="b-t">
-        <thead><tr><th>Category</th><th class="r">Actual</th><th class="r">Of which one-off</th><th class="r">Monthly avg</th><th class="r">Against avg</th><th class="b-hide-m">Compared</th></tr></thead>
-        <tbody>${rowsC.map(c => `<tr class="${B.cat === c.name ? 'b-sel' : ''}" title="${esc(c.name)}: actual ${money(c.actual, 2)}, of which one-off ${money(c.one, 2)}, monthly avg ${money(c.avg, 2)}">
-          <td><button class="b-link" data-bcat="${esc(c.name)}">${esc(c.name)}</button></td><td class="r">${money(c.actual)}</td><td class="r">${c.one ? money(c.one) : ''}</td><td class="r">${money(c.avg)}</td><td class="r">${vs(c.actual, c.avg)}</td>
-          <td class="b-hide-m"><div class="b-bar"><i style="width:${c.actual / scale * 100}%"></i>${c.avg ? `<b style="left:${c.avg / scale * 100}%"></b>` : ''}</div></td></tr>`).join('')}
-          <tr class="tot"><td>Total</td><td class="r">${money(actualT)}</td><td class="r">${money(oneT)}</td><td class="r">${money(d.avgTotal)}</td><td class="r">${vs(actualT, d.avgTotal)}</td><td class="b-hide-m"></td></tr></tbody>
-      </table></div>
+    <div class="bx-2">
+      ${ch.donut}
+      <div class="b-card"><div class="bx-h"><h3>Against a usual month</h3>${B.cat ? `<button class="h-link" data-bcat="${esc(B.cat)}">Show all ✕</button>` : ''}</div>
+        <p class="note">Bar: spent so far. Line: monthly average. Tap a category to list its transactions.</p>
+        <div class="bx-list">${avgRows}</div>
+        <div class="bx-tot"><b>Total</b><span>RM ${money(actualT)} of RM ${money(d.avgTotal)}</span></div>
+      </div>
     </div>
-    <div class="b-3">${small('By source', sumBy(spent, t => t.source))}${small('Not counted as expense', sumBy(inMonth.filter(t => t.type === 'Excluded'), t => t.cat))}</div>
-    <div class="b-card">
-      <h3>Transactions</h3>
-      <div class="b-filters">${opt('cat', 'Category', uniq('cat'))}${d.tx.some(t => t.person) ? opt('person', 'Person', uniq('person')) : ''}${opt('source', 'Source', uniq('source'))}${opt('type', 'Type', uniq('type').filter(t => t !== 'Excluded'))}<span class="sum" id="bTxSum"></span></div>
+    <div class="b-card" id="bTxCard">
+      <div class="bx-h"><h3>Transactions</h3><span class="sum" id="bTxSum"></span></div>
+      <div class="b-filters">${opt('cat', 'Category', uniq('cat'))}${d.tx.some(t => t.person) ? opt('person', 'Person', uniq('person')) : ''}${opt('source', 'Source', uniq('source'))}${opt('type', 'Type', uniq('type').filter(t => t !== 'Excluded'))}</div>
       <div class="b-scroll"><table class="b-t"><thead><tr><th>Date</th><th>Merchant</th><th>Category</th>${d.tx.some(t => t.person) ? '<th class="b-hide-m">Person</th>' : ''}<th class="b-hide-m">Source</th><th class="b-hide-m">Type</th><th class="r">MYR</th></tr></thead><tbody id="bTx"></tbody></table></div>
     </div>
-    ${d.salary.length ? `<div class="b-card"><h3>Salary allocation (estimate)</h3>
+    ${ch.trend}
+    <div class="b-3">${small('By source', sumBy(spent, t => t.source))}${small('Not counted as expense', sumBy(inMonth.filter(t => t.type === 'Excluded'), t => t.cat))}</div>
+    ${d.salary.length ? `<details class="b-card"><summary>Salary allocation (estimate)</summary>
       <div class="b-scroll"><table class="b-t"><thead><tr><th>Item</th><th class="r">MYR a month</th><th class="r b-hide-m">PHP a month</th><th class="r b-hide-m">Rate or share</th></tr></thead>
-      <tbody>${d.salary.map(r => `<tr class="${salaryBold.test(r.label) ? 'tot' : ''}"><td>${esc(r.label)}</td><td class="r">${money(r.myr)}</td><td class="r b-hide-m">${money(r.php)}</td><td class="r b-hide-m">${pct(r.rate)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+      <tbody>${d.salary.map(r => `<tr class="${salaryBold.test(r.label) ? 'tot' : ''}"><td>${esc(r.label)}</td><td class="r">${money(r.myr)}</td><td class="r b-hide-m">${money(r.php)}</td><td class="r b-hide-m">${pct(r.rate)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
     ${d.commitments.length ? `<details class="b-card"><summary>Monthly commitments</summary>${rawTable(d.commitments)}</details>` : ''}
     ${d.uow.length ? `<details class="b-card"><summary>UOW fees</summary>${rawTable(d.uow)}</details>` : ''}`;
+  const mOn = $('.bx-months button.on'); if (mOn) mOn.parentElement.scrollLeft = mOn.offsetLeft - mOn.parentElement.offsetLeft - 12;   // phone: the chosen month in view
   renderBudgetTx();
 }
 
@@ -3007,9 +3609,11 @@ function pdSection(rows, title, header, width) {
   const h = i < 0 ? -1 : rows.findIndex((r, n) => n >= i && r && clean(r[0]) === header);
   return h < 0 ? { rows: [], total: null } : pdObjs(pdTable(rows, h, 0, width));
 }
-function pdMetrics(rows, at, to) {   // label + portfolio value, under "Return Metrics"
-  const out = [];
-  for (let i = at + 1; i < to; i++) { const r = rows[i] || []; if (typeof clean(r[0]) === 'string' && typeof r[1] === 'number') out.push({ label: clean(r[0]), v: r[1] }); }
+function pdMetrics(rows, at, to) {   // label + portfolio value, under "Return Metrics"; named columns from C on are benchmarks (PSEi, SPY, QQQ)
+  const out = [], head = rows[at] || [], bench = [];
+  for (let c = 2; typeof clean(head[c]) === 'string' && clean(head[c]); c++) bench.push([clean(head[c]), c]);
+  for (let i = at + 1; i < to; i++) { const r = rows[i] || []; if (typeof clean(r[0]) === 'string' && typeof r[1] === 'number') out.push({ label: clean(r[0]), v: r[1], b: Object.fromEntries(bench.map(([n, c]) => [n, typeof r[c] === 'number' ? r[c] : null])) }); }
+  out.bench = bench.map(x => x[0]);
   return out;
 }
 function parseInv(wb) {
@@ -3267,7 +3871,7 @@ function propertyHTML(d, title) {
     <div class="pd-facts">${d.facts.map(g => `<div class="b-card">${factRows(g, php)}</div>`).join('')}</div>
     ${d.build ? `<div class="b-card"><h3>Price build-up</h3>${pdTableHTML(d.build, php)}</div>` : ''}
     ${s.length ? `<div class="b-card"><h3>Payment schedule</h3>
-      <div class="b-months" style="margin-top:8px">${[['next', 'Next 12'], ['all', `All ${fmtN(s.length)}`], ['paid', `Paid ${fmtN(paid.length)}`]].map(([k, l]) => `<button data-psched="${k}" class="${P.sched === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="h-seg seg-pill" style="margin:2px 0 10px">${[['next', 'Next 12'], ['all', `All ${fmtN(s.length)}`], ['paid', `Paid ${fmtN(paid.length)}`]].map(([k, l]) => `<button data-psched="${k}" class="${P.sched === k ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="b-scroll"><table class="b-t"><thead><tr><th>Date</th><th class="r">Payment</th>${s.some(y => y.stage) ? '<th>Stage</th>' : ''}<th>Status</th></tr></thead><tbody>${nextRows}</tbody></table></div></div>` : ''}
     ${d.yearly ? `<details class="b-card"><summary>Yearly progress</summary>${pdTableHTML(d.yearly, php)}</details>` : ''}
     ${d.lots ? `<details class="b-card"><summary>Lot price list</summary>${pdTableHTML(d.lots, php, { mark: r => d.sub === `Block ${r[1]}, Lot ${r[2]}` && String(r[0]).endsWith('1') })}</details>` : ''}`;
@@ -3291,9 +3895,9 @@ function overviewHTML(d) {
       ${real.props.rows.map(r => `<button class="pd-card" data-pprop="${IDS[r[0]] || ''}"><b>${esc(r[0])}</b><small>${esc(r[c('Location')] || '')} · ${esc(r[c('Type')] || '')}</small><span class="v">${php(r[c('Total Market Value')])}</span><small>Bought for ${php(r[c('Price Bought')])}</small></button>`).join('')}
       ${car.total ? `<button class="pd-card" data-pprop="car"><b>Cars</b><small>${fmtN(car.rows.length)} vehicles · Penang</small><span class="v">${rm(car.total[cv])}</span><small>Bought for ${rm(car.total[car.head.indexOf('OTR Cost (RM)')])}</small></button>` : ''}
     </div>
-    <div class="b-card"><h3>Real estate</h3>${pdTableHTML({ ...real.props, head: real.props.head.map(h => relabel[h] || h) }, php, { drop: ['Class', 'Parking'] })}</div>
-    <div class="b-card"><h3>Transactions</h3>${pdTableHTML(real.tx, php, { drop: ['Class', 'Parking', 'Size', 'Location'] })}</div>
-    ${real.returns.length ? `<div class="b-card"><h3>Pacific Residences returns</h3>${real.returns.map(f => `<div class="pd-fact"><span>${esc(f.label)}</span><b>${/return/i.test(f.label) && f.v < 100 ? +(f.v * 100).toFixed(1) + '%' : /years/i.test(f.label) ? f.v : php(f.v)}</b></div>`).join('')}</div>` : ''}`;
+    <div class="bx-2 pr-2">${propsDonut(d)}${real.returns.length ? `<div class="b-card"><h3>Pacific Residences returns</h3>${real.returns.map(f => `<div class="pd-fact"><span>${esc(f.label)}</span><b>${/return/i.test(f.label) && f.v < 100 ? +(f.v * 100).toFixed(1) + '%' : /years/i.test(f.label) ? f.v : php(f.v)}</b></div>`).join('')}</div>` : ''}</div>
+    ${invMore('pr-real', 'All properties as a table', pdTableHTML({ ...real.props, head: real.props.head.map(h => relabel[h] || h) }, php, { drop: ['Class', 'Parking'] }))}
+    ${invMore('pr-tx', 'Transactions', pdTableHTML(real.tx, php, { drop: ['Class', 'Parking', 'Size', 'Location'] }))}`;
 }
 
 function carHTML(d) {
@@ -3355,7 +3959,7 @@ function renderProps() {
   if (!tabs.some(t => t[0] === P.prop)) P.prop = 'overview';
   const title = (tabs.find(t => t[0] === P.prop) || [])[1];
   const body = P.prop === 'overview' ? overviewHTML(d) : P.prop === 'car' ? carHTML(d) : propertyHTML(d[P.prop], title);
-  return `${propsDonut(d)}<div class="b-months" role="group" aria-label="Property">${tabs.map(([k, l]) => `<button data-pprop="${k}" class="${P.prop === k ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`;
+  return `<div class="inv-tabs pr-tabs"><div class="h-seg seg-pill" role="tablist" aria-label="Property">${tabs.map(([k, l]) => `<button data-pprop="${k}" class="${P.prop === k ? 'on' : ''}" aria-pressed="${P.prop === k}">${l}</button>`).join('')}</div></div>${body}`;
 }
 
 // Insurance charts: coverage (face amount) by insured person, and premiums falling due in the next 12 months.
@@ -3433,18 +4037,54 @@ function renderIns() {
   const addB = (a, v) => showB && iB > 0 ? [...a.slice(0, iB), v, ...a.slice(iB)] : a;
   const polTable = { head: addB(t.head.map(h => h.replace('Povider', 'Provider')), 'Special Paid-Up Bonus'), rows: list.map(r => addB(r, bon[t.rows.indexOf(r)])),
     total: q || P.insWho || !t.total ? null : addB(t.total, bon.reduce((a, v) => a + (+v || 0), 0)) };
+  // v2: one card per policy (as in the mockup), people as pills, charts side by side, history folded
+  const num = v => (typeof v === 'number' ? v : +String(v ?? '').replace(/,/g, '') || 0);
+  const today = todaySerial(), who = r => String(r[c('Insured')]);
+  const byFace = [...people].sort((x, y) => t.rows.filter(r => r[c('Insured')] === y).reduce((a, r) => a + num(r[c('Face Amount')]), 0) - t.rows.filter(r => r[c('Insured')] === x).reduce((a, r) => a + num(r[c('Face Amount')]), 0) || String(x).localeCompare(String(y)));
+  const colOf = k => `var(--viz${(byFace.indexOf(k) % 6) + 1})`;
+  // shortest prefix that tells the people apart (Elmer, Ellie, Evan → Elm, Ell, Ev)
+  const tag = k => { const n = String(k), o = [...people].map(String).filter(x => x !== n); for (let L = 1; L <= n.length; L++) if (!o.some(x => x.slice(0, L).toLowerCase() === n.slice(0, L).toLowerCase())) return n.slice(0, L); return n.slice(0, 3); };
+  const paysOf = r => pays.rows.filter(p => String(p[1]) === String(r[c('Policy No.')]));
+  const status = r => {
+    const nx = r[c('Next Payment')];
+    if (typeof nx !== 'number') return '';
+    const d = nx - today;
+    return d < 0 ? `<span class="h-pill bad">Overdue ${fmtN(-d)} day${d === -1 ? '' : 's'}</span>` : d <= 30 ? `<span class="h-pill warn">Due in ${fmtN(d)} day${d === 1 ? '' : 's'}</span>` : '<span class="h-pill good">✓ Paid</span>';
+  };
+  const cards = list.map(r => {
+    const i = t.rows.indexOf(r), yrs = num(r[c('Years to Pay')]), pl = paysOf(r), done = Math.min(yrs || pl.length, pl.length);
+    const paidAmt = pl.reduce((a, p) => a + num(p[2]), 0) || num(r[c('Paid')]);
+    const fact = (l, v) => `<div><small>${l}</small><b>${v}</b></div>`;
+    return `<div class="b-card ins-pol">
+      <div class="ins-top"><span class="ins-av" style="background:${colOf(r[c('Insured')])}">${esc(tag(r[c('Insured')]))}</span><div class="ins-nm"><b>${esc(who(r))} · ${esc(String(r[c('Povider')] || ''))}</b><small>${esc(String(r[c('Type')] || ''))} · No. ${esc(String(r[c('Policy No.')] || ''))}</small></div>${status(r)}</div>
+      <div class="ins-facts">
+        ${fact('Cover', php(num(r[c('Face Amount')])))}
+        ${fact('Yearly premium', php(num(r[c('Yearly Premium')])))}
+        ${fact('Next due', typeof r[c('Next Payment')] === 'number' ? dayLabel(r[c('Next Payment')]) : '—')}
+        ${fact('Cash value', php(num(r[c('Cash Surrender Value')])))}
+        ${showB ? fact('Paid-up bonus', bon[i] ? php(+bon[i]) : '—') : ''}
+        ${fact('Paid so far', php(paidAmt))}
+      </div>
+      ${yrs ? `<div><div class="ins-yrs"><span>Premium years paid</span><span>${fmtN(done)} of ${fmtN(yrs)}</span></div>
+        <div class="ins-dots" style="grid-template-columns:repeat(${yrs},1fr)">${Array.from({ length: yrs }, (_, k) => `<i class="${k < done ? 'p' : ''}"></i>`).join('')}</div></div>` : ''}
+    </div>`;
+  }).join('');
+  const tot = t.total || [], cash = num(tot[c('Cash Surrender Value')]) || t.rows.reduce((a, r) => a + num(r[c('Cash Surrender Value')]), 0);
+  const prem = num(tot[c('Yearly Premium')]);
   return `
     <div class="b-kpis">
-      ${kpi('Total face amount', php(t.total ? t.total[c('Face Amount')] : 0), `${fmtN(t.rows.length)} policies`)}
-      ${kpi('Yearly premiums', php(t.total ? t.total[c('Yearly Premium')] : 0, 2))}
-      ${nextDate ? kpi('Next due', dayLabel(nextDate), `${php(nextDue.reduce((a, r) => a + (+r[c('Yearly Premium')] || 0), 0))} for ${nextDue.map(r => esc(r[0])).join(' and ')}`) : ''}
-      ${kpi('Paid so far', php(pays.total ? pays.total[2] : 0, 2))}
+      ${kpi('Total cover', php(num(tot[c('Face Amount')])), `${fmtN(t.rows.length)} policies, ${fmtN(people.size)} ${people.size === 1 ? 'person' : 'people'}`)}
+      ${kpi('Yearly premiums', php(prem), `${php(prem / 12)} a month on average`)}
+      ${kpi('Paid so far', php(pays.total ? num(pays.total[2]) : 0), cash ? `Cash value ${php(cash)}` : '')}
+      ${nextDate ? kpi('Next due', dayLabel(nextDate), `${php(nextDue.reduce((a, r) => a + num(r[c('Yearly Premium')]), 0))} for ${nextDue.map(r => esc(r[0])).join(' and ')}`) : ''}
     </div>
-    ${insCharts(t, c)}
-    <div class="b-card"><h3>Policies${P.insWho ? `: ${esc(String(P.insWho))} <button class="b-local" data-pins="">Show all</button>` : ''}</h3>${pdTableHTML(polTable, php)}</div>
-    <div class="b-card"><h3>Payments made</h3>${pdTableHTML(pays, php)}</div>
+    ${people.size > 1 ? `<div class="h-seg seg-pill ins-who" role="group" aria-label="Insured"><button data-pins="" class="${P.insWho ? '' : 'on'}">Everyone</button>${byFace.map(k => `<button data-pins="${esc(String(k))}" class="${P.insWho === k ? 'on' : ''}">${esc(String(k))}</button>`).join('')}</div>` : ''}
+    <div class="ins-grid">${cards}</div>
+    <div class="bx-2 ins-charts">${insCharts(t, c)}</div>
+    ${invMore('i-pay', `Payments made (${fmtN(pays.rows.length)})`, pdTableHTML(pays, php))}
+    ${invMore('i-pol', 'All policies as a table', pdTableHTML(polTable, php))}
     ${ill ? `<details class="b-card"${P.illOpen ? ' open' : ''}><summary>Policy illustrations (projections)</summary>
-      <div class="b-months">${ills.map((x, i) => `<button data-pill="${i}" class="${x === ill ? 'on' : ''}">${esc(x.title.split('—')[0].trim())}</button>`).join('')}</div>${pdTableHTML(ill.table, php)}</details>` : ''}`;
+      <div class="h-seg seg-pill" style="margin-bottom:12px">${ills.map((x, i) => `<button data-pill="${i}" class="${x === ill ? 'on' : ''}">${esc(x.title.split('—')[0].trim())}</button>`).join('')}</div>${pdTableHTML(ill.table, php)}</details>` : ''}`;
 }
 
 function renderRwd() {
@@ -3457,19 +4097,31 @@ function renderRwd() {
   const top = [...avail].sort((a, b) => (+b[c('Peso Value')] || 0) - (+a[c('Peso Value')] || 0))[0];
   const catName = { Miles: 'Airline Miles', Hotel: 'Hotel Points', Rewards: 'Rewards Points', CC: 'Credit Card Points' };
   const rSegs = types.map((x, i) => ({ k: catName[x] || x, v: avail.filter(r => r[c('Type')] === x).reduce((a, r) => a + (+r[c('Peso Value')] || 0), 0), c: `var(--viz${(i % 6) + 1})`, attr: `data-prtype="${esc(x)}"` }));
+  // v2: totals, donut beside the biggest balances, then programs grouped by type (as on Accounts)
+  const val = r => +r[c('Peso Value')] || 0, slot = x => (types.indexOf(x) % 6) + 1, label = x => catName[x] || x;
+  const pts = r => { const v = +r[c('Points/Miles')] || 0; return v ? `${money(v, Number.isInteger(v) ? 0 : 2)} ${r[c('Type')] === 'Miles' ? 'miles' : 'points'}` : ''; };
+  const ranked = [...avail].sort((x, y) => val(y) - val(x)).slice(0, 6), maxV = ranked.length ? val(ranked[0]) : 1;
+  const groups = types.map(x => ({ x, rows: list.filter(r => r[c('Type')] === x) })).filter(g => g.rows.length)
+    .map(g => ({ ...g, tot: g.rows.reduce((a, r) => a + val(r), 0) })).sort((p, q) => q.tot - p.tot);
+  P.rwShut = P.rwShut || new Set();
+  const row = r => { const nm = bankName(String(r[c('Company')] || '')), id = String(r[c('Membership ID')] ?? '').trim();
+    return `<div class="ac-row"><i class="ac-ini" style="--c:var(--viz${slot(r[c('Type')])})">${esc(nm.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·')}</i>
+      <span class="ac-n"><b>${esc(nm)}</b><small>${[r[c('Type')] === 'CC' ? 'Credit card' : r[c('Type')], id ? 'ID ' + id : ''].filter(Boolean).map(esc).join(' · ')}</small></span>
+      <span class="ac-v"><b>${php(val(r))}</b>${pts(r) ? `<small>${pts(r)}</small>` : ''}</span></div>`; };
   return `
-    ${donutCard('Total Value', 'Category', rSegs, php, 'Peso value of balances. Tap a category to show only its programs.')}
-    <div class="b-kpis">
+    <div class="b-kpis rw-kpis">
       ${kpi('Total value', php(totalAll))}
       ${kpi('Programs with a balance', fmtN(avail.length), `of ${fmtN(t.rows.length)} memberships`)}
       ${top ? kpi('Largest balance', esc(bankName(top[c('Company')])), php(top[c('Peso Value')])) : ''}
     </div>
-    <div class="b-months" role="group" aria-label="Type"><button data-prtype="" class="${P.rtype ? '' : 'on'}">All</button>${types.map(x => `<button data-prtype="${esc(x)}" class="${P.rtype === x ? 'on' : ''}">${esc(x === 'CC' ? 'Credit cards' : x)}</button>`).join('')}</div>
-    <div class="b-card">
-      <div class="b-filters"><label><input type="checkbox" id="pRall"${P.rall ? ' checked' : ''}> Include zero balances</label><span class="sum">${fmtN(list.length)} shown · ${php(list.reduce((a, r) => a + (+r[c('Peso Value')] || 0), 0))}</span></div>
-      <div class="b-scroll"><table class="b-t"><thead><tr><th>Program</th><th class="b-hide-m">Type</th><th class="b-hide-m">Membership ID</th><th class="r">Points / miles</th><th class="r">Peso value</th></tr></thead>
-      <tbody>${list.map(r => `<tr><td>${esc(bankName(r[c('Company')] || ''))}</td><td class="b-hide-m">${esc(r[c('Type')] === 'CC' ? 'Credit card' : r[c('Type')] || '')}</td><td class="b-hide-m">${esc(String(r[c('Membership ID')] ?? '').trim())}</td><td class="r">${money(r[c('Points/Miles')], Number.isInteger(+r[c('Points/Miles')]) ? 0 : 2)}</td><td class="r">${php(r[c('Peso Value')])}</td></tr>`).join('') || '<tr><td colspan="5">Nothing matches.</td></tr>'}</tbody></table></div>
-    </div>`;
+    <div class="bx-2 pr-2">${donutCard('Total Value', 'Category', rSegs, php, 'Peso value of balances. Tap a category to show only its programs.')}
+      ${ranked.length ? `<div class="b-card"><h3>Biggest Balances</h3><div class="ac-rank">${ranked.map(r => `<div><div class="t"><span>${esc(bankName(String(r[c('Company')] || '')))}</span><b>${php(val(r))}</b></div><div class="b"><i style="width:${(val(r) / maxV * 100).toFixed(1)}%;background:var(--viz${slot(r[c('Type')])})"></i></div></div>`).join('')}</div></div>` : ''}</div>
+    <div class="ac-head"><h3>Programs</h3>
+      <div class="h-seg seg-pill" role="group" aria-label="Type"><button data-prtype="" class="${P.rtype ? '' : 'on'}">All</button>${types.map(x => `<button data-prtype="${esc(x)}" class="${P.rtype === x ? 'on' : ''}">${esc(x === 'CC' ? 'Credit cards' : x)}</button>`).join('')}</div>
+      <div class="b-filters"><label><input type="checkbox" id="pRall"${P.rall ? ' checked' : ''}> Include zero balances</label><span class="sum">${fmtN(list.length)} shown · ${php(list.reduce((a, r) => a + val(r), 0))}</span></div></div>
+    ${groups.map(g => { const shut = P.rwShut.has(g.x); return `<section class="b-card ac-grp${shut ? ' shut' : ''}">
+      <button class="ac-gh" data-rwgrp="${esc(g.x)}" aria-expanded="${!shut}"><i class="dot" style="background:var(--viz${slot(g.x)})"></i><b>${esc(label(g.x))}</b><small>${fmtN(g.rows.length)} program${g.rows.length === 1 ? '' : 's'}</small><span class="ac-gt">${php(g.tot)}</span><span class="ac-car">▾</span></button>
+      ${shut ? '' : `<div class="ac-rows">${g.rows.map(row).join('')}</div>`}</section>`; }).join('')}`;
 }
 
 const usdFmt = (n, dp = 0) => (n < 0 ? '−$' : '$') + money(Math.abs(n), dp);
@@ -3507,6 +4159,10 @@ const invMore = (key, title, inner) => `<details class="b-card" data-dk="${key}"
 const newestFirst = (list, h) => [...list].sort((a, b) => (+b[h] || 0) - (+a[h] || 0));
 const perfRows = t => newestFirst(t.rows.filter(r => r['End Value'] != null), 'Date');
 const invSearch = (r, keys) => !P.q || keys.map(k => r[k] ?? '').join(' ').toLowerCase().includes(P.q.toLowerCase());
+// Returns against a benchmark column (PSEi on the php sheet); falls back to the plain list
+const benchCard = list => (list.length && (list.bench || []).length && list.some(x => list.bench.some(n => x.b[n] != null))
+  ? `<div class="b-card"><h3>Returns</h3>${invTable({ rows: list.map(x => ({ Period: x.label, Portfolio: x.v, ...x.b })) }, [['Period', 'text'], ['Portfolio', 'pct'], ...list.bench.map(n => [n, 'pct'])], usdFmt)}</div>`
+  : `<div class="pd-facts">${metricCard(list)}</div>`);
 const metricCard = (list) => (list.length ? `<div class="b-card"><h3>Returns</h3>${list.map(f => `<div class="pd-fact"><span>${esc(f.label)}</span><b>${pct2(f.v)}</b></div>`).join('')}</div>` : '');
 
 function invUSD(d) {
@@ -3534,17 +4190,17 @@ function invUSD(d) {
       ${kpi('Cash', f(t.Cash || 0))}
     </div>
     <div class="b-card"><h3>Accounts</h3>${invTable(a, [['Account Alias', 'text', { label: 'Account' }], ['Account Number', 'text', { hide: 1, label: 'Number' }], ['Net Liquidity', 'money'], ['Day Change', 'signed'], ['Cash', 'money', { hide: 1 }], ['Capital', 'money', { hide: 1 }], ['Realized', 'signed', { hide: 1 }], ['Unrealized', 'signed'], ['Broker', 'text', { hide: 1 }], ['Account Start', 'date', { hide: 1, label: 'Started' }]], f)}</div>
-    ${m ? `<div class="b-card"><h3>Returns against SPY and QQQ</h3>${invTable({ rows: m.rows.map(r => ({ ...r, 'Return Metrics': String(r['Return Metrics']).trim() })) }, [['Return Metrics', 'text', { label: 'Period' }], ['Portfolio', 'pct'], ['SPY', 'pct'], ['QQQ', 'pct']], f)}</div>` : ''}
+    ${m ? `<div class="b-card"><h3>Returns</h3>${invTable({ rows: m.rows.map(r => ({ ...r, 'Return Metrics': String(r['Return Metrics']).trim() })) }, [['Return Metrics', 'text', { label: 'Period' }], ['Portfolio', 'pct'], ['SPY', 'pct'], ['QQQ', 'pct']], f)}</div>` : ''}
     <div class="b-card"><h3>Holdings</h3>
-      <div class="b-months" style="margin-top:8px" role="group" aria-label="Account"><button data-phold="" class="${P.hold ? '' : 'on'}">All accounts</button>${names.map(n => `<button data-phold="${esc(n)}" class="${P.hold === n ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
+      <div class="h-seg seg-pill inv-acc" role="group" aria-label="Account"><button data-phold="" class="${P.hold ? '' : 'on'}">All accounts</button>${names.map(n => `<button data-phold="${esc(n)}" class="${P.hold === n ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
       ${invTable({ rows: list }, [['Symbol', 'text'], ['Alias', 'text', { label: 'Account', hide: 1 }], ['Current Price', 'price', { label: 'Price' }], ['Change', 'pct', { hide: 1 }], ['Ave Purchase', 'price', { label: 'Average', hide: 1 }], ['Shares', 'qty'], ['Value (USD)', 'money', { label: 'Value' }], ['Returns', 'signed', { label: 'Return' }], ['Return %', 'pct'], ['Day Change', 'signed', { hide: 1 }], ['Target Shares', 'qty', { label: 'Target', hide: 1 }], ['Transition', 'text', { hide: 1 }], ['Proceeds To', 'text', { hide: 1 }]], f, { total: { Symbol: `${fmtN(list.length)} positions`, 'Value (USD)': sum('Value (USD)'), Returns: sum('Returns'), 'Day Change': sum('Day Change') } })}
     </div>
     ${openOpts.length ? `<div class="b-card"><h3>Options</h3>${invTable({ rows: openOpts.map(r => ({ ...r, Alias: alias[r.Account] || r.Account })) }, [['Symbol', 'text'], ['Right', 'text'], ['Strike', 'price'], ['Expiry', 'date'], ['Contracts', 'qty'], ['Ave Premium', 'price', { hide: 1 }], ['Value (USD)', 'money', { label: 'Value' }], ['Unrealized', 'signed'], ['Alias', 'text', { label: 'Account', hide: 1 }]], f)}</div>` : ''}
-    ${d.builder.rows.length ? `<div class="b-card"><h3>Portfolio builder</h3>${invTable(d.builder, [['Ticker', 'text'], ['Sector', 'text', { hide: 1 }], ['Target Alloc', 'pct', { label: 'Target' }], ['Current', 'price', { label: 'Price', hide: 1 }], ['Target Value', 'money', { hide: 1 }], ['Current Value', 'money'], ['Alloc Progress', 'pct', { label: 'Progress' }], ['Units to Buy', 'qty', { hide: 1 }]], f)}</div>` : ''}
     ${invMore('u-perf', 'Monthly performance', invTable({ rows: perfRows(d.perf) }, [['Date', 'month', { label: 'Month' }], ['Cash In/Out', 'signed', { hide: 1 }], ['End Value', 'money'], ['Return', 'signed', { hide: 1 }], ['Return %', 'pct'], ['Realized', 'signed', { hide: 1 }], ['PvsS', 'pct', { label: 'vs SPY' }], ['PvsQ', 'pct', { label: 'vs QQQ' }]], f))}
     ${invMore('u-dep', 'Deposits and transfers', invTable({ rows: newestFirst(d.deposits.rows, 'Deposit Date') }, [['Deposit Date', 'date', { label: 'Date' }], ['Account', 'text', { hide: 1 }], ['USD', 'signed', { label: 'Amount' }], ['Recipient', 'text', { label: 'Type', hide: 1 }], ['Recepient', 'text', { label: 'Via' }], ['Flow Type', 'text', { label: 'Flow', hide: 1 }]], f))}
     ${invMore('u-div', 'Dividends', invTable({ rows: newestFirst(d.dividends.rows, 'Pay Date') }, [['Symbol', 'text'], ['Ex Date', 'date', { hide: 1 }], ['Pay Date', 'date'], ['Quantity', 'qty', { hide: 1 }], ['Gross Amount', 'money2', { label: 'Gross', hide: 1 }], ['Tax', 'money2', { hide: 1 }], ['Net Amount', 'money2', { label: 'Net' }], ['Account', 'text', { hide: 1 }]], f))}
-    ${invMore('u-int', 'Interest', invTable({ rows: newestFirst(d.interests.rows, 'Date') }, [['Date', 'date'], ['AccountFromIB', 'text', { label: 'Account', hide: 1 }], ['Description', 'text', { hide: 1 }], ['Amount', 'money2', { hide: 1 }], ['Net', 'money2']], f))}`;
+    ${invMore('u-int', 'Interest', invTable({ rows: newestFirst(d.interests.rows, 'Date') }, [['Date', 'date'], ['AccountFromIB', 'text', { label: 'Account', hide: 1 }], ['Description', 'text', { hide: 1 }], ['Amount', 'money2', { hide: 1 }], ['Net', 'money2']], f))}
+    ${d.builder.rows.length ? invMore('u-bld', 'Portfolio builder', `${invTable(d.builder, [['Ticker', 'text'], ['Sector', 'text', { hide: 1 }], ['Target Alloc', 'pct', { label: 'Target' }], ['Current', 'price', { label: 'Price', hide: 1 }], ['Target Value', 'money', { hide: 1 }], ['Current Value', 'money'], ['Alloc Progress', 'pct', { label: 'Progress' }], ['Units to Buy', 'qty', { hide: 1 }]], f)}`) : ''}`;
 }
 
 // Pag-IBIG MP2 and the Philippine retirement funds (regular Pag-IBIG, SSS), from the Accounts sheet. Family browsers only
@@ -3602,7 +4258,7 @@ function phRetire() {
   if (nw && nw.years && nw.years.length) {
     const k = p => Object.keys(nw.series).find(x => x.startsWith(p)), sv = nw.series[k('MP2 savings')] || [], dr = nw.series[k('House build balance drawn from MP2')] || [];
     if (sv.some(v => v != null)) plan = invMore('p-mp2plan', 'MP2 in the Net Worth Plan', `<div class="b-scroll"><table class="b-t"><thead><tr><th>Year</th><th class="r">MP2 savings</th>${dr.some(v => v) ? '<th class="r">Drawn for house build</th>' : ''}</tr></thead><tbody>${nw.years.map((y, i) => `<tr><td>${y}</td><td class="r">${phpM(sv[i])}</td>${dr.some(v => v) ? `<td class="r">${dr[i] ? phpM(Math.abs(dr[i])) : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>
-      <div class="nw-yn">Year-end, from the Net Worth plan. Only you see this.</div>`);
+      <div class="nw-yn">Year-end, from the Net Worth plan.</div>`);
   }
   return `<div class="b-card"><h3>Pag-IBIG MP2 and Retirement</h3>
     <div class="b-kpis sn-pay">
@@ -3646,7 +4302,7 @@ function invPHP(d) {
       ${kpi('Cash', f(t.Cash || 0))}
     </div>
     <div class="b-card"><h3>Accounts</h3>${invTable({ rows: accts, total: a.total }, [['Account Alias', 'text', { label: 'Account' }], ['Broker', 'text', { hide: 1 }], ['Account Number', 'text', { hide: 1, label: 'Number' }], ['Status', 'text'], ['Net Liquidity', 'money'], ['Day Change', 'signed', { hide: 1 }], ['Capital', 'money', { hide: 1 }], ['Realized', 'signed', { hide: 1 }], ['Unrealized', 'signed']], f)}</div>
-    <div class="pd-facts">${metricCard(d.metrics)}</div>
+    ${benchCard(d.metrics)}
     <div class="b-card"><h3>Stocks</h3>${chips('data-pstk', P.pstk, stockAccts)}${invTable({ rows: stocks, total: totalOf(stocks, ['Value', 'Unrealized', 'Day Change', 'Target ₱', 'Buy/(Sell) ₱'], { Ticker: `${fmtN(stocks.length)} position${stocks.length === 1 ? '' : 's'}` }) }, [['Ticker', 'text'], ['Account', 'text', { hide: 1 }], ['Price', 'price'], ['Change', 'pct', { hide: 1 }], ['Ave Price', 'price', { label: 'Average', hide: 1 }], ['Holdings', 'qty', { label: 'Shares' }], ['Value', 'money'], ['Unrealized', 'signed'], ['Unrealized %', 'pct', { hide: 1 }], ['Day Change', 'signed', { hide: 1 }], ['Action', 'text', { hide: 1 }], ['Target ₱', 'money', { label: 'Target', hide: 1 }], ['Buy/(Sell) ₱', 'signed', { label: 'Buy / (sell)', hide: 1 }], ['Div Yield', 'pct', { hide: 1 }], ['Ex-Date', 'date', { hide: 1 }]], f)}</div>
     <div class="b-card"><h3>Funds</h3>${chips('data-pfnd', P.pfnd, fundAccts)}${invTable({ rows: funds, total: totalOf(funds, ['Value', 'Unrealized', 'Target', 'Buy/Sell'], { 'Fund Name': `${fmtN(funds.length)} fund${funds.length === 1 ? '' : 's'}` }) }, [['Fund Name', 'text', { label: 'Fund' }], ['Account', 'text', { hide: 1 }], ['Price', 'price', { hide: 1 }], ['Average Price', 'price', { label: 'Average', hide: 1 }], ['Holdings', 'qty', { hide: 1 }], ['Value', 'money'], ['Unrealized', 'signed'], ['Unrealized %', 'pct', { hide: 1 }], ['Target', 'money', { hide: 1 }], ['Buy/Sell', 'signed', { label: 'Buy / (sell)', hide: 1 }], ['Yield', 'pct', { hide: 1 }]], f)}</div>
     ${phRetire()}
@@ -3669,7 +4325,7 @@ function invSGD(d) {
       ${kpi('Realized', plus(t.Realized || 0, f), `Dividends ${f(t.Dividends || 0)}`)}
     </div>
     <div class="b-card"><h3>Account</h3>${invTable(a, [['Account Alias', 'text', { label: 'Account' }], ['Broker', 'text'], ['Account Number', 'text', { hide: 1, label: 'Number' }], ['Net Liquidity', 'money'], ['Capital', 'money', { hide: 1 }], ['Unrealized', 'signed'], ['Account Start', 'date', { hide: 1, label: 'Started' }]], f, { noTotal: true })}</div>
-    <div class="pd-facts">${metricCard(d.metrics)}</div>
+    ${benchCard(Object.assign(d.metrics.filter(x => !/^\d{4} Return$/.test(x.label)), { bench: d.metrics.bench }))}
     <div class="b-card"><h3>Holdings</h3>${invTable({ rows: holds, total: P.q ? null : d.holds.total }, [['Symbol', 'text', { label: 'Fund' }], ['Category', 'text', { hide: 1 }], ['Fund House', 'text', { hide: 1 }], ['Price', 'price', { hide: 1 }], ['Ave Purchase', 'price', { label: 'Average', hide: 1 }], ['Units', 'qty', { hide: 1 }], ['Market Value', 'money', { label: 'Value' }], ['Allocation', 'pct', { hide: 1 }], ['Unrealized', 'signed'], ['Unrealized %', 'pct']], f)}</div>
     ${invMore('s-perf', 'Monthly performance', invTable({ rows: perfRows(d.perf) }, [['Date', 'month', { label: 'Month' }], ['Cash In', 'signed', { hide: 1 }], ['End Value', 'money'], ['Return', 'signed'], ['Return %', 'pct']], f))}
     ${invMore('s-tr', 'Trades', invTable({ rows: newestFirst(d.trades.rows, 'Date') }, [['Date', 'date'], ['Symbol', 'text', { label: 'Fund' }], ['Type', 'text'], ['Units', 'qty'], ['Transaction Value', 'money2', { label: 'Value', hide: 1 }], ['Per Unit Price', 'price', { hide: 1 }]], f))}`;
@@ -3708,14 +4364,33 @@ function renderAcct() {
   const [topName, topVal] = [...byInst].sort((a, b) => b[1] - a[1])[0] || ['', 0];
   const foreign = assetsRows.filter(r => r.Currency !== 'PHP'), cash = sum(live.filter(r => r['Asset Class'] === 'Cash'));
   const q = P.q.toLowerCase(), cols = [...(OWNER && !P.acOwner ? [['Account Owner', 0, 'Owner']] : []), ['Asset Class'], ['Subclass'], ['Institution'], ['Account Type'], ['Purpose'], ['Currency'], ['Current Amount', 0, 'Amount (local)'], ['Peso Value', 0, 'Peso value']];
-  const list = (P.acZero ? all : live).filter(r => (!P.acClass || r['Asset Class'] === P.acClass) && (!q || [r['Account Owner'], r['Asset Class'], r.Subclass, r.Institution, r['Account Type'], r.Purpose, r.Currency].join(' ').toLowerCase().includes(q)));
+  const shownBase = P.acZero ? all : all.filter(r => has(r) || r['Asset Class'] === 'Insurance');   // a policy is worth listing even before it has a cash value
+  const list = shownBase.filter(r => (!P.acClass || r['Asset Class'] === P.acClass) && (!q || [r['Account Owner'], r['Asset Class'], r.Subclass, r.Institution, r['Account Type'], r.Purpose, r.Currency].join(' ').toLowerCase().includes(q)));
   const { k, d } = P.acSort;
   list.sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k] ?? '').localeCompare(String(b[k] ?? ''))) * d);
   const num = h => /Amount|Value/.test(h);
+  const showOwner = OWNER && !P.acOwner;
+  const brk = P.acBrk || 'cur', brkTabs = [['cur', 'Currency', r => r.Currency], ['pur', 'Purpose', r => r.Purpose], ['inst', 'Institution', r => r.Institution]];
+  const ranked = acRanked('', '', assetsRows, brkTabs.find(t => t[0] === brk)[2], assets).replace(/^<div class="b-card"><h3><\/h3>/, '').replace(/<\/div>$/, '');
+  // accounts grouped by asset class, biggest class first; rows by peso value
+  const grp = new Map();
+  for (const r of list) { const c = r['Asset Class'] || 'Other'; (grp.get(c) || grp.set(c, []).get(c)).push(r); }
+  const groups = [...grp].map(([c, rows]) => ({ c, rows: rows.sort((x, y) => y['Peso Value'] - x['Peso Value']), tot: sum(rows) })).sort((x, y) => y.tot - x.tot);
+  P.acShut = P.acShut || new Set();
+  const row = r => {
+    const inst = bankName(String(r.Institution ?? '')), local = r.Currency && r.Currency !== 'PHP' ? `${esc(r.Currency)} ${(r['Current Amount'] < 0 ? '−' : '') + money(Math.abs(r['Current Amount']), 2)}` : '';
+    const sub = [r['Account Type'], r.Subclass !== r['Asset Class'] ? r.Subclass : '', r.Purpose].filter(Boolean).map(x => esc(bankName(String(x)))).join(' · ');
+    return `<div class="ac-row${r['Peso Value'] < 0 ? ' neg' : ''}"><i class="ac-ini" style="--c:var(--viz${slot(r['Asset Class'])})">${esc(inst.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·')}</i>
+      <span class="ac-n"><b>${esc(inst)}</b><small>${sub}</small></span>
+      ${showOwner ? `<span class="ac-who">${esc(r['Account Owner'] || '')}</span>` : ''}
+      <span class="ac-v"><b>${phpFmt(r['Peso Value'])}</b>${local ? `<small>${local}</small>` : ''}</span></div>`;
+  };
   return `
-    ${owners.length > 1 ? `<div class="b-months" role="group" aria-label="Owner" style="margin-top:0"><button data-acowner="" class="${P.acOwner ? '' : 'on'}">All</button>${owners.map(o => `<button data-acowner="${esc(o)}" class="${P.acOwner === o ? 'on' : ''}">${esc(o)}</button>`).join('')}<span class="b-sub" style="align-self:center">Only you see other owners</span></div>` : ''}
-    ${CFG.personalFile.accountsNote && (!OWNER || P.acOwner === mine) ? `<p class="b-sub" style="margin:-4px 0 12px">${esc(CFG.personalFile.accountsNote)}</p>` : ''}
-    <div class="b-kpis">
+    <div class="ac-top">
+      ${owners.length > 1 ? `<div class="h-seg ac-owners" role="group" aria-label="Owner"><button data-acowner="" class="${P.acOwner ? '' : 'on'}">All</button>${owners.map(o => `<button data-acowner="${esc(o)}" class="${P.acOwner === o ? 'on' : ''}">${esc(o)}</button>`).join('')}</div>` : ''}
+      ${CFG.personalFile.accountsNote && (!OWNER || P.acOwner === mine) ? `<span class="b-sub">${esc(CFG.personalFile.accountsNote)}</span>` : ''}
+    </div>
+    <div class="b-kpis ac-kpis">
       ${kpi('Net worth', php(net), `${fmtN(live.length)} accounts with a balance`)}
       ${kpi('Total assets', php(assets))}
       ${kpi('Debts', php(Math.abs(debt)), `${pctOf(Math.abs(debt)).toFixed(1)}% of assets`)}
@@ -3723,17 +4398,15 @@ function renderAcct() {
       ${topName ? kpi('Largest holding', esc(topName), `${php(topVal)}, ${Math.round(pctOf(topVal))}% of assets`) : ''}
       ${kpi('Held outside pesos', Math.round(pctOf(sum(foreign))) + '%', php(sum(foreign)))}
     </div>
-    ${donutCard('Assets by Class:', 'Asset Class', classes.map(([c, v]) => ({ k: c, v, c: `var(--viz${slot(c)})`, attr: `data-acclass="${esc(c)}"` })), php, 'Excludes debts. Tap a class to show only its accounts.')}
-    <div class="b-3">
-      ${acRanked('By currency', '', assetsRows, r => r.Currency, assets)}
-      ${acRanked('By purpose', '', assetsRows, r => r.Purpose, assets)}
-      ${acRanked('Largest holdings', '', assetsRows, r => r.Institution, assets)}
+    <div class="bx-2">
+      ${donutCard('Assets by Class:', 'Asset Class', classes.map(([c, v]) => ({ k: c, v, c: `var(--viz${slot(c)})`, attr: `data-acclass="${esc(c)}"` })), php, 'Excludes debts. Tap a class to show only its accounts.')}
+      <div class="b-card"><div class="bx-h"><h3>Where It Sits</h3><div class="h-seg" role="tablist" aria-label="Breakdown">${brkTabs.map(([k2, l]) => `<button data-acbrk="${k2}" class="${brk === k2 ? 'on' : ''}" aria-pressed="${brk === k2}">${l}</button>`).join('')}</div></div>${ranked}</div>
     </div>
-    <div class="b-card"><h3>Accounts</h3>
-      <div class="b-filters">${P.acClass ? `<button class="b-link" data-acclass="${esc(P.acClass)}">${esc(P.acClass)} ✕</button>` : ''}<label><input type="checkbox" id="pAcZero"${P.acZero ? ' checked' : ''}> Include zero balances (${fmtN(all.length - live.length)})</label><span class="sum">${fmtN(list.length)} shown · ${php(sum(list))}</span></div>
-      <div class="b-scroll"><table class="b-t"><thead><tr>${cols.map(([h, hide, label]) => `<th class="${[num(h) ? 'r' : '', hide ? 'b-hide-m' : ''].join(' ')}" aria-sort="${k === h ? (d > 0 ? 'ascending' : 'descending') : 'none'}"><button data-acsort="${esc(h)}">${esc(label || h)}${k === h ? (d > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
-      <tbody>${list.map(r => `<tr>${cols.map(([h, hide]) => `<td class="${[num(h) ? 'r' : '', hide ? 'b-hide-m' : ''].join(' ')}">${h === 'Peso Value' ? phpFmt(r[h]) : h === 'Current Amount' ? (r[h] < 0 ? '−' : '') + money(Math.abs(r[h]), 2) : esc(bankName(String(r[h] ?? '')))}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}">Nothing matches.</td></tr>`}</tbody></table></div>
-    </div>`;
+    <div class="ac-head"><h3>Accounts</h3>
+      <div class="b-filters">${P.acClass ? `<button class="chip on" data-acclass="${esc(P.acClass)}">${esc(P.acClass)} ✕</button>` : ''}<label><input type="checkbox" id="pAcZero"${P.acZero ? ' checked' : ''}> Include zero balances (${fmtN(all.length - all.filter(r => has(r) || r['Asset Class'] === 'Insurance').length)})</label><span class="sum">${fmtN(list.length)} shown · ${php(sum(list))}</span></div></div>
+    ${groups.length ? groups.map(g => { const shut = P.acShut.has(g.c); return `<section class="b-card ac-grp${shut ? ' shut' : ''}">
+      <button class="ac-gh" data-acgrp="${esc(g.c)}" aria-expanded="${!shut}"><i class="dot" style="background:var(--viz${slot(g.c)})"></i><b>${esc(g.c)}</b><small>${fmtN(g.rows.length)} account${g.rows.length === 1 ? '' : 's'}</small><span class="ac-gt">${phpFmt(g.tot)}</span><span class="ac-car">▾</span></button>
+      ${shut ? '' : `<div class="ac-rows">${g.rows.map(row).join('')}</div>`}</section>`; }).join('') : '<div class="b-card"><p class="note" style="margin:0">Nothing matches.</p></div>'}`;
 }
 
 // Malaysia: the EPF (KWSP) retirement fund, in MYR. The balance and dividend rate come from the Accounts sheet (everyone who
@@ -3777,7 +4450,7 @@ function invMY() {
     ${contrib.length ? `<div class="b-card"><h3>Contributions by Payslip</h3>${invTable({ rows: [...contrib].reverse(), total: { 'Pay Date': 'Total', You: cYou, Employer: cCo, Total: cYou + cCo } }, [['Pay Date', 'date', { label: 'Paid' }], ['You', 'money2'], ['Employer', 'money2'], ['Total', 'money2'], ['Running Total', 'money2', { hide: 1 }]], rm)}
       <div class="nw-yn">From the payslips in the Sandisk sheet.</div></div>` : ''}
     ${proj.length ? invMore('my-proj', 'Projected EPF Balance', `<div class="b-scroll"><table class="b-t"><thead><tr><th>Year</th><th class="r">MYR</th><th class="r">Pesos</th></tr></thead><tbody>${proj.map(r => `<tr class="${r.retire ? 'pd-next' : ''}"><td>${r.Year}${r.retire ? ' (retire)' : ''}</td><td class="r">${r.MYR == null ? '' : rm(r.MYR)}</td><td class="r">${phpM(r.PHP)}</td></tr>`).join('')}</tbody></table></div>
-      <div class="nw-yn">Year-end, from the Net Worth plan; MYR at the plan's MYR/PHP rate. Only you see this.</div>`) : ''}`;
+      <div class="nw-yn">Year-end, from the Net Worth plan; MYR at the plan's MYR/PHP rate.</div>`) : ''}`;
 }
 // Investments across countries, in US dollars, as a donut like the Sandisk holdings summary. Each slice is the net liquidity its
 // sub-tab shows (in your view including Ellie's and Evan's accounts), converted at the Accounts sheet's own exchange rates.
@@ -3817,18 +4490,19 @@ function invOverview(d) {
     <div class="sn-hold-body">
       <svg class="sn-donut" viewBox="0 0 180 180" role="img" aria-label="Investments by country">${ring}</svg>
       <div class="b-scroll"><table class="b-t"><thead><tr><th>Country</th><th class="r">Allocation</th><th class="r b-hide-m">Local Value</th><th class="r">Value (USD)</th></tr></thead><tbody>
-        ${segs.map(x => `<tr class="iv-row" data-pinv="${x.tab}"><td><i class="sn-sw" style="background:${x.c}"></i>${esc(x.k)}</td><td class="r">${pc(Math.max(0, x.v))}</td><td class="r b-hide-m">${x.cur === 'USD' ? '' : x.f(x.loc)}</td><td class="r">${usdFmt(x.v)}</td></tr>`).join('')}
+        ${segs.map(x => `<tr class="iv-row" data-pinv="${x.tab}"><td><i class="sn-sw" style="background:${x.c}"></i>${esc(x.k)}</td><td class="r">${pc(Math.max(0, x.v))}</td><td class="r b-hide-m">${x.f(x.loc)}</td><td class="r">${usdFmt(x.v)}</td></tr>`).join('')}
         <tr class="tot"><td>Total</td><td class="r">100.00%</td><td class="b-hide-m"></td><td class="r">${usdFmt(total)}</td></tr>
       </tbody></table></div>
     </div>
     <div class="nw-yn">${usOthers.length || [...pf.mp2, ...pf.ret].some(r => r['Account Owner'] !== mine) ? `Includes ${[...new Set([...usOthers, ...pf.mp2, ...pf.ret].map(r => r['Account Owner']).filter(o => o && o !== mine))].map(esc).join(' and ')}'s accounts. ` : ''}Converted to US dollars at the Accounts sheet's exchange rates. Tap a country to open it.</div>
   </div>`;
 }
+const V2_PD = ['acct', 'inv', 'nwp', 'ins', 'props', 'rwd', 'sndk'];
 function renderInv() {
   const tabs = [['usd', 'US / Global'], ['php', 'Philippines'], ['sgd', 'Singapore'], ['my', 'Malaysia']], d = P.data.inv;
   if (!tabs.some(t => t[0] === P.inv)) P.inv = 'usd';
   return `    ${invOverview(d)}
-    <div class="b-months" role="group" aria-label="Portfolio">${tabs.map(([k, l]) => `<button data-pinv="${k}" class="${P.inv === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="inv-tabs"><div class="h-seg seg-pill" role="tablist" aria-label="Portfolio">${tabs.map(([k, l]) => `<button data-pinv="${k}" class="${P.inv === k ? 'on' : ''}" aria-pressed="${P.inv === k}">${l}</button>`).join('')}</div></div>
     ${P.inv === 'usd' ? invUSD(d.usd) : P.inv === 'php' ? invPHP(d.php) : P.inv === 'my' ? invMY() : invSGD(d.sgd)}`;
 }
 
@@ -3951,7 +4625,7 @@ function sndkPayChart(raw, m) {
     <div class="nw-yn">Gross pay each month, split into take-home pay and deductions. Payslips are counted in the month they pay for.${part}</div>`;
 }
 // Salary & Payroll (payslips), in the payslip currency (MYR). Rows with no pay yet are the template's future dates.
-function sndkPay(t) {
+function sndkPay(t, split) {
   if (!t || !t.rows) return '';
   const rows = payPeriods(t.rows.filter(r => (r['Gross Pay'] || 0) > 0));
   if (!rows.length) return '';
@@ -3968,9 +4642,8 @@ function sndkPay(t) {
       ${kpi('Income tax (PCB)', m(last['YTD Tax'] ?? T['PCB / Income Tax'] ?? 0), (last['YTD ESPP'] || T['ESPP Deduction']) ? `ESPP ${m(last['YTD ESPP'] || T['ESPP Deduction'])}` : '')}
     </div>
     ${sndkPayChart(t.rows.filter(r => (r['Gross Pay'] || 0) > 0), m)}
-    ${invTable({ rows: newestFirst(rows, 'Pay Date'), total: t.total }, [['Pay Date', 'date', { label: 'Paid' }], ['Pay Period', 'text', { label: 'Period', hide: 1 }], ['Basic Salary', 'money2', { label: 'Basic', hide: 1 }], ['Allowances', 'money2', { hide: 1 }], ['Bonus / Commission', 'money2', { label: 'Bonus', hide: 1 }], ['Gross Pay', 'money2', { label: 'Gross' }], ['EPF (Employee)', 'money2', { label: 'EPF', hide: 1 }], ['PCB / Income Tax', 'money2', { label: 'Tax', hide: 1 }], ['ESPP Deduction', 'money2', { label: 'ESPP', hide: 1 }], ['Total Deductions', 'money2', { label: 'Deductions', hide: 1 }], ['Net Pay', 'money2', { label: 'Net' }]], m)}
-    ${invMore('k-payn', 'Payslip notes', rows.filter(r => r.Notes).map(r => `<div class="pd-fact"><span>${dayLabel(r['Pay Date'])}</span><b style="font-weight:400;text-align:right">${esc(String(r.Notes))}</b></div>`).join('') || '<p>No notes.</p>')}
-  </div>`;
+    ${split ? '' : `${invTable({ rows: newestFirst(rows, 'Pay Date'), total: t.total }, [['Pay Date', 'date', { label: 'Paid' }], ['Pay Period', 'text', { label: 'Period', hide: 1 }], ['Basic Salary', 'money2', { label: 'Basic', hide: 1 }], ['Allowances', 'money2', { hide: 1 }], ['Bonus / Commission', 'money2', { label: 'Bonus', hide: 1 }], ['Gross Pay', 'money2', { label: 'Gross' }], ['EPF (Employee)', 'money2', { label: 'EPF', hide: 1 }], ['PCB / Income Tax', 'money2', { label: 'Tax', hide: 1 }], ['ESPP Deduction', 'money2', { label: 'ESPP', hide: 1 }], ['Total Deductions', 'money2', { label: 'Deductions', hide: 1 }], ['Net Pay', 'money2', { label: 'Net' }]], m)}${rows.some(r => r.Notes) ? invMore('k-payn', 'Payslip notes', rows.filter(r => r.Notes).map(r => `<div class="pd-fact"><span>${dayLabel(r['Pay Date'])}</span><b style="font-weight:400;text-align:right">${esc(String(r.Notes))}</b></div>`).join('')) : ''}`}
+  </div>${split ? `<div class="b-card"><h3>Payslips</h3>${invTable({ rows: newestFirst(rows, 'Pay Date'), total: t.total }, [['Pay Date', 'date', { label: 'Paid' }], ['Pay Period', 'text', { label: 'Period', hide: 1 }], ['Basic Salary', 'money2', { label: 'Basic', hide: 1 }], ['Allowances', 'money2', { hide: 1 }], ['Bonus / Commission', 'money2', { label: 'Bonus', hide: 1 }], ['Gross Pay', 'money2', { label: 'Gross' }], ['EPF (Employee)', 'money2', { label: 'EPF', hide: 1 }], ['PCB / Income Tax', 'money2', { label: 'Tax', hide: 1 }], ['ESPP Deduction', 'money2', { label: 'ESPP', hide: 1 }], ['Total Deductions', 'money2', { label: 'Deductions', hide: 1 }], ['Net Pay', 'money2', { label: 'Net' }]], m)}${rows.some(r => r.Notes) ? invMore('k-payn', 'Payslip notes', rows.filter(r => r.Notes).map(r => `<div class="pd-fact"><span>${dayLabel(r['Pay Date'])}</span><b style="font-weight:400;text-align:right">${esc(String(r.Notes))}</b></div>`).join('')) : ''}</div>` : ''}`;
 }
 function renderSndk() {
   const d = P.data.sndk;
@@ -3984,25 +4657,29 @@ function renderSndk() {
   const next = d.grants.rows.map(r => r['Next Vest Date']).filter(v => typeof v === 'number').sort((a, b) => a - b)[0];
   const fx = val(d.market, 'USD/PHP');
   // two sub-tabs: Salary (payslips) and Stocks (equity awards, ESPP, holdings)
-  const sk = P.sk === 'stocks' ? 'stocks' : 'pay';
-  const tabs = `<div class="b-months" role="group" aria-label="Sandisk" style="margin-top:0">${[['pay', 'Salary'], ['stocks', 'Stocks']].map(([k, l]) => `<button data-psk="${k}" class="${sk === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  if (sk === 'pay') return tabs + (sndkPay(d.payroll) || pdEmpty('No payslips entered yet. They show here once they are in the sndk sheet.'));
+  // one screen: salary first, then stocks under their own heading
+  const pay = sndkPay(d.payroll, true) || '', cut = pay.includes('<div class="b-card"><h3>Payslips</h3>') ? pay.indexOf('<div class="b-card"><h3>Payslips</h3>') : pay.length;
+  const tabs = `<div class="sk-2"><div class="sk-col"><div class="sk-sec"><h3>Salary</h3></div>${pay.slice(0, cut)}</div><div class="sk-col"><div class="sk-sec"><h3>Stocks</h3></div>`;
+  // v2: leave out figures that are still zero (nothing vested or sold yet) rather than a row of $0 boxes
+  const nz = v => typeof v === 'number' && Math.abs(v) >= 0.005;
+  const rets = d.returns.filter(x => !/comp income/i.test(x.label)), cashRows = d.cash.filter(x => nz(x.v));
   return `${tabs}
-    <div class="b-kpis">
+    <div class="b-kpis sk-kpis">
       ${t['Paper Value'] != null ? kpi('Paper value', f(t['Paper Value']), [typeof fx === 'number' ? phpFmt(t['Paper Value'] * fx) : '', 'vested and unvested'].filter(Boolean).join(', ')) : ''}
-      ${kpi('Net liquidity', f(t['Net Liquidity'] || 0), t['Peso Value'] ? phpFmt(t['Peso Value']) : '')}
+      ${nz(t['Net Liquidity']) ? kpi('Net liquidity', f(t['Net Liquidity']), t['Peso Value'] ? phpFmt(t['Peso Value']) : '') : ''}
       ${kpi('Unvested value', f(t['Unvested Value'] || 0), [typeof unv === 'number' ? `${money(unv)} shares` : '', next ? 'next vest ' + dayLabel(next) : ''].filter(Boolean).join(', '))}
-      ${kpi('Unrealized', plus(t.Unrealized || 0, f))}
-      ${comp != null ? kpi('Total comp income', f(comp)) : ''}
+      ${nz(t.Unrealized) ? kpi('Unrealized', plus(t.Unrealized, f)) : ''}
+      ${nz(comp) ? kpi('Total comp income', f(comp)) : ''}
       ${price != null ? kpi('SNDK price', f(price, 2), typeof asOf === 'number' ? 'As of ' + dayLabel(asOf) : '') : ''}
     </div>
     ${sndkHold(d)}
-    <div class="pd-facts">
-      <div class="b-card"><h3>Returns</h3>${pairs(d.returns.filter(x => !/comp income/i.test(x.label)), v => pct2(v))}</div>
-      <div class="b-card"><h3>Cash</h3>${pairs(d.cash, v => f(v, 2))}${typeof espp === 'number' ? `<div class="pd-fact"><span>ESPP contribution</span><b>${+(espp * 100).toFixed(2)}%</b></div>` : ''}</div>
-    </div>
-    ${any ? '' : pdEmpty('No grants, purchases or sales entered yet. They show here once they are in the sndk sheet.')}
-    ${d.grants.rows.length ? `<div class="b-card"><h3>Grants and ESPP offerings</h3>${invTable(d.grants, [['Grant ID', 'text'], ['Plan', 'text'], ['Grant Date', 'date'], ['Shares Granted', 'qty', { label: 'Granted' }], ['Grant Value (USD)', 'money', { label: 'Grant value', hide: 1 }], ['Grant FMV', 'money2', { hide: 1 }], ['Vesting Schedule', 'text', { label: 'Vesting', hide: 1 }], ['Next Vest Date', 'date', { label: 'Next vest' }], ['Final Vest Date', 'date', { label: 'Final vest', hide: 1 }], ['Shares Vested', 'qty', { label: 'Vested', hide: 1 }], ['Unvested', 'qty', { hide: 1 }], ['Unvested Value', 'money'], ['% Vested', 'pct', { hide: 1 }], ['Status', 'text', { hide: 1 }]], f)}</div>` : ''}
+    ${rets.some(x => nz(x.v)) || cashRows.length || typeof espp === 'number' ? `<div class="pd-facts">
+      ${rets.some(x => nz(x.v)) ? `<div class="b-card"><h3>Returns</h3>${pairs(rets, v => pct2(v))}</div>` : ''}
+      ${cashRows.length || typeof espp === 'number' ? `<div class="b-card"><h3>${cashRows.length ? 'Cash' : 'ESPP'}</h3>${pairs(cashRows, v => f(v, 2))}${typeof espp === 'number' ? `<div class="pd-fact"><span>ESPP contribution</span><b>${+(espp * 100).toFixed(2)}%</b></div>` : ''}</div>` : ''}
+    </div>` : ''}
+    </div></div>
+    ${pay.slice(cut)}
+    ${d.grants.rows.length ? `<div class="b-card sk-grants"><h3>Grants and ESPP offerings</h3>${invTable(d.grants, [['Grant ID', 'text'], ['Plan', 'text'], ['Grant Date', 'date'], ['Shares Granted', 'qty', { label: 'Granted' }], ['Grant Value (USD)', 'money', { label: 'Grant value', hide: 1 }], ['Grant FMV', 'money2', { hide: 1 }], ['Vesting Schedule', 'text', { label: 'Vesting', hide: 1 }], ['Next Vest Date', 'date', { label: 'Next vest' }], ['Final Vest Date', 'date', { label: 'Final vest', hide: 1 }], ['Shares Vested', 'qty', { label: 'Vested', hide: 1 }], ['Unvested', 'qty', { hide: 1 }], ['Unvested Value', 'money'], ['% Vested', 'pct', { hide: 1 }], ['Status', 'text', { hide: 1 }]], f)}</div>` : ''}
     ${d.lots.rows.length ? `<div class="b-card"><h3>Shares acquired</h3>${invTable(d.lots, [['Lot ID', 'text', { label: 'Lot' }], ['Plan', 'text'], ['Acquired Date', 'date', { label: 'Acquired' }], ['Shares Acquired', 'qty', { label: 'Acquired', hide: 1 }], ['FMV at Acquisition', 'money2', { label: 'FMV', hide: 1 }], ['Purchase Price', 'money2', { hide: 1 }], ['Shares Held', 'qty', { label: 'Held' }], ['Cost Basis', 'money', { hide: 1 }], ['Market Value', 'money', { label: 'Value' }], ['Unrealized', 'signed'], ['Unrealized %', 'pct', { hide: 1 }], ['LT/Qualifying Date', 'date', { label: 'Qualifying', hide: 1 }], ['Status', 'text', { hide: 1 }]], f)}</div>` : ''}
     ${d.trades.rows.length ? invMore('k-tr', 'Sales, dividends and cash', invTable({ rows: newestFirst(d.trades.rows, 'Date'), total: d.trades.total }, [['Date', 'date'], ['Type', 'text'], ['Lot ID', 'text', { label: 'Lot', hide: 1 }], ['Shares', 'qty', { hide: 1 }], ['Price', 'money2', { hide: 1 }], ['Fees', 'money2', { hide: 1 }], ['Tax Withheld', 'money2', { label: 'Tax', hide: 1 }], ['Net Amount', 'signed', { label: 'Net' }], ['Realized', 'signed'], ['Notes', 'text', { hide: 1 }]], f)) : ''}
     ${d.espp.rows.length ? invMore('k-espp', 'ESPP contributions', invTable({ rows: newestFirst(d.espp.rows, 'Date'), total: d.espp.total }, [['Date', 'date'], ['Offering ID', 'text', { label: 'Offering', hide: 1 }], ['Gross Salary', 'qty', { hide: 1 }], ['Contribution', 'qty'], ['Amount (USD)', 'money2', { label: 'USD' }]], f)) : ''}
@@ -4116,7 +4793,7 @@ const nwFact = a => x => {
   return `<div class="pd-fact"><span>${esc(x.label)}${note ? `<small class="nw-n">${esc(String(note))}</small>` : ''}</span><b>${nwVal(x.label, x.v)}${memo}</b></div>`;
 };
 // Actual vs plan: each year-end actual against the frozen plan. Shows the years with an actual, then the next one to come.
-function nwTracker(tr, now) {
+function nwTracker(tr, now, bare) {
   if (!tr) return '';
   let upto = tr.actual.reduce((m, v, j) => (v != null ? j : m), -1) + 1;
   upto = Math.min(tr.years.length - 1, Math.max(upto, 0));
@@ -4129,10 +4806,10 @@ function nwTracker(tr, now) {
     return `<tr class="${prov ? 'nw-prov' : ''}"><td>${y}</td><td class="r">${phpM(pl)}</td><td class="r">${a == null ? '<span class="nw-wait">Not yet</span>' : (prov ? '<span class="nw-now">Now</span> ' : '') + phpM(a)}</td><td class="r ${v == null ? '' : v >= 0 ? 'nw-up' : 'nw-dn'}">${v == null ? '' : sg(v)}</td><td class="r b-hide-m ${v == null ? '' : v >= 0 ? 'nw-up' : 'nw-dn'}">${v == null || !pl ? '' : pc(a / pl - 1)}</td></tr>`;
   }).join('');
   const later = tr.years.length - upto - 1;
-  return `<div class="b-card"><h3>Actual vs plan</h3>
+  return `${bare ? '' : '<div class="b-card"><h3>Actual vs plan</h3>'}
     <div class="b-scroll"><table class="b-t"><thead><tr><th>Year</th><th class="r">Plan</th><th class="r">Actual</th><th class="r">Variance</th><th class="r b-hide-m">Variance %</th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="nw-yn">Year-end figures.${tr.actual.some((v, j) => v == null && now && now.y === tr.years[j] && now.v != null) ? ` ${now.y} "Now" is today's net worth, not final until the December actual is entered.` : ''}${tr.planNote ? ` Plan locked ${/^\d/.test(tr.planNote) ? 'on' : 'in'} ${esc(tr.planNote)}.` : ''}${later > 0 ? ` ${later} more years (to ${tr.years[tr.years.length - 1]}) appear as each December's actual is entered.` : ''}</div>
-  </div>`;
+  ${bare ? '' : '</div>'}`;
 }
 // Year to date vs target, from the block at T4 of the nwp sheet
 function nwYtd(y) {
@@ -4169,6 +4846,11 @@ function renderNwp() {
   const tr = d.tracker, past = tr ? tr.years.map((y, j) => ({ y, v: tr.actual[j] })).filter(r => r.y < d.years[0] && r.v != null) : [];
   const last = past.length ? past[past.length - 1].v : null;
   const chg0 = chg[0] == null && last != null && nw[0] != null ? nw[0] - last : chg[0], gr0 = gr[0] == null && last ? chg0 / last : gr[0];
+  const nwT = tr && P.nwTab === 'plan' ? 'plan' : 'years';
+  const yearsTbl = `<div class="b-scroll"><table class="b-t"><thead><tr><th>Year</th><th class="b-hide-m">Phase</th><th class="r">Net worth</th><th class="r">Change</th><th class="r b-hide-m">Growth</th><th class="r">Today's pesos</th><th class="r b-hide-m">USD</th></tr></thead><tbody>
+      ${past.map(r => `<tr class="nw-act"><td>${r.y}</td><td class="b-hide-m">Actual</td><td class="r">${phpM(r.v)}</td><td></td><td class="b-hide-m"></td><td></td><td class="b-hide-m"></td></tr>`).join('')}
+      ${d.years.map((y, i) => `<tr class="${i === iW ? 'pd-next' : ''}"><td>${y}</td><td class="b-hide-m">${esc(d.phases[i] || '')}</td><td class="r">${phpM(nw[i])}</td><td class="r">${(i ? chg[i] : chg0) == null ? '' : ((i ? chg[i] : chg0) > 0 ? '+' : '') + phpM(i ? chg[i] : chg0)}</td><td class="r b-hide-m">${(i ? gr[i] : gr0) == null ? '' : pc(i ? gr[i] : gr0)}</td><td class="r">${phpM(real[i])}</td><td class="r b-hide-m">${usd[i] == null ? '' : '$' + (usd[i] / 1e6).toFixed(2) + 'M'}</td></tr>`).join('')}
+    </tbody></table></div>`;
   return `
     <div class="b-kpis">
       ${kpi('Net worth now', phpM(nw[0]), usd[0] != null ? usdFmt(usd[0]) : '')}
@@ -4178,11 +4860,8 @@ function renderNwp() {
     </div>
     ${nwYtd(d.ytd)}
     <div class="b-card"><h3>Projected net worth</h3>${nwChart(d, S)}</div>
-    <div class="b-card"><h3>Year by year</h3><div class="b-scroll"><table class="b-t"><thead><tr><th>Year</th><th class="b-hide-m">Phase</th><th class="r">Net worth</th><th class="r">Change</th><th class="r b-hide-m">Growth</th><th class="r">Today's pesos</th><th class="r b-hide-m">USD</th></tr></thead><tbody>
-      ${past.map(r => `<tr class="nw-act"><td>${r.y}</td><td class="b-hide-m">Actual</td><td class="r">${phpM(r.v)}</td><td></td><td class="b-hide-m"></td><td></td><td class="b-hide-m"></td></tr>`).join('')}
-      ${d.years.map((y, i) => `<tr class="${i === iW ? 'pd-next' : ''}"><td>${y}</td><td class="b-hide-m">${esc(d.phases[i] || '')}</td><td class="r">${phpM(nw[i])}</td><td class="r">${(i ? chg[i] : chg0) == null ? '' : ((i ? chg[i] : chg0) > 0 ? '+' : '') + phpM(i ? chg[i] : chg0)}</td><td class="r b-hide-m">${(i ? gr[i] : gr0) == null ? '' : pc(i ? gr[i] : gr0)}</td><td class="r">${phpM(real[i])}</td><td class="r b-hide-m">${usd[i] == null ? '' : '$' + (usd[i] / 1e6).toFixed(2) + 'M'}</td></tr>`).join('')}
-    </tbody></table></div></div>
-    ${nwTracker(tr, { y: d.years[0], v: nw[0] })}
+    <div class="b-card nw-tabs"><div class="bx-h"><h3>${nwT === 'plan' ? 'Actual vs Plan' : 'Year by Year'}</h3>${tr ? `<div class="h-seg" role="tablist" aria-label="Table">${[['years', 'Year by year'], ['plan', 'Actual vs plan']].map(([k, l]) => `<button data-nwtab="${k}" class="${nwT === k ? 'on' : ''}" aria-pressed="${nwT === k}">${l}</button>`).join('')}</div>` : ''}</div>
+      ${nwT === 'plan' ? nwTracker(tr, { y: d.years[0], v: nw[0] }, true) : yearsTbl}</div>
     ${invMore('n-assets', 'Assets and liabilities by year', nwWide(d, [...group('ASSETS'), ...(cut >= 0 ? liab.slice(0, cut + 1) : liab)]))}
     ${invMore('n-cash', 'Cash flows by year', nwWide(d, group('CASH FLOWS')))}
     ${invMore('n-asm', 'Assumptions', `<div class="pd-facts" style="margin:10px 0 0">${d.assumptions.filter(a => a.items.length).map(a => `<div class="b-card">${a.title ? `<h3 class="nw-h">${esc(a.title)}</h3>` : ''}${a.items.map(nwFact(a)).join('')}</div>`).join('')}</div>`)}`;
@@ -4190,6 +4869,8 @@ function renderNwp() {
 
 function renderPD() {
   if (!PD_TABS.includes(TAB)) return;
+  $('#pdLayout').dataset.tab = TAB;
+  $('#pdLayout').classList.toggle('v2', V2_PD.includes(TAB));   // workbook screens already redesigned for v2
   $('#pdTitle').textContent = { props: 'Properties', ins: 'Insurance', rwd: 'Rewards', inv: 'Investments', acct: 'Accounts', sndk: 'Sandisk', nwp: 'Net Worth' }[TAB];
   $('#pdSub').textContent = P.saved ? 'Last updated ' + new Date(P.saved).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   if (!P.data) { $('#pdBody').innerHTML = ''; return; }
@@ -4203,12 +4884,14 @@ function bindPDUI() {
     if (e.target.matches && e.target.querySelector('[data-pill]')) P.illOpen = e.target.open;
   }, true);
   $('#pdBody').addEventListener('click', e => {
-    const a = e.target.closest('[data-pprop],[data-psched],[data-pill],[data-prtype],[data-pinv],[data-phold],[data-pstk],[data-pfnd],[data-acclass],[data-acsort],[data-acowner],[data-snview],[data-pins],[data-psk]'); if (!a) return;
+    const a = e.target.closest('[data-pprop],[data-psched],[data-pill],[data-prtype],[data-pinv],[data-phold],[data-pstk],[data-pfnd],[data-acclass],[data-acsort],[data-acowner],[data-acbrk],[data-acgrp],[data-snview],[data-pins],[data-psk],[data-nwtab],[data-rwgrp]'); if (!a) return;
     const y = scrollY;
     if (a.dataset.psk) { P.sk = a.dataset.psk; renderPD(); return scrollTo(0, 0); }
     if (a.dataset.pinv) { P.inv = a.dataset.pinv; P.hold = ''; renderPD(); return scrollTo(0, 0); }
     if (a.dataset.phold !== undefined) P.hold = a.dataset.phold;
     if (a.dataset.acowner !== undefined) { P.acOwner = a.dataset.acowner; P.acClass = ''; }
+    if (a.dataset.acbrk) P.acBrk = a.dataset.acbrk;
+    if (a.dataset.acgrp !== undefined) { P.acShut = P.acShut || new Set(); P.acShut.has(a.dataset.acgrp) ? P.acShut.delete(a.dataset.acgrp) : P.acShut.add(a.dataset.acgrp); }
     if (a.dataset.acclass !== undefined) P.acClass = P.acClass === a.dataset.acclass ? '' : a.dataset.acclass;
     if (a.dataset.acsort) { const k = a.dataset.acsort; P.acSort = P.acSort.k === k ? { k, d: -P.acSort.d } : { k, d: /Value|Amount/.test(k) ? -1 : 1 }; }
     if (a.dataset.pstk !== undefined) P.pstk = a.dataset.pstk;
@@ -4218,6 +4901,8 @@ function bindPDUI() {
     if (a.dataset.pill !== undefined) { P.ill = +a.dataset.pill; P.illOpen = true; }
     if (a.dataset.prtype !== undefined) P.rtype = a.dataset.prtype;
     if (a.dataset.snview) P.snView = a.dataset.snview;
+    if (a.dataset.nwtab) P.nwTab = a.dataset.nwtab;
+    if (a.dataset.rwgrp !== undefined) { P.rwShut = P.rwShut || new Set(); P.rwShut.has(a.dataset.rwgrp) ? P.rwShut.delete(a.dataset.rwgrp) : P.rwShut.add(a.dataset.rwgrp); }
     if (a.dataset.pins !== undefined) P.insWho = P.insWho === a.dataset.pins ? '' : a.dataset.pins;
     renderPD(); scrollTo(0, y);
   });
@@ -4339,7 +5024,7 @@ function useFiles(raw, when) {
 
 async function loadFiles() {
   if (DEMO && !F.loaded) {                                // preview with a local listing (make_demo.py --files)
-    try { useFiles(await (await fetch('demo-files.json')).json(), Date.now()); }
+    try { useFiles(await (await fetch('demo-files.json', { cache: 'no-store' })).json(), Date.now()); }
     catch { $('#fList').innerHTML = '<div class="empty"><h3>No demo file list</h3><p>Run make_demo.py to create demo-files.json.</p></div>'; }
     return;
   }
@@ -4460,6 +5145,7 @@ function renderFiles() {
   else if (F.q) chips.push(`<button class="chip" data-fclear="q"><b>Name</b> ${esc(F.q)} ✕</button>`);
   if (F.type) chips.push(`<button class="chip" data-fclear="type"><b>Type</b> ${esc((FTYPES.find(t => t.key === F.type) || OTHER).label)} ✕</button>`);
   $('#fActive').innerHTML = chips.join(''); $('#fActive').hidden = !chips.length;
+  $('#fFltCount').textContent = F.type ? 1 : 0; $('#fFltCount').hidden = !F.type;
 
   const all = [...typeCounts.values()].reduce((a, b) => a + b, 0);
   $('#fTypes').innerHTML = `<button class="chip${F.type ? '' : ' on'}" data-ftype="">All<small>${fmtN(all)}</small></button>`
@@ -4586,6 +5272,7 @@ function bindFilesUI() {
   $('#fDeep').onclick = deepSearch;
   $('#fMore').onclick = moreFiles;
   $('#fBtnFilters').onclick = () => toggleDrawer(true);
+  $('#fFltClose').onclick = () => toggleDrawer(false);
   $('#fList').addEventListener('click', async e => {
     const od = e.target.closest('[data-fdemand]');
     if (od) {
@@ -4636,6 +5323,7 @@ function useCatalog(raw, when) {
   apply();
   $('#catalogInfo').textContent = catalogAge();
   resolvePlaces();
+  if (TAB === 'home') renderHome();
 }
 
 let REFRESHING = null;
@@ -4745,6 +5433,298 @@ async function startCatalog() {
   refresh(true);                                          // only changes are fetched once the first read is done
 }
 
+/* =====================================================================
+   v2 Home: photos and recent files first, then what's due, what changed, and short status lines.
+   Reads only what the other tabs already load (photo catalog, file list, both workbooks).
+   ===================================================================== */
+const H = { loading: false };
+const todaySerial = () => { const n = new Date(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5) + 25569; };
+const hDay = n => serialDate(n).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const hIn = n => { const k = n - todaySerial(); return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : k > 0 ? `In ${k} days` : `${-k} days ago`; };
+const hAgo = ms => { const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : m < 2880 ? 'yesterday' : Math.round(m / 1440) + ' days ago'; };
+const H_ICONS = {
+  ins: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/>', prop: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".8"/><circle cx="16.5" cy="13.5" r=".8"/>',
+  pay: '<path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3 5 1.3 5 3.2-2.2 3-5 3-5-1.1-5-3"/>',
+  spend: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+  file: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/>' };
+const hIcon = (k, cls = k) => `<span class="h-ic ${cls}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${H_ICONS[k] || H_ICONS.file}</svg></span>`;
+const hCal = (n, soon) => { const d = serialDate(n); return `<span class="h-cal${soon ? ' soon' : ''}"><small>${d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}</small><b>${d.getUTCDate()}</b></span>`; };
+
+// Everything with a date, from the personal dashboard workbook and the expense tracker
+function homeEvents() {
+  const d = P.data, b = B.data, t0 = todaySerial(), due = [], feed = [], prog = [];
+  if (d) {
+    const pol = d.ins.policies, pc = n => pol.head.indexOf(n), who = new Map();
+    pol.rows.forEach(r => {
+      who.set(String(r[pc('Policy No.')]), r[pc('Insured')]);
+      const nx = r[pc('Next Payment')];
+      if (typeof nx === 'number') due.push({ date: nx, k: 'ins', title: `${r[pc('Povider')]} premium`, sub: `${r[pc('Insured')]} · ${r[pc('Type')]}`, amt: php(r[pc('Yearly Premium')]), go: 'ins' });
+      const yrs = +r[pc('Years to Pay')], paidN = r[pc('Yearly Premium')] ? Math.round(r[pc('Paid')] / r[pc('Yearly Premium')]) : 0;
+      if (yrs) prog.push({ k: 'ins', title: `${r[pc('Povider')]}, ${r[pc('Insured')]}`, of: `${paidN} of ${yrs} yearly premiums`, f: paidN / yrs, go: 'ins' });
+    });
+    const pay = d.ins.payments, yc = n => pay.head.indexOf(n);
+    pay.rows.forEach(r => { if (typeof r[yc('Date')] === 'number') feed.push({ date: r[yc('Date')], k: 'ins', title: `${r[yc('Provider')]} premium paid`, sub: who.get(String(r[yc('Policy No.')])) || 'Insurance', amt: php(r[yc('Amount')]), go: 'ins' }); });
+    for (const [key, name] of [['ser', 'Sereneo'], ['upt', 'Uptown Modern'], ['shr', 'Shore 3']]) {
+      const s = ((d[key] || {}).schedule || []).slice().sort((a, b) => a.date - b.date);
+      if (!s.length) continue;
+      const paid = s.filter(x => x.paid), next = s.find(x => !x.paid), n = s.indexOf(next) + 1;
+      if (next) due.push({ date: next.date, k: 'prop', title: `${name} payment`, sub: `${next.stage || 'Monthly'} · ${n} of ${s.length}`, amt: php(next.amount), go: 'props', pp: key });
+      paid.filter(x => x.date <= t0).slice(-2).forEach(x => feed.push({ date: x.date, k: 'prop', title: `${name} payment made`, sub: x.stage || 'Property', amt: php(x.amount), go: 'props', pp: key }));
+      const tot = s.reduce((a, x) => a + x.amount, 0), got = paid.reduce((a, x) => a + x.amount, 0);
+      prog.push({ k: 'prop', title: name, of: `${paid.length} of ${s.length} payments`, f: tot ? got / tot : 0, note: next ? '' : 'Fully paid', go: 'props', pp: key });
+    }
+    const loan = Object.fromEntries((d.car.loan || []).map(f => [f.label, f.v])), sch = d.car.schedule;
+    if (loan['Loan Active'] && sch) {
+      const paidN = +loan['Installments Paid'] || 0, term = +loan['Term (months)'] || sch.rows.length, row = sch.rows[paidN];
+      if (row) due.push({ date: row[1], k: 'car', title: `${loan.Vehicle || 'Car'} loan`, sub: `${loan.Lender || 'Loan'} · ${paidN + 1} of ${term}`, amt: rm(row[2]), go: 'props', pp: 'car' });
+      prog.push({ k: 'car', title: `${loan.Vehicle || 'Car'} loan`, of: `${paidN} of ${term} installments`, f: paidN / term, go: 'props', pp: 'car' });
+    }
+    const pr = d.sndk && d.sndk.payroll.rows.filter(r => +r['Net Pay'] && typeof r['Pay Date'] === 'number').slice(-1)[0];
+    if (pr) feed.push({ date: pr['Pay Date'], k: 'pay', title: 'Sandisk pay', sub: String(pr['Pay Period'] || 'Payslip'), amt: rm(pr['Net Pay'], 2), inflow: true, go: 'sndk' });
+  }
+  let month = null;
+  if (b) {
+    b.tx.filter(t => t.cat !== 'Salary').slice(0, 5).forEach(t => feed.push({ date: t.date, k: 'spend', title: t.merchant || t.cat, sub: `${t.cat} · ${t.person || t.source}`, amt: rm(t.myr, 2), go: 'budget' }));
+    const ym = new Date().toISOString().slice(0, 7), list = b.tx.filter(t => t.ym === ym && t.type !== 'Excluded');
+    const now = new Date(), days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    month = { spent: list.reduce((a, t) => a + t.myr, 0), avg: b.avgTotal, n: list.length, dayF: now.getDate() / days, day: now.getDate(), days, check: b.check };
+  }
+  due.sort((a, b) => a.date - b.date); feed.sort((a, b) => b.date - a.date);
+  return { due, feed, prog, month };
+}
+
+function homeAlerts(ev) {
+  const t0 = todaySerial(), out = [];
+  const late = ev.due.filter(x => x.date < t0), soon = ev.due.filter(x => x.date >= t0 && x.date - t0 <= 7);
+  if (late.length) out.push({ c: 'bad', ic: '!', b: `${late.length} payment${late.length > 1 ? 's' : ''} past due`, s: late.map(x => x.title).join(', ') + '. Mark them paid in the workbook if they went through.' });
+  if (soon.length) out.push({ c: '', ic: '•', b: `${soon.length} payment${soon.length > 1 ? 's' : ''} due this week`, s: soon.map(x => `${x.title} (${hIn(x.date).toLowerCase()})`).join(', ') });
+  if (ev.month && ev.month.check && ev.month.check !== 'OK') out.push({ c: '', ic: '?', b: 'Expense tracker check', s: ev.month.check });
+  if (!out.length && (P.data || B.data)) out.push({ c: 'good', ic: '✓', b: 'All clear', s: 'Nothing due in the next 7 days and nothing overdue.' });
+  return out.map(a => `<div class="h-alert ${a.c}"><span class="ic" aria-hidden="true">${a.ic}</span><div><b>${esc(a.b)}</b> <span>· ${esc(a.s)}</span></div></div>`).join('');
+}
+
+function homePhotos() {
+  if (!ITEMS.length) return `<p class="h-empty">${document.body.classList.contains('building') ? 'Loading the photo catalog…' : 'No photos yet.'}</p>`;
+  const now = new Date(), y = now.getFullYear(), md = (now.getMonth() + 1) * 100 + now.getDate(), base = ITEMS.filter(i => !i.inbox);
+  let otd = base.filter(i => !i.approx && i.md === md && i.y < y), label = 'On this day';
+  if (!otd.length) {
+    const near = new Set();
+    for (let k = -3; k <= 3; k++) { const d = new Date(now); d.setDate(d.getDate() + k); near.add((d.getMonth() + 1) * 100 + d.getDate()); }
+    otd = base.filter(i => !i.approx && near.has(i.md) && i.y < y); label = 'This week, years ago';
+  }
+  const byYear = new Map();
+  for (const i of otd) (byYear.get(i.y) || byYear.set(i.y, []).get(i.y)).push(i);
+  H.otd = [...byYear.keys()].sort((a, b) => b - a).flatMap(k => byYear.get(k).sort((a, b) => a.t - b.t).slice(0, 4)).slice(0, 16);
+  const mod = new Map(RAW.map(r => [r[0], Date.parse(r[5]) || 0]));
+  H.recent = base.slice().sort((a, b) => (mod.get(b.id) || 0) - (mod.get(a.id) || 0)).slice(0, 16);
+  H.recentWhen = H.recent.length ? mod.get(H.recent[0].id) : 0;
+  H.coll = buildCollections(base).slice(0, 12);
+  const tabs = [['mem', 'Memories', H.coll.length], ['otd', label, H.otd.length], ['recent', 'Recently added', H.recent.length]].filter(t => t[2]);
+  if (!tabs.some(t => t[0] === H.strip)) H.strip = tabs.length ? tabs[0][0] : '';
+  const which = H.strip;
+  const seg = tabs.map(([k, l]) => `<button data-hstrip="${k}" class="${which === k ? 'on' : ''}" aria-pressed="${which === k}">${l}</button>`).join('');
+  const note = which === 'mem' ? `<button class="h-link" data-go="photos">All ${fmtN(COLL.list.length)} →</button>` : which === 'otd' ? `${byYear.size} year${byYear.size === 1 ? '' : 's'}` : H.recentWhen ? 'Latest ' + hAgo(H.recentWhen) : '';
+  return `<div class="h-sub h-tabs"><div class="h-seg" role="tablist" aria-label="Photos">${seg}</div><span>${note}</span></div><div class="${which === 'mem' ? 'h-coll' : 'h-otd'}" id="hStrip"></div>`;
+}
+function fillPhotoStrip(id, list, tag) {
+  const strip = document.getElementById(id); if (!strip) return;
+  const y = new Date().getFullYear();
+  list.forEach((it, i) => {
+    const el = makeTile(it);
+    if (tag) el.insertAdjacentHTML('beforeend', `<span class="yr">${it.y} · ${y - it.y}y ago</span>`);
+    el.onclick = e => { if (e.target.closest('[data-view]')) return; openLightbox(list, i); };
+    strip.appendChild(el);
+  });
+}
+
+// Pinned on Home. Paths as the Files tab lists them. own: only the owner sees it; everyone else who signs in sees the rest.
+const PIN_ROOT = '01_Documents/';
+const HOME_PINS = [
+  ['Money and insurance', 'money', [
+    { label: 'Personal Dashboard', path: PIN_ROOT + 'Journal/Personal_Dashboard_EPDC_v1.xlsx', own: true },
+    { label: 'Penang Expense Tracker', path: PIN_ROOT + 'Journal/Penang_Expense_Tracker.xlsx', own: true },
+    { label: 'The Family Ledger', path: PIN_ROOT + 'Finance Dashboard/The Family Ledger.pdf' },
+    { label: 'Insurance policies', path: PIN_ROOT + 'Financial Documents/Insurance' },
+  ]],
+  ['Homes and cars', 'home', [
+    { label: 'Sereneo', path: PIN_ROOT + 'Property Documents/Owned/Sereneo' },
+    { label: 'Uptown Modern', path: PIN_ROOT + 'Property Documents/Owned/Uptown Modern' },
+    { label: 'Shore 3 Leases', path: PIN_ROOT + 'Property Documents/Owned/Shore 3/Leases' },
+    { label: 'Vertu Resort B25-02', path: PIN_ROOT + 'Property Documents/Leased/Vertu Resort/B25-02' },
+    { label: 'Cars', path: PIN_ROOT + 'Property Documents/Vehicles' },
+    { label: 'Car loan (Maybank)', path: PIN_ROOT + 'Financial Documents/Loans/Maybank' },
+  ]],
+  ['Family documents', 'id', [
+    { label: 'Passports', path: PIN_ROOT + 'Passports' },
+    { label: 'Visas', path: PIN_ROOT + 'Visas' },
+    { label: 'EP and DP passes', path: PIN_ROOT + 'Immigration and Relocation/Penang 2.0/EP_DP' },
+    { label: 'Birth certificates', path: PIN_ROOT + 'Birth Certificates' },
+    { label: 'Marriage certificate', path: PIN_ROOT + 'Marriage Certificate/Authenticated (DFA and Malaysian Embassy)' },
+  ]],
+];
+const HIDE_DIR = /(^|\/)([\w ]*sandbox|archive|05_Archive)(\/|$)/i;
+
+function pinFind(p) {
+  const key = p.path.toLowerCase();
+  const file = F.items.find(it => (it.dir + '/' + it.name).toLowerCase() === key);
+  if (file) return { file, mod: file.mod };
+  const inside = F.items.filter(it => { const d = it.dir.toLowerCase(); return d === key || d.startsWith(key + '/'); });
+  if (!inside.length) return null;
+  const real = inside.find(it => it.dir.toLowerCase() === key) || inside[0];   // the folder's own spelling
+  return { dir: real.dir.slice(0, p.path.length), mod: Math.max(...inside.filter(it => !HIDE_DIR.test(it.dir.slice(p.path.length))).map(it => it.mod)) };
+}
+
+const PIN_ICONS = {
+  money: '<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/>',
+  home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4M15 10h3.5M15 13h3"/>',
+};
+const FOLDER_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>';
+const FRESH_DAYS = 14;                                    // "updated" shows only for recent changes; older dates stay in the tooltip
+function homePins() {
+  const groups = HOME_PINS.map(([name, ic, pins]) => {
+    const rows = pins.filter(p => OWNER || !p.own).map(p => {
+      const hit = pinFind(p); if (!hit) return '';
+      const t = hit.file ? ftypeOf(hit.file.ext) : null;
+      const icon = hit.file ? `<i class="h-pin-ic" style="--c:${t.color}">${esc(hit.file.ext.toUpperCase().slice(0, 4))}</i>` : `<i class="h-pin-ic dir">${FOLDER_SVG}</i>`;
+      const attr = hit.file ? `data-file="${esc(hit.file.id)}"` : `data-folder="${esc(hit.dir)}"`;
+      const fresh = hit.mod > 0 && Date.now() - hit.mod < FRESH_DAYS * 864e5;
+      const tip = p.path.replace(PIN_ROOT, '') + (hit.mod > 0 ? ` · updated ${hAgo(hit.mod)}` : '');
+      return `<button class="h-pin" ${attr} title="${esc(tip)}">${icon}<span class="h-pin-t">${esc(p.label)}</span>${p.own ? '<span class="h-lock" title="Only you can see this" aria-label="Only you can see this"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>' : ''}${fresh ? `<span class="h-new" title="Updated ${esc(hAgo(hit.mod))}">${esc(hAgo(hit.mod))}</span>` : ''}</button>`;
+    }).join('');
+    return rows ? `<section class="h-pg"><div class="h-pg-l"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PIN_ICONS[ic]}</svg>${esc(name)}</div>${rows}</section>` : '';
+  }).join('');
+  return groups ? `<div class="h-pins">${groups}</div>` : '';
+}
+
+function homeFiles() {
+  if (!filesAllowed()) return '';
+  if (!F.loaded) return '<p class="h-empty">Loading the file list…</p>';
+  const own = new Set(OWNER ? [] : HOME_PINS.flatMap(([, , ps]) => ps.filter(p => p.own).map(p => p.path.split('/').pop().toLowerCase())));
+  const list = F.items.filter(it => it.mod && !HIDE_DIR.test(it.dir) && !own.has(it.name.toLowerCase())).sort((a, b) => b.mod - a.mod).slice(0, 6);
+  const pins = homePins();
+  const tabs = [['pins', 'Family essentials', pins], ['recent', 'Recently changed', list.length]].filter(t => t[2]);
+  if (!tabs.some(t => t[0] === H.ftab)) H.ftab = tabs.length ? tabs[0][0] : '';
+  const seg = tabs.length > 1 ? `<div class="h-sub h-tabs"><div class="h-seg" role="tablist" aria-label="Files">${tabs.map(([k, l]) => `<button data-hftab="${k}" class="${H.ftab === k ? 'on' : ''}" aria-pressed="${H.ftab === k}">${l}</button>`).join('')}</div></div>` : '';
+  if (H.ftab === 'pins') return seg + pins;
+  if (!list.length) return '';
+  const ic = it => { const t = ftypeOf(it.ext); return `<i class="h-pin-ic" style="--c:${t.color}">${esc((it.ext || 'file').toUpperCase().slice(0, 4))}</i>`; };
+  return seg + '<div class="h-recent2">' + list.map(it => `<button class="h-rc" data-file="${esc(it.id)}" title="${esc((it.dir || filesLabel()) + '/' + it.name)}">${ic(it)}<span class="h-rc-t"><b>${esc(it.name)}</b><span>${esc((it.dir || filesLabel()).split('/').pop())}</span></span><small>${hAgo(it.mod)}</small></button>`).join('') + '</div>';
+}
+
+function homeRows(list, kind) {
+  const t0 = todaySerial();
+  return '<div class="h-list">' + list.map(x => {
+    const k = x.date - t0, pill = kind === 'due' ? `<span class="h-pill ${k < 0 ? 'bad' : k <= 7 ? 'warn' : ''}">${hIn(x.date)}</span>` : `<small>${hDay(x.date)}</small>`;
+    return `<button class="h-row h-go" data-go="${x.go}"${x.pp ? ` data-pp="${x.pp}"` : ''}>${kind === 'due' ? hCal(x.date, k <= 7) : hIcon(x.k)}<span class="h-t"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></span><span class="h-amt${x.inflow ? ' in' : ''}">${x.inflow ? '+' : ''}${esc(x.amt)}<span>${pill}</span></span></button>`;
+  }).join('') + '</div>';
+}
+
+function homeStatus(ev) {
+  const rows = [];
+  const m = ev.month;
+  if (m) {
+    const f = m.avg ? m.spent / m.avg : 0, over = f > 1;
+    rows.push(`<button class="h-go h-pr" data-go="budget"><div class="top"><b>Penang, ${MONTHS[new Date().getMonth()]}</b><span class="h-pill ${over ? 'warn' : 'good'}">${over ? 'Above average' : 'Within average'}</span></div>
+      <div class="h-bar" title="Spent so far vs the monthly average"><i class="${over ? 'warn' : ''}" style="width:${Math.min(100, f * 100).toFixed(1)}%"></i><b style="left:${(m.dayF * 100).toFixed(1)}%" title="Day ${m.day} of ${m.days}"></b></div>
+      <div class="note">${Math.round(f * 100)}% of a usual month spent, ${Math.round(m.dayF * 100)}% of the month gone</div></button>`);
+  }
+  for (const p of ev.prog) rows.push(`<button class="h-go h-pr" data-go="${p.go}"${p.pp ? ` data-pp="${p.pp}"` : ''}><div class="top"><b>${esc(p.title)}</b><span>${esc(p.note || p.of)}</span></div><div class="h-bar"><i class="${p.f >= 1 ? 'good' : ''}" style="width:${Math.min(100, p.f * 100).toFixed(1)}%"></i></div></button>`);
+  return rows.length ? `<div class="h-prog">${rows.join('')}</div>` : '<p class="h-empty">Loading…</p>';
+}
+
+function renderHome() {
+  if (TAB !== 'home') return;
+  const h = new Date().getHours(), name = ($('#whoName').textContent || '').trim();
+  const ev = homeEvents(), t0 = todaySerial();
+  const chip = (label, ms) => ms ? `<span class="h-chip${Date.now() - ms > 7 * 864e5 ? ' old' : ''}"><i></i>${label} ${hAgo(ms)}</span>` : '';
+  const pdOK = pdAllowed('ins'), card = (title, sub, go, body, id = '') => `<section class="h-card"${id ? ` id="${id}"` : ''}><div class="h-head"><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div>${go ? `<button class="h-link" data-go="${go}">See all →</button>` : ''}</div>${body}</section>`;
+  const due = ev.due.filter(x => x.date - t0 <= 45).slice(0, 6), feed = ev.feed.slice(0, 7);
+  $('#homeBody').innerHTML = `
+    <div class="h-hero"><div><h2>${h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}${name && name !== 'Demo' ? ', ' + esc(name) : ''}</h2>
+      <p class="h-today">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
+      <div class="h-sync">${chip('Photos updated', CATALOG_WHEN)}${filesAllowed() ? chip('Files checked', F.when) : ''}${pdOK ? chip('Workbook saved', P.saved ? Date.parse(P.saved) : 0) : ''}${budgetAllowed() ? chip('Expenses saved', B.saved ? Date.parse(B.saved) : 0) : ''}</div></div>
+    <div class="h-top">
+      ${card('Photos', '', 'photos', homePhotos())}
+      ${filesAllowed() ? card('Files', '', 'files', homeFiles()) : ''}
+    </div>
+    ${pdOK || budgetAllowed() ? `<div class="h-alerts">${homeAlerts(ev)}</div>
+    <div class="h-grid">
+      ${card('Coming up', 'Next 45 days', '', due.length ? homeRows(due, 'due') : `<p class="h-empty">${P.data ? 'Nothing due in the next 45 days.' : 'Loading…'}</p>`)}
+      ${card('Latest updates', 'Payments and spending recorded', '', feed.length ? homeRows(feed, 'feed') : '<p class="h-empty">Loading…</p>')}
+    </div>
+    ${card('Status', 'Where things stand', '', homeStatus(ev), 'hStatus')}` : ''}`;
+  if (H.strip === 'otd' && H.otd) fillPhotoStrip('hStrip', H.otd, true);
+  if (H.strip === 'recent' && H.recent) fillPhotoStrip('hStrip', H.recent, false);
+  if (H.strip === 'mem' && H.coll && $('#hStrip')) $('#hStrip').replaceChildren(...H.coll.map(c => collCard(c, true)));
+}
+
+async function loadHome(force = false) {
+  renderHome();
+  const jobs = [];
+  if (pdAllowed('ins')) jobs.push(loadPD(force));
+  if (budgetAllowed()) jobs.push(loadBudget(force));
+  if (filesAllowed()) jobs.push(force ? refreshFiles(true) : loadFiles());
+  if (force) jobs.push(refresh(true, true));
+  await Promise.allSettled(jobs);
+  renderHome();
+}
+
+function bindHomeUI() {
+  $('#homeBody').addEventListener('click', e => {
+    const f = e.target.closest('[data-file]');
+    if (f) { const it = F.byId.get(f.dataset.file); setTab('files'); if (it) openFile(it); return; }
+    const d = e.target.closest('[data-folder]');
+    if (d) { F.folder = d.dataset.folder; F.q = ''; F.type = ''; F.deep = null; setTab('files'); return; }
+    const hc = e.target.closest('[data-coll]');
+    if (hc) return openCollection(hc.dataset.coll);
+    const hf = e.target.closest('[data-hftab]');
+    if (hf) { H.ftab = hf.dataset.hftab; return renderHome(); }
+    const hs = e.target.closest('[data-hstrip]');
+    if (hs) { H.strip = hs.dataset.hstrip; return renderHome(); }
+    const g = e.target.closest('[data-go]');
+    if (g && !e.target.closest('.tile')) {
+      if (g.dataset.go === 'props') { P.prop = g.dataset.pp || 'overview'; P.sched = 'next'; }   // open the property the row is about
+      setTab(g.dataset.go);
+    }
+  });
+}
+
+/* ---- v2 shell: sidebar groups, crumb, bottom bar, phone drawer, theme ---- */
+const BN_MAIN = ['home', 'photos', 'files', 'budget'];
+function navSync() {
+  const nav = $('#tabs');
+  $$('#tabs .navlabel').forEach(l => {
+    let n = l.nextElementSibling, any = false;
+    while (n && !n.classList.contains('navlabel')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
+    if (l.hidden === any) l.hidden = !any;
+  });
+  const bn = $('#bottomNav');
+  bn.hidden = nav.hidden;
+  document.body.classList.toggle('has-bn', !nav.hidden);
+  $$('#bottomNav [data-bn]').forEach(b => {
+    const k = b.dataset.bn, t = $(`#tabs [data-tab="${k}"]`);
+    if (t) b.hidden = t.hidden;
+    b.classList.toggle('on', k === TAB || (k === 'more' && !BN_MAIN.includes(TAB)));
+  });
+  const on = $(`#tabs [data-tab="${TAB}"]`);
+  $('#crumb').textContent = on ? on.textContent.trim() : 'Photos';
+  $('#whoRole').textContent = (OWNER ? 'Owner view' : 'Family view') + (DEMO ? ' · demo' : '');
+}
+const railOpen = open => { $('#rail').classList.toggle('open', open); $('#railScrim').hidden = !open; };
+function bindShellUI() {
+  new MutationObserver(navSync).observe($('#tabs'), { attributes: true, attributeFilter: ['hidden'], subtree: true });
+  $('#bottomNav').addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; if (b.dataset.bn === 'more') railOpen(true); else setTab(b.dataset.bn); });
+  $('#railScrim').onclick = () => railOpen(false);
+  $('#tabs').addEventListener('click', () => railOpen(false));
+  $('#btnTheme').onclick = () => {
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', r.dataset.theme);
+    if (TAB === 'home') renderHome(); else if (PD_TABS.includes(TAB) && P.data) renderPD(); else if (TAB === 'budget' && B.data) renderBudget();
+  };
+}
+
 async function main() {
   document.title = CFG.title;
   $$('.js-title').forEach(el => { el.textContent = CFG.title; });
@@ -4756,6 +5736,8 @@ async function main() {
   bindOwnerUI();
   bindTagUI();
   bindFilesUI();
+  bindHomeUI();
+  bindShellUI();
   readHash();
 
   if (DEMO) {
@@ -4770,7 +5752,7 @@ async function main() {
       const f = new URLSearchParams(location.search).get('demo');
       const raw = await (await fetch(/^[\w-]+\.json$/.test(f) ? f : 'demo.json')).json();
       useCatalog(raw, Date.now());
-      if ((OWNER || demoFamily) && TAB_WANTED !== 'photos') setTab(TAB_WANTED);
+      if (OWNER || demoFamily) setTab(TAB_WANTED);
     } catch (e) { fail(new Error('demo.json not found. Run make_demo.py to create it.')); }
     return;
   }
