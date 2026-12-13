@@ -5706,7 +5706,7 @@ async function loadHome(force = false) {
 function bindHomeUI() {
   $('#homeBody').addEventListener('click', e => {
     const f = e.target.closest('[data-file]');
-    if (f) { const it = F.byId.get(f.dataset.file); setTab('files'); if (it) openFile(it); return; }
+    if (f) { const it = F.byId.get(f.dataset.file); if (it) openFile(it); else setTab('files'); return; }
     const d = e.target.closest('[data-folder]');
     if (d) { F.folder = d.dataset.folder; F.q = ''; F.type = ''; F.deep = null; setTab('files'); return; }
     const hc = e.target.closest('[data-coll]');
