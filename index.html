@@ -916,6 +916,27 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 }
 #pdLayout.v2[data-tab="sndk"] .sk-grants .b-t td, #pdLayout.v2[data-tab="sndk"] .sk-grants .b-t th { padding: 8px 5px; }
 #pdLayout.v2[data-tab="sndk"] .sk-grants .b-t { font-size: 12px; }
+/* File viewer: a large window over the page (was a narrow side panel) */
+.fp-back { position: fixed; inset: 0; z-index: 58; background: rgba(15, 12, 10, .55); }
+.fpanel { position: fixed; inset: 3vh 3vw; width: auto; z-index: 59; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.fpanel .fp-head { display: flex; align-items: center; gap: 12px; }
+.fpanel .fp-head h4 { flex: 1; min-width: 0; padding-right: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fpanel .close { position: static; flex: none; }
+.fpanel dl { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 12.5px; }
+.fpanel dl dt { display: none; }
+.fpanel dl dd { color: var(--muted); }
+.fpanel dl dd button { font-size: inherit; }
+.fpanel .pv { flex: 1; min-height: 0; margin: 0; overflow: auto; }
+.fpanel .pv img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.fpanel .pv iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+.fpanel .pv:has(iframe) { display: block; }
+@media (max-width: 860px) {
+  .fpanel { inset: 0; border-radius: 0; padding: 12px; top: 0; }
+  .fpanel .fp-head { flex-wrap: wrap; }
+  .fpanel .fp-head h4 { flex-basis: calc(100% - 50px); }
+  .fpanel .fp-head .actions { order: 2; flex-basis: 100%; }
+}
 </style>
 </head>
 <body>
@@ -1143,18 +1164,21 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
   </div>
 </div>
 
-<aside class="fpanel" id="fPanel" hidden aria-label="File details">
-  <button class="iconbtn close" id="fClose" aria-label="Close">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <h4 id="fpName"></h4>
-  <div class="pv" id="fpPreview"></div>
-  <dl id="fpMeta"></dl>
-  <div class="actions">
-    <a class="btn" id="fpOpen" target="_blank" rel="noopener" aria-disabled="true">Open in OneDrive</a>
-    <a class="btn" id="fpDl" aria-disabled="true">Download</a>
-    <a class="btn" id="fpFolder" target="_blank" rel="noopener" aria-disabled="true">Show in folder</a>
+<div class="fp-back" id="fpBack" hidden></div>
+<aside class="fpanel" id="fPanel" hidden role="dialog" aria-modal="true" aria-labelledby="fpName">
+  <div class="fp-head">
+    <h4 id="fpName"></h4>
+    <div class="actions">
+      <a class="btn" id="fpOpen" target="_blank" rel="noopener" aria-disabled="true">Open in OneDrive</a>
+      <a class="btn" id="fpDl" aria-disabled="true">Download</a>
+      <a class="btn" id="fpFolder" target="_blank" rel="noopener" aria-disabled="true">Show in folder</a>
+    </div>
+    <button class="iconbtn close" id="fClose" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
+  <dl id="fpMeta"></dl>
+  <div class="pv" id="fpPreview"></div>
 </aside>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -2396,7 +2420,7 @@ window.addEventListener('popstate', () => {
   if (!$('#lb').hidden) { closeLightbox(); if (!$('#fPanel').hidden) ovlOpen(); }
   else if (!$('#fPanel').hidden) fpClose();
 });
-function fpHide() { $('#fPanel').hidden = true; ovlClose(); }
+function fpHide() { $('#fPanel').hidden = true; $('#fpBack').hidden = true; $('#fpPreview').innerHTML = ''; document.body.style.overflow = ''; ovlClose(); }
 function fpClose() { fpHide(); F.open = null; $$('#fRows .frow.on').forEach(r => r.classList.remove('on')); }
 
 function openLightbox(list, i) {
@@ -5221,8 +5245,8 @@ function openFile(it) {
   F.open = it.id;
   $$('#fRows .frow').forEach(r => r.classList.toggle('on', r.dataset.fid === it.id));
   const panel = $('#fPanel'), pv = $('#fpPreview');
-  panel.hidden = false; ovlOpen();
-  $('#fpName').textContent = it.name;
+  panel.hidden = false; $('#fpBack').hidden = false; document.body.style.overflow = 'hidden'; ovlOpen();
+  $('#fpName').textContent = it.name; $('#fpName').title = it.name;
   const t = FTYPES.find(x => x.key === it.type) || OTHER;
   $('#fpMeta').innerHTML = [
     ['Folder', `<button class="linklike" data-fgoto="${esc(it.dir)}">${esc(it.dir || filesLabel())}</button>`],
@@ -5242,6 +5266,13 @@ function openFile(it) {
     if (F.open !== it.id) return;
     op.href = d.webUrl;
     dl.href = d['@microsoft.graph.downloadUrl']; dl.download = d.name;
+    // a live, scrollable view of the whole document; the first-page picture stays if OneDrive can't provide one
+    if (!DEMO && t.key !== 'image') {
+      const drive = (d.parentReference && d.parentReference.driveId) || ROOT.driveId;
+      graph(`/drives/${drive}/items/${it.id}/preview`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+        .then(p => { if (F.open === it.id && p && p.getUrl) pv.innerHTML = `<iframe title="${esc(it.name)}" src="${esc(p.getUrl)}" allowfullscreen></iframe>`; })
+        .catch(e => console.warn('File preview', e));
+    }
     const cid = new URL(d.webUrl).searchParams.get('cid') || (d.parentReference && d.parentReference.driveId);
     const parent = d.parentReference && d.parentReference.id;
     if (cid && parent) fo.href = `https://onedrive.live.com/?id=${encodeURIComponent(parent)}&cid=${encodeURIComponent(cid)}`;
@@ -5293,6 +5324,7 @@ function bindFilesUI() {
     F.folder = c.dataset.fcrumb; renderFiles(); scrollTo(0, 0);
   });
   $('#fClose').onclick = fpClose;
+  $('#fpBack').onclick = () => $('#fClose').click();
   $('#fpMeta').addEventListener('click', e => {
     const b = e.target.closest('[data-fgoto]'); if (!b) return;
     F.folder = b.dataset.fgoto; F.q = ''; F.deep = null; $('#q').value = ''; fpHide(); renderFiles(); scrollTo(0, 0);
