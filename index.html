@@ -5004,7 +5004,7 @@ function nwMonthly(all) {
   const area = `M${x(0)},${yb} L${line.replace(/ /g, ' L')} L${x(n - 1)},${yb}Z`;
   svg += `<path d="${area}" fill="url(#nmG)" clip-path="url(#nmUp)"/><path d="${area}" fill="url(#nmR)" clip-path="url(#nmDn)"/>`;
   svg += `<line x1="${L}" x2="${W - R}" y1="${yb}" y2="${yb}" stroke="${up}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="4 4" opacity=".7"/>`;
-  svg += `<polyline points="${line}" fill="none" stroke="${up}" stroke-width="1" vector-effect="non-scaling-stroke" clip-path="url(#nmUp)" stroke-linejoin="round"/><polyline points="${line}" fill="none" stroke="${dn}" stroke-width="1" vector-effect="non-scaling-stroke" clip-path="url(#nmDn)" stroke-linejoin="round"/>`;
+  svg += `<polyline points="${line}" fill="none" stroke="${up}" stroke-width="0.75" vector-effect="non-scaling-stroke" clip-path="url(#nmUp)" stroke-linejoin="round"/><polyline points="${line}" fill="none" stroke="${dn}" stroke-width="0.75" vector-effect="non-scaling-stroke" clip-path="url(#nmDn)" stroke-linejoin="round"/>`;
   // accumulated growth: the table's Accumulated Return % column (counted from its first month, cash put in is not growth).
   // Without that column, each month's Return % is chained from the table's first month instead.
   const accAll = []; all.forEach((p, j) => {
@@ -5024,7 +5024,7 @@ function nwMonthly(all) {
     if (Math.abs(y2(v) - gy) >= 13) svg += `<text class="nm-ax" x="${W - R + 8}" y="${y2(v) + 4}">${pc2(+v.toFixed(4))}</text>`;
   }
   if (gLo < 0 && gHi > 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y2(0)}" y2="${y2(0)}" stroke="var(--muted)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 4" opacity=".6"/>`;
-  svg += `<polyline points="${cum.map((v, i) => `${x(i).toFixed(1)},${y2(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${gc}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+  svg += `<polyline points="${cum.map((v, i) => `${x(i).toFixed(1)},${y2(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${gc}" stroke-width="0.75" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
   svg += `<circle cx="${x(n - 1)}" cy="${gy}" r="3.5" fill="${gc}" stroke="var(--panel)" stroke-width="1.5"/>`;
   svg += `<rect x="${W - R + 2}" y="${gy - 9}" width="${R - 4}" height="18" rx="4" fill="${gc}"/><text class="nm-tag" x="${W - R / 2}" y="${gy + 4}" text-anchor="middle">${(gl >= 0 ? '+' : '−') + (Math.abs(gl) * 100).toFixed(2)}%</text>`;
   svg += `<line x1="${L}" x2="${W - R}" y1="${VB0 - 6}" y2="${VB0 - 6}" stroke="var(--line)" vector-effect="non-scaling-stroke"/>`;
