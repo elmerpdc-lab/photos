@@ -959,11 +959,13 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 .nm-chart { width: 100%; height: auto; display: block; }
 .nm-chart .nm-ax { font-size: 10.5px; fill: var(--muted); }
 .nm-chart .nm-yr { font-weight: 700; fill: var(--ink); }
+.nm-chart .nm-gt { font-weight: 600; }
 .nm-chart .nm-tag { font-size: 11.5px; font-weight: 700; fill: #fff; }
 .nm-pt line { stroke: var(--muted); stroke-dasharray: 3 3; opacity: 0; }
 .nm-pt circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; opacity: 0; }
 .nm-pt:hover line, .nm-pt:hover circle, .nm-pt:focus-within line, .nm-pt:focus-within circle { opacity: 1; }
-.nm-pt rect:focus-visible { outline: none; }
+.nm-chart, .nm-pt, .nm-pt rect { -webkit-tap-highlight-color: transparent; }
+.nm-pt rect, .nm-pt rect:focus, .nm-pt rect:focus-visible { outline: none; }
 @media (max-width: 860px) { .nm .nm-v { font-size: 28px; } .nm .nm-v span { font-size: 15px; display: inline-block; } }
 /* Property photos: compact like Home's Photos card - section pills, one scrolling row of small pictures */
 .pr-photos .bx-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
@@ -3595,7 +3597,7 @@ function bindBudgetUI() {
    in this page or on GitHub). Read-only: it shows the values Excel last saved. Sections are found by their
    labels, so added rows don't break anything. Downloaded only when the file has changed.
    ===================================================================== */
-const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 19;   // bump PD_V when parsePD changes, so saved copies are re-read
+const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 21;   // bump PD_V when parsePD changes, so saved copies are re-read
 const P = { data: null, eTag: '', saved: '', checked: 0, root: null, busy: false, prop: 'overview', sched: 'next', q: '', rtype: '', rall: false, ill: 0, inv: 'usd', hold: '', pstk: '', pfnd: '', acOwner: '', acClass: '', acZero: false, acSort: { k: 'Peso Value', d: -1 }, open: {} };
 // Always owner only, whatever config.js says; family members never receive these sheets
 const OWNER_TABS = ['nwp'];
@@ -3749,7 +3751,7 @@ function parseNavMonthly(wb) {
   const h = g.findIndex(r => r && clean(r[0]) === 'Date' && clean(r[1]) === 'Start Value');
   if (h < 0) return [];
   const head = g[h].map(x => (x == null ? '' : String(x).trim())), c = n => head.indexOf(n);
-  const iE = c('End Value'), iR = c('Return'), iC = c('Cash In/Out'), out = [];
+  const iE = c('End Value'), iR = c('Return'), iRp = c('Return %'), iAc = c('Accumulated Return %'), iC = c('Cash In/Out'), out = [];
   for (let k = h + 1; k < g.length; k++) {
     const r = g[k] || [], d = r[0], v = r[iE];
     if (d == null || d === '') break;
@@ -3758,7 +3760,7 @@ function parseNavMonthly(wb) {
     if (typeof d === 'number') t = new Date(Math.round((d - 25569) * 864e5));
     else { const m = String(d).trim().match(/^([A-Za-z]{3})[a-z]*[-\s](\d{4})$/); if (!m) continue; t = new Date(m[2] + '-' + m[1] + '-01'); }
     if (isNaN(t)) continue;
-    out.push({ y: t.getUTCFullYear(), m: t.getUTCMonth(), v, ret: typeof r[iR] === 'number' ? r[iR] : null, cash: typeof r[iC] === 'number' ? r[iC] : 0 });
+    out.push({ y: t.getUTCFullYear(), m: t.getUTCMonth(), v, ret: typeof r[iR] === 'number' ? r[iR] : null, pct: iRp >= 0 && typeof r[iRp] === 'number' ? r[iRp] : null, acc: iAc >= 0 && typeof r[iAc] === 'number' ? r[iAc] : null, cash: typeof r[iC] === 'number' ? r[iC] : 0 });
   }
   return out;
 }
@@ -4987,7 +4989,7 @@ function nwMonthly(all) {
   const sgn = v => (v >= 0 ? '+' : '−'), M = v => phpM(Math.abs(v)).replace('–', '₱0');
   const up = 'var(--viz3)', dn = 'var(--nw-actual)';
   // geometry
-  const narrow = innerWidth < 600, W = narrow ? 420 : 760, H = 270, L = 22, R = 70, T = 12, PB = 186, VB0 = 200, VB1 = 238;
+  const narrow = innerWidth < 600, W = narrow ? 420 : 760, H = 336, L = 22, R = 70, T = 12, PB = 170, G0 = 190, G1 = 246, VB0 = 260, VB1 = 292;
   const vals = pts.map(p => p.v), lo0 = Math.min(...vals, base), hi0 = Math.max(...vals, base), pad = (hi0 - lo0) * .12 || hi0 * .02;
   const span = hi0 - lo0 + 2 * pad, step = [1, 2, 2.5, 5, 10].map(m => m * 10 ** Math.floor(Math.log10(span / 4))).find(s => span / s <= 5);
   const lo = Math.floor((lo0 - pad) / step) * step, hi = Math.ceil((hi0 + pad) / step) * step;
@@ -5001,8 +5003,31 @@ function nwMonthly(all) {
   const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
   const area = `M${x(0)},${yb} L${line.replace(/ /g, ' L')} L${x(n - 1)},${yb}Z`;
   svg += `<path d="${area}" fill="url(#nmG)" clip-path="url(#nmUp)"/><path d="${area}" fill="url(#nmR)" clip-path="url(#nmDn)"/>`;
-  svg += `<line x1="${L}" x2="${W - R}" y1="${yb}" y2="${yb}" stroke="${up}" stroke-dasharray="4 4" opacity=".7"/>`;
-  svg += `<polyline points="${line}" fill="none" stroke="${up}" stroke-width="2" clip-path="url(#nmUp)" stroke-linejoin="round"/><polyline points="${line}" fill="none" stroke="${dn}" stroke-width="2" clip-path="url(#nmDn)" stroke-linejoin="round"/>`;
+  svg += `<line x1="${L}" x2="${W - R}" y1="${yb}" y2="${yb}" stroke="${up}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="4 4" opacity=".7"/>`;
+  svg += `<polyline points="${line}" fill="none" stroke="${up}" stroke-width="1.5" vector-effect="non-scaling-stroke" clip-path="url(#nmUp)" stroke-linejoin="round"/><polyline points="${line}" fill="none" stroke="${dn}" stroke-width="1.5" vector-effect="non-scaling-stroke" clip-path="url(#nmDn)" stroke-linejoin="round"/>`;
+  // accumulated growth: the table's Accumulated Return % column (counted from its first month, cash put in is not growth).
+  // Without that column, each month's Return % is chained from the table's first month instead.
+  const accAll = []; all.forEach((p, j) => {
+    const prevV = j ? all[j - 1].v : null, r = p.pct != null ? p.pct : prevV ? (p.v - prevV - (p.cash || 0)) / (prevV + (p.cash || 0)) : 0;
+    accAll.push(p.acc != null ? p.acc : j ? (1 + accAll[j - 1]) * (1 + r) - 1 : 0);
+  });
+  const cum = pts.map(p => accAll[all.indexOf(p)]), accFrom = `${MON[all[0].m]} ${all[0].y}`;
+  const gLo0 = Math.min(...cum), gHi0 = Math.max(...cum), gPad = (gHi0 - gLo0) * .12 || .01;
+  const gStep = [.005, .01, .02, .025, .05, .1, .2, .25, .5].find(st => (gHi0 - gLo0) / st <= 3) || 1;
+  const gLo = gLo0 - gPad, gHi = gHi0 + gPad;
+  const y2 = v => G0 + (G1 - G0) * (gHi - v) / (gHi - gLo), pc2 = v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) * 100).toFixed(Math.abs(v) < .1 && gStep < .02 ? 1 : 0) + '%';
+  const gc = 'var(--viz1)', gl = cum[n - 1], gy = y2(gl);
+  svg += `<line x1="${L}" x2="${W - R}" y1="${G0 - 8}" y2="${G0 - 8}" stroke="var(--line)" vector-effect="non-scaling-stroke"/>`;
+  svg += `<text class="nm-ax nm-gt" x="${L}" y="${G0 + 2}">Accumulated return since ${accFrom}</text>`;
+  for (let v = Math.ceil(gLo / gStep) * gStep; v <= gHi + 1e-9; v += gStep) {
+    if (Math.abs(v) > 1e-9) svg += `<line x1="${L}" x2="${W - R}" y1="${y2(v)}" y2="${y2(v)}" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+    if (Math.abs(y2(v) - gy) >= 13) svg += `<text class="nm-ax" x="${W - R + 8}" y="${y2(v) + 4}">${pc2(+v.toFixed(4))}</text>`;
+  }
+  if (gLo < 0 && gHi > 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y2(0)}" y2="${y2(0)}" stroke="var(--muted)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 4" opacity=".6"/>`;
+  svg += `<polyline points="${cum.map((v, i) => `${x(i).toFixed(1)},${y2(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${gc}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+  svg += `<circle cx="${x(n - 1)}" cy="${gy}" r="3.5" fill="${gc}" stroke="var(--panel)" stroke-width="1.5"/>`;
+  svg += `<rect x="${W - R + 2}" y="${gy - 9}" width="${R - 4}" height="18" rx="4" fill="${gc}"/><text class="nm-tag" x="${W - R / 2}" y="${gy + 4}" text-anchor="middle">${(gl >= 0 ? '+' : '−') + (Math.abs(gl) * 100).toFixed(2)}%</text>`;
+  svg += `<line x1="${L}" x2="${W - R}" y1="${VB0 - 6}" y2="${VB0 - 6}" stroke="var(--line)" vector-effect="non-scaling-stroke"/>`;
   // month-on-month change bars along the bottom, in place of volume
   const chg = pts.map((p, i) => (i ? p.v - pts[i - 1].v : all.indexOf(p) > 0 ? p.v - all[all.indexOf(p) - 1].v : 0));
   const cmax = Math.max(...chg.map(Math.abs)) || 1, bw = Math.max(3, Math.min(22, (W - L - R) / n * .5));
@@ -5020,8 +5045,8 @@ function nwMonthly(all) {
   // hover: a guide line and dot per month, with the figures in the tooltip
   pts.forEach((p, i) => {
     const x0 = i ? (x(i - 1) + x(i)) / 2 : L, x1 = i < n - 1 ? (x(i) + x(i + 1)) / 2 : W - R;
-    const tip = `${MON[p.m]} ${p.y}${p === last ? ' (to date)' : ''}: ${phpM(p.v)} · ${sgn(chg[i])}${M(chg[i])} on the month${p.cash ? ` (cash in ${phpM(p.cash)})` : ''} · ${sgn(p.v - base)}${(Math.abs(p.v / base - 1) * 100).toFixed(2)}% since ${MON[pts[0].m]} ${pts[0].y}`;
-    svg += `<g class="nm-pt"><rect x="${x0}" y="${T}" width="${x1 - x0}" height="${VB1 - T}" fill="transparent" data-tip="${esc(tip)}" tabindex="0" aria-label="${esc(tip)}"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${VB1}"/><circle cx="${x(i)}" cy="${y(p.v)}" r="4"/></g>`;
+    const tip = `${MON[p.m]} ${p.y}${p === last ? ' (to date)' : ''}: ${phpM(p.v)} · ${sgn(chg[i])}${M(chg[i])} on the month${p.cash ? ` (cash in ${phpM(p.cash)})` : ''} · value ${sgn(p.v - base)}${(Math.abs(p.v / base - 1) * 100).toFixed(2)}% since ${MON[pts[0].m]} ${pts[0].y} · accumulated return ${sgn(cum[i])}${(Math.abs(cum[i]) * 100).toFixed(2)}% since ${accFrom}`;
+    svg += `<g class="nm-pt"><rect x="${x0}" y="${T}" width="${x1 - x0}" height="${VB1 - T}" fill="transparent" data-tip="${esc(tip)}" tabindex="0" aria-label="${esc(tip)}"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${VB1}"/><circle cx="${x(i)}" cy="${y(p.v)}" r="4"/><circle cx="${x(i)}" cy="${y2(cum[i])}" r="3.5"/></g>`;
   });
   const pills = usable.map(([k]) => `<button data-nwr="${k}" class="${k === key ? 'on' : ''}" aria-pressed="${k === key}">${k}</button>`).join('');
   return `<div class="b-card nm">
