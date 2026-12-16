@@ -210,6 +210,7 @@ body.building #photosLayout > aside, body.building #photosLayout > main > :not(#
 .ac-rank .b i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
 .b-t th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .b-t th button:hover { color: var(--accent); }
+#vizTip.tip-sm { font-size: 11px; line-height: 1.35; padding: 3px 6px; white-space: pre-line; border-radius: 5px; }
 #vizTip { position: fixed; z-index: 70; max-width: 260px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--ink); font-size: 13px; box-shadow: var(--shadow); pointer-events: none; }
 /* Budget and Expense tab */
 #budgetLayout { max-width: 1120px; margin: 0 auto; padding: 18px 20px 60px; }
@@ -5046,7 +5047,8 @@ function nwMonthly(all) {
   pts.forEach((p, i) => {
     const x0 = i ? (x(i - 1) + x(i)) / 2 : L, x1 = i < n - 1 ? (x(i) + x(i + 1)) / 2 : W - R;
     const tip = `${MON[p.m]} ${p.y}${p === last ? ' (to date)' : ''}: ${phpM(p.v)} · ${sgn(chg[i])}${M(chg[i])} on the month${p.cash ? ` (cash in ${phpM(p.cash)})` : ''} · value ${sgn(p.v - base)}${(Math.abs(p.v / base - 1) * 100).toFixed(2)}% since ${MON[pts[0].m]} ${pts[0].y} · accumulated return ${sgn(cum[i])}${(Math.abs(cum[i]) * 100).toFixed(2)}% since ${accFrom}`;
-    svg += `<g class="nm-pt"><rect x="${x0}" y="${T}" width="${x1 - x0}" height="${VB1 - T}" fill="transparent" data-tip="${esc(tip)}" tabindex="0" aria-label="${esc(tip)}"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${VB1}"/><circle cx="${x(i)}" cy="${y(p.v)}" r="4"/><circle cx="${x(i)}" cy="${y2(cum[i])}" r="3.5"/></g>`;
+    const short = `${MON[p.m]} ${p.y} · ${phpM(p.v)}\n${sgn(chg[i])}${M(chg[i])} · ret ${sgn(cum[i])}${(Math.abs(cum[i]) * 100).toFixed(1)}%`;
+    svg += `<g class="nm-pt"><rect x="${x0}" y="${T}" width="${x1 - x0}" height="${VB1 - T}" fill="transparent" data-tip="${esc(short)}" data-tip-sm="" tabindex="0" aria-label="${esc(tip)}"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${VB1}"/><circle cx="${x(i)}" cy="${y(p.v)}" r="4"/><circle cx="${x(i)}" cy="${y2(cum[i])}" r="3.5"/></g>`;
   });
   const pills = usable.map(([k]) => `<button data-nwr="${k}" class="${k === key ? 'on' : ''}" aria-pressed="${k === key}">${k}</button>`).join('');
   return `<div class="b-card nm">
@@ -5145,7 +5147,7 @@ function bindPDUI() {
     if (e.target.id === 'pAcZero') { P.acZero = e.target.checked; const y = scrollY; renderPD(); scrollTo(0, y); }
   });
   const tip = $('#vizTip');
-  const showTip = (el, x, y) => { tip.textContent = el.dataset.tip; tip.hidden = false; tip.style.left = Math.min(x + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 10) + 'px'; };
+  const showTip = (el, x, y) => { tip.textContent = el.dataset.tip; tip.classList.toggle('tip-sm', 'tipSm' in el.dataset); tip.hidden = false; tip.style.left = Math.min(x + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 10) + 'px'; };
   $('#pdBody').addEventListener('mousemove', e => { const el = e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); else tip.hidden = true; });
   $('#pdBody').addEventListener('mouseleave', () => { tip.hidden = true; });
   $('#pdBody').addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left, r.top); } });
