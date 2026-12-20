@@ -1858,6 +1858,137 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
   #pdLayout .acx-foot { flex-direction: column; }
 }
 
+/* ===== Investments screen: editorial design (shares the Accounts ledger styles) ===== */
+#pdLayout[data-tab="inv"] { --ax-card: #fff; --ax-hover: #F8F8F6; --ax-track: #EFEFEB; --ax-ink: #141413; --ax-ink2: #585854; --ax-ink3: #8C8C85; --ax-rule: #E8E8E6; --ax-strong: #141413; --ax-debt: #B84A39;
+  --ax-pos: #2E6F5E; --ax-blue: #3B5B7C; --ax-sand: #B5A895; --iv-t1: #F3D6D1; --iv-t2: #F3E4E0; --iv-t3: #ECE9E6; --iv-t4: #E0E9E5; --iv-t5: #CADDD5; }
+:root[data-theme="dark"] #pdLayout[data-tab="inv"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F2F2EE; --ax-ink2: #A6A69F; --ax-ink3: #8a8a83; --ax-rule: #383b40; --ax-strong: #F2F2EE; --ax-debt: #E07A6B;
+  --ax-pos: #5EB19B; --ax-blue: #7FA3C9; --ax-sand: #A89B87; --iv-t1: #5a2d27; --iv-t2: #45312d; --iv-t3: #393b3f; --iv-t4: #2b3a35; --iv-t5: #2f4a40; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pdLayout[data-tab="inv"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F2F2EE; --ax-ink2: #A6A69F; --ax-ink3: #8a8a83; --ax-rule: #383b40; --ax-strong: #F2F2EE; --ax-debt: #E07A6B;
+  --ax-pos: #5EB19B; --ax-blue: #7FA3C9; --ax-sand: #A89B87; --iv-t1: #5a2d27; --iv-t2: #45312d; --iv-t3: #393b3f; --iv-t4: #2b3a35; --iv-t5: #2f4a40; } }
+#pdLayout .ivx-pos { color: var(--ax-pos) !important; } #pdLayout .ivx-neg { color: var(--ax-debt) !important; } #pdLayout .ivx-mute { color: var(--ax-ink3); }
+#pdLayout .ivx-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; margin: -8px 0 24px; color: var(--ax-ink); }
+#pdLayout .ivx-top > div { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+#pdLayout .ivx-top .ivx-ccy { padding-left: 36px; border-left: 1px solid var(--ax-rule); }
+/* masthead */
+#pdLayout .acx-mast.ivx-mast { grid-template-columns: 56fr 44fr; align-items: center; }
+#pdLayout .ivx-ml { padding-right: 48px; }
+#pdLayout .ivx-hr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+#pdLayout .ivx-alt { font-size: 14px; font-weight: 500; color: var(--ax-ink3); }
+#pdLayout .ivx-note { margin: 8px 0 0; font-size: 12px; color: var(--ax-ink2); }
+#pdLayout .ivx-kh { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--ax-rule); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .ivx-kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; margin-top: 12px; }
+#pdLayout .ivx-kpis p { margin: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .ivx-kpis b { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+#pdLayout .ivx-kpis small { display: block; margin-top: 2px; font-size: 10px; line-height: 1.4; color: var(--ax-ink3); }
+#pdLayout .ivx-mix { margin-top: 28px; }
+#pdLayout .ivx-cbar { display: flex; width: 100%; height: 10px; gap: 2px; }
+#pdLayout .ivx-cbar span { height: 100%; background: var(--k); cursor: pointer; transition: opacity .15s; }
+#pdLayout .ivx-cleg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+#pdLayout .ivx-cleg button { padding: 0 0 6px; border: 0; border-bottom: 1.5px solid transparent; background: none; color: var(--ax-ink); font-family: inherit; font-size: 11px; text-align: left; cursor: pointer; transition: opacity .15s; }
+#pdLayout .ivx-cleg button.on { border-bottom-color: var(--ax-strong); }
+#pdLayout .ivx-cleg span { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+#pdLayout .ivx-cleg i { width: 8px; height: 8px; flex: none; background: var(--k); }
+#pdLayout .ivx-cleg b { display: block; margin-top: 2px; font-weight: 600; } #pdLayout .ivx-cleg b small { margin-left: 6px; font-size: 11px; font-weight: 400; color: var(--ax-ink3); }
+#pdLayout .ivx-mr { display: flex; align-items: center; justify-content: center; gap: 32px; padding-left: 48px; border-left: 1px solid var(--ax-rule); }
+#pdLayout .ivx-mr .acx-ring { flex: none; width: 196px; height: 196px; } #pdLayout .ivx-mr .acx-ring circle { stroke-width: 14; } #pdLayout .ivx-mr .acx-sl.on { stroke-width: 14; }
+#pdLayout .ivx-mr .acx-ring > div b { font-size: 17px; }
+#pdLayout .ivx-lv { width: 200px; font-size: 11.5px; }
+#pdLayout .ivx-lv p { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--ax-rule); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .ivx-lv button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 6px 4px; border: 0; background: none; color: var(--ax-ink); font-family: inherit; font-size: 11.5px; cursor: pointer; transition: background .14s, opacity .15s; }
+#pdLayout .ivx-lv button:hover, #pdLayout .ivx-lv button.on { background: var(--ax-hover); } #pdLayout .ivx-lv button b { font-weight: 600; }
+#pdLayout :is(.ivx-cbar span, .ivx-cleg button, .ivx-lv button).dim { opacity: .3; }
+/* charts */
+#pdLayout .acx-sh .ivx-tabs, #pdLayout .ivx-tf .ivx-tabs { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+#pdLayout .acx-sh > b.ivx-it { font-size: 13px; font-weight: 600; white-space: nowrap; }
+#pdLayout .ivx-chs { width: 100%; overflow-x: auto; }
+#pdLayout .ivx-chs > svg { display: block; width: 100%; height: auto; min-width: 780px; }
+#pdLayout .ivx-ch svg { display: block; width: 100%; height: auto; }
+#pdLayout .ivx-ch line.g { stroke: var(--ax-rule); stroke-width: .8; } #pdLayout .ivx-ch line.z { stroke: var(--ax-strong); stroke-width: 1.1; }
+#pdLayout .ivx-ch text { font-family: inherit; } #pdLayout .ivx-ch .ax { font-size: 10.5px; fill: var(--ax-ink3); } #pdLayout .ivx-ch .xl { font-size: 10px; fill: var(--ax-ink3); }
+#pdLayout .ivx-ch .rl { font-size: 11px; font-weight: 600; fill: var(--ax-ink); }
+#pdLayout .ivx-hit { cursor: pointer; transition: opacity .14s; } #pdLayout .ivx-hit:hover { opacity: .8; }
+#pdLayout .ivx-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 10.5px; color: var(--ax-ink2); }
+#pdLayout .ivx-leg span { display: inline-flex; align-items: center; gap: 6px; } #pdLayout .ivx-leg i { width: 8px; height: 8px; background: var(--k); }
+#pdLayout .ivx-split { display: grid; grid-template-columns: 58fr 42fr; }
+#pdLayout .ivx-split > div:first-child { padding-right: 48px; }
+#pdLayout .ivx-split > div + div { display: flex; flex-direction: column; justify-content: space-between; padding-left: 48px; border-left: 1px solid var(--ax-rule); }
+#pdLayout .ivx-strip { display: flex; width: 100%; height: 7px; gap: 2px; margin-top: 24px; }
+#pdLayout .ivx-inc { display: grid; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ax-rule); }
+#pdLayout .ivx-inc p { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .ivx-inc p i { width: 8px; height: 8px; flex: none; }
+#pdLayout .ivx-inc b { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; } #pdLayout .ivx-inc small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ax-ink3); }
+#pdLayout .ivx-pass { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(--ax-rule); font-size: 11px; color: var(--ax-ink3); } #pdLayout .ivx-pass strong { font-weight: 600; color: var(--ax-ink2); }
+/* treemap */
+#pdLayout .ivx-tmh { align-items: flex-end; }
+#pdLayout .ivx-tf { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 24px; }
+#pdLayout .acx-q.ivx-q { width: 176px; }
+#pdLayout .ivx-tm rect.t1, #pdLayout .ivx-shade .t1 { fill: var(--iv-t1); background: var(--iv-t1); } #pdLayout .ivx-tm rect.t2, #pdLayout .ivx-shade .t2 { fill: var(--iv-t2); background: var(--iv-t2); }
+#pdLayout .ivx-tm rect.t3, #pdLayout .ivx-shade .t3 { fill: var(--iv-t3); background: var(--iv-t3); } #pdLayout .ivx-tm rect.t4, #pdLayout .ivx-shade .t4 { fill: var(--iv-t4); background: var(--iv-t4); }
+#pdLayout .ivx-tm rect.t5, #pdLayout .ivx-shade .t5 { fill: var(--iv-t5); background: var(--iv-t5); }
+#pdLayout .ivx-tm text { font-family: inherit; } #pdLayout .ivx-tm .s { font-size: 12.5px; font-weight: 700; fill: var(--ax-ink); } #pdLayout .ivx-tm .s.sm { font-size: 10px; } #pdLayout .ivx-tm .m { font-size: 10px; fill: var(--ax-ink2); }
+#pdLayout .ivx-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 12px; font-size: 11px; color: var(--ax-ink3); } #pdLayout .ivx-meta strong { font-weight: 600; color: var(--ax-ink); }
+#pdLayout .ivx-shade { margin-left: 14px; white-space: nowrap; } #pdLayout .ivx-shade i { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 8px; vertical-align: -1px; }
+/* builder */
+#pdLayout .acx-sh > span { white-space: nowrap; }
+#pdLayout .ivx-bl > div { display: grid; grid-template-columns: 230px 1fr 230px; gap: 24px; align-items: center; padding: 9px 0; }
+#pdLayout .ivx-bl > div > div:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pdLayout .ivx-bl b { font-size: 13px; font-weight: 600; } #pdLayout .ivx-bl small { margin-left: 8px; font-size: 11px; color: var(--ax-ink3); }
+#pdLayout .ivx-bt { height: 12px; background: var(--ax-track); } #pdLayout .ivx-bt i { display: block; height: 100%; background: var(--ax-ink); transition: width .3s; }
+#pdLayout .ivx-bv { display: flex; justify-content: flex-end; gap: 10px; font-size: 11.5px; white-space: nowrap; } #pdLayout .ivx-bv b { font-size: 11.5px; } #pdLayout .ivx-bv span { color: var(--ax-ink3); }
+/* tables */
+#pdLayout .ivx-ts { width: 100%; overflow-x: auto; }
+#pdLayout .ivx-t { width: 100%; border-collapse: collapse; font-size: 12.5px; color: var(--ax-ink); }
+#pdLayout .ivx-t th { padding: 12px 16px; border-bottom: 1px solid var(--ax-rule); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); text-align: left; white-space: nowrap; }
+#pdLayout .ivx-t td { padding: 12px 16px; border-bottom: 1px solid var(--ax-rule); text-align: left; white-space: nowrap; }
+#pdLayout .ivx-t :is(th, td):first-child { padding-left: 0; font-weight: 600; } #pdLayout .ivx-t :is(th, td):last-child { padding-right: 0; }
+#pdLayout .ivx-t th:first-child { font-weight: 600; }
+#pdLayout .ivx-t .r { text-align: right; }
+#pdLayout .ivx-t td small { margin-left: 8px; font-size: 10.5px; font-weight: 500; color: var(--ax-ink3); }
+#pdLayout .ivx-t tbody tr { transition: background .12s; } #pdLayout .ivx-t tbody tr:hover { background: var(--ax-hover); }
+#pdLayout .ivx-t tr.dim td { color: var(--ax-ink3); }
+#pdLayout .ivx-t tfoot td { padding-top: 14px; border-bottom: 0; font-weight: 600; }
+#pdLayout .ivx-more { margin-top: 16px; }
+#pdLayout .ivx-foot { margin: 8px 0 0; }
+/* the MP2 / Pag-IBIG block keeps its tables, styled to the card */
+#pdLayout .ivx-legacy > .b-card { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+#app #pdLayout .ivx-legacy > .b-card > h3 { margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--ax-rule); font-family: inherit !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink); }
+#app #pdLayout .ivx-legacy h3.nw-h { font-family: inherit !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); margin-top: 32px !important; }
+#pdLayout .ivx-legacy .b-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; margin: 0 0 20px; }
+#pdLayout .ivx-legacy .b-kpi { padding: 0; border: 0; background: none; box-shadow: none; }
+#pdLayout .ivx-legacy .b-kpi .l { font-size: 9.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .ivx-legacy .b-kpi .v { margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--ax-ink); }
+#pdLayout .ivx-legacy .b-kpi .n { margin-top: 2px; font-size: 10.5px; color: var(--ax-ink3); }
+#pdLayout .ivx-legacy .b-t { font-size: 12.5px; } #pdLayout .ivx-legacy .b-t th { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); background: none; }
+#pdLayout .ivx-legacy .nw-yn { font-size: 11px; color: var(--ax-ink3); }
+#pdLayout .ivx-legacy details.b-card { margin-top: 20px; padding: 0; border: 0; background: none; box-shadow: none; }
+:root #app #pdLayout.v2 .ivx-legacy > .b-card, :root #app #pdLayout.v2 .ivx-legacy details.b-card, :root #app #pdLayout.v2 .ivx-legacy .b-kpi { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+#app #pdLayout.v2 .ivx-legacy details.b-card { margin-top: 20px !important; }
+#app #pdLayout.v2 .ivx-legacy .b-kpi { padding: 0 0 0 14px !important; border-left: 1px solid var(--ax-rule) !important; }
+#pdLayout .ivx-legacy .b-t tr.tot td { background: none; border-top: 1px solid var(--ax-rule); font-weight: 600; }
+@media (max-width: 1100px) and (min-width: 861px) {
+  #pdLayout .acx-mast.ivx-mast { grid-template-columns: 1fr; gap: 40px; } #pdLayout .ivx-ml { padding-right: 0; } #pdLayout .ivx-mr { padding-left: 0; border-left: 0; justify-content: flex-start; }
+  #pdLayout .ivx-split { grid-template-columns: 1fr; gap: 40px; } #pdLayout .ivx-split > div:first-child { padding-right: 0; } #pdLayout .ivx-split > div + div { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 860px) {
+  #pdLayout .ivx-top { margin: 0 0 14px; gap: 10px; } #pdLayout .ivx-top .ivx-ccy { padding-left: 0; border-left: 0; }
+  #pdLayout .acx-mast.ivx-mast { grid-template-columns: 1fr; gap: 36px; } #pdLayout .ivx-ml { padding-right: 0; }
+  #pdLayout .ivx-mr { flex-direction: column; padding-left: 0; border-left: 0; gap: 24px; } #pdLayout .ivx-lv { width: 100%; }
+  #pdLayout .ivx-kpis { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+  #pdLayout .ivx-cleg { grid-template-columns: 1fr 1fr; }
+  #pdLayout .ivx-split { grid-template-columns: 1fr; gap: 36px; } #pdLayout .ivx-split > div:first-child { padding-right: 0; } #pdLayout .ivx-split > div + div { padding-left: 0; border-left: 0; }
+  #pdLayout .acx-sh { flex-direction: column; align-items: flex-start; gap: 10px; }
+  #pdLayout .ivx-tf { justify-content: flex-start; width: 100%; } #pdLayout .acx-q.ivx-q { width: 100%; }
+  #pdLayout .ivx-shade { display: block; margin: 6px 0 0; white-space: normal; } #pdLayout .ivx-shade i:first-child { margin-left: 0; }
+  #pdLayout .ivx-bl > div { grid-template-columns: 1fr; gap: 6px; padding: 10px 0; }
+  #pdLayout .ivx-bv { justify-content: flex-start; }
+}
+/* light / dark button: moon in light mode, sun in dark; it sets the theme regardless of the system setting */
+.th-btn .th-sun { display: none; }
+:root[data-theme="dark"] .th-btn .th-moon { display: none; } :root[data-theme="dark"] .th-btn .th-sun { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .th-btn .th-moon { display: none; } :root:not([data-theme="light"]) .th-btn .th-sun { display: block; } }
+#btnTheme2 { display: none; }
+@media (max-width: 860px) { #btnTheme2 { display: grid; margin-left: 8px; } }
+
 </style>
 </head>
 <body>
@@ -1946,7 +2077,8 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Search places, events, names, years…" autocomplete="off" aria-label="Search">
     </label>
-    <button class="iconbtn" id="btnTheme" title="Light or dark" aria-label="Switch light or dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="iconbtn th-btn" id="btnTheme2" title="Dark mode" aria-label="Switch to dark mode"><svg class="th-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="th-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+    <button class="iconbtn th-btn" id="btnTheme" title="Dark mode" aria-label="Switch to dark mode"><svg class="th-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="th-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
     <button class="iconbtn" id="btnRefresh" title="Check for new photos" aria-label="Check for updates">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
     </button>
@@ -4598,7 +4730,7 @@ function writePDHash() {
   if (!PD_TABS.includes(TAB)) return;
   const h = new URLSearchParams({ tab: TAB });
   if (TAB === 'props' && P.prop !== 'overview') h.set('pp', P.prop);
-  if (TAB === 'inv' && P.inv !== 'usd') h.set('iv', P.inv);
+  if (TAB === 'inv' && P.inv !== 'all') h.set('iv', P.inv);
   history.replaceState(null, '', '#' + h.toString());
 }
 
@@ -5296,44 +5428,6 @@ const benchCard = list => (list.length && (list.bench || []).length && list.some
   : `<div class="pd-facts">${metricCard(list)}</div>`);
 const metricCard = (list) => (list.length ? `<div class="b-card"><h3>Returns</h3>${list.map(f => `<div class="pd-fact"><span>${esc(f.label)}</span><b>${pct2(f.v)}</b></div>`).join('')}</div>` : '');
 
-function invUSD(d) {
-  // Owner only: other people's IBKR balances, from the Accounts sheet (totals only; their holdings aren't in the workbook)
-  const mine = CFG.personalFile.accountsOwner;
-  const others = OWNER ? (P.data.acct || []).filter(r => r['Account Owner'] !== mine && /^IBKR/i.test(r.Institution || '') && r.Currency === 'USD' && Math.abs(r['Current Amount']) >= 0.5) : [];
-  const othersT = others.reduce((x, r) => x + r['Current Amount'], 0);
-  const a = { ...d.accounts, rows: [...d.accounts.rows, ...others.map(r => ({ 'Account Alias': `${r['Account Owner']} (total only)`, 'Net Liquidity': r['Current Amount'], Broker: 'IBKR' }))],
-    total: d.accounts.total && { ...d.accounts.total, 'Net Liquidity': (d.accounts.total['Net Liquidity'] || 0) + othersT } };
-  const t = d.accounts.total || {}, alias = {};
-  a.rows.forEach(r => { alias[r['Account Number']] = r['Account Alias']; });
-  const f = usdFmt, withAlias = d.holds.map(r => ({ ...r, Alias: alias[r.Account] || r.Account }));
-  const names = [...new Set(withAlias.map(r => r.Alias))];
-  if (P.hold && !names.includes(P.hold)) P.hold = '';
-  const list = newestFirst(withAlias.filter(r => (!P.hold || r.Alias === P.hold) && invSearch(r, ['Symbol', 'Alias', 'Transition'])), 'Value (USD)');
-  const sum = k => list.reduce((x, r) => x + (+r[k] || 0), 0);
-  const m = d.metrics;
-  const openOpts = d.options.rows.filter(r => +r.Contracts);
-  return `
-    <div class="b-kpis">
-      ${kpi('Net liquidity', f((t['Net Liquidity'] || 0) + othersT), others.length ? `Yours ${f(t['Net Liquidity'] || 0)}, ${others.map(r => `${esc(r['Account Owner'])} ${f(r['Current Amount'])}`).join(', ')}` : '')}
-      ${kpi('Capital', f(t.Capital || 0))}
-      ${kpi('Unrealized', plus(t.Unrealized || 0, f))}
-      ${kpi('Realized', plus(t.Realized || 0, f), `Trading ${f(t['Trading Profit'] || 0)}, dividends ${f(t.Dividends || 0)}, interest ${f(t.Interests || 0)}`)}
-      ${kpi('Cash', f(t.Cash || 0))}
-    </div>
-    <div class="b-card"><h3>Accounts</h3>${invTable(a, [['Account Alias', 'text', { label: 'Account' }], ['Account Number', 'text', { hide: 1, label: 'Number' }], ['Net Liquidity', 'money'], ['Day Change', 'signed'], ['Cash', 'money', { hide: 1 }], ['Capital', 'money', { hide: 1 }], ['Realized', 'signed', { hide: 1 }], ['Unrealized', 'signed'], ['Broker', 'text', { hide: 1 }], ['Account Start', 'date', { hide: 1, label: 'Started' }]], f)}</div>
-    ${m ? `<div class="b-card"><h3>Returns</h3>${invTable({ rows: m.rows.map(r => ({ ...r, 'Return Metrics': String(r['Return Metrics']).trim() })) }, [['Return Metrics', 'text', { label: 'Period' }], ['Portfolio', 'pct'], ['SPY', 'pct'], ['QQQ', 'pct']], f)}</div>` : ''}
-    <div class="b-card"><h3>Holdings</h3>
-      <div class="h-seg seg-pill inv-acc" role="group" aria-label="Account"><button data-phold="" class="${P.hold ? '' : 'on'}">All accounts</button>${names.map(n => `<button data-phold="${esc(n)}" class="${P.hold === n ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
-      ${invTable({ rows: list }, [['Symbol', 'text'], ['Alias', 'text', { label: 'Account', hide: 1 }], ['Current Price', 'price', { label: 'Price' }], ['Change', 'pct', { hide: 1 }], ['Ave Purchase', 'price', { label: 'Average', hide: 1 }], ['Shares', 'qty'], ['Value (USD)', 'money', { label: 'Value' }], ['Returns', 'signed', { label: 'Return' }], ['Return %', 'pct'], ['Day Change', 'signed', { hide: 1 }], ['Target Shares', 'qty', { label: 'Target', hide: 1 }], ['Transition', 'text', { hide: 1 }], ['Proceeds To', 'text', { hide: 1 }]], f, { total: { Symbol: `${fmtN(list.length)} positions`, 'Value (USD)': sum('Value (USD)'), Returns: sum('Returns'), 'Day Change': sum('Day Change') } })}
-    </div>
-    ${openOpts.length ? `<div class="b-card"><h3>Options</h3>${invTable({ rows: openOpts.map(r => ({ ...r, Alias: alias[r.Account] || r.Account })) }, [['Symbol', 'text'], ['Right', 'text'], ['Strike', 'price'], ['Expiry', 'date'], ['Contracts', 'qty'], ['Ave Premium', 'price', { hide: 1 }], ['Value (USD)', 'money', { label: 'Value' }], ['Unrealized', 'signed'], ['Alias', 'text', { label: 'Account', hide: 1 }]], f)}</div>` : ''}
-    ${invMore('u-perf', 'Monthly performance', invTable({ rows: perfRows(d.perf) }, [['Date', 'month', { label: 'Month' }], ['Cash In/Out', 'signed', { hide: 1 }], ['End Value', 'money'], ['Return', 'signed', { hide: 1 }], ['Return %', 'pct'], ['Realized', 'signed', { hide: 1 }], ['PvsS', 'pct', { label: 'vs SPY' }], ['PvsQ', 'pct', { label: 'vs QQQ' }]], f))}
-    ${invMore('u-dep', 'Deposits and transfers', invTable({ rows: newestFirst(d.deposits.rows, 'Deposit Date') }, [['Deposit Date', 'date', { label: 'Date' }], ['Account', 'text', { hide: 1 }], ['USD', 'signed', { label: 'Amount' }], ['Recipient', 'text', { label: 'Type', hide: 1 }], ['Recepient', 'text', { label: 'Via' }], ['Flow Type', 'text', { label: 'Flow', hide: 1 }]], f))}
-    ${invMore('u-div', 'Dividends', invTable({ rows: newestFirst(d.dividends.rows, 'Pay Date') }, [['Symbol', 'text'], ['Ex Date', 'date', { hide: 1 }], ['Pay Date', 'date'], ['Quantity', 'qty', { hide: 1 }], ['Gross Amount', 'money2', { label: 'Gross', hide: 1 }], ['Tax', 'money2', { hide: 1 }], ['Net Amount', 'money2', { label: 'Net' }], ['Account', 'text', { hide: 1 }]], f))}
-    ${invMore('u-int', 'Interest', invTable({ rows: newestFirst(d.interests.rows, 'Date') }, [['Date', 'date'], ['AccountFromIB', 'text', { label: 'Account', hide: 1 }], ['Description', 'text', { hide: 1 }], ['Amount', 'money2', { hide: 1 }], ['Net', 'money2']], f))}
-    ${d.builder.rows.length ? invMore('u-bld', 'Portfolio builder', `${invTable(d.builder, [['Ticker', 'text'], ['Sector', 'text', { hide: 1 }], ['Target Alloc', 'pct', { label: 'Target' }], ['Current', 'price', { label: 'Price', hide: 1 }], ['Target Value', 'money', { hide: 1 }], ['Current Value', 'money'], ['Alloc Progress', 'pct', { label: 'Progress' }], ['Units to Buy', 'qty', { hide: 1 }]], f)}`) : ''}`;
-}
-
 // Pag-IBIG MP2 and the Philippine retirement funds (regular Pag-IBIG, SSS), from the Accounts sheet. Family browsers only
 // receive your accounts; in your view the MP2 totals include Ellie's and Evan's, and the Net Worth plan's MP2 line is added.
 function phFunds() {
@@ -5403,65 +5497,6 @@ function phRetire() {
     ${plan}
   </div>`;
 }
-function invPHP(d) {
-  const a = d.accounts, t = a.total || {}, f = phpFmt, keys = ['Ticker', 'Account', 'Action', 'Code', 'Fund Name'];
-  // Sub-tabs per account, like the US holdings
-  const acctsOf = rows => [...new Set(rows.map(r => r.Account).filter(Boolean))];
-  const stockAccts = acctsOf(d.stocks.rows), fundAccts = acctsOf(d.funds.rows);
-  if (P.pstk && !stockAccts.includes(P.pstk)) P.pstk = '';
-  if (P.pfnd && !fundAccts.includes(P.pfnd)) P.pfnd = '';
-  const stocks = newestFirst(d.stocks.rows.filter(r => (!P.pstk || r.Account === P.pstk) && invSearch(r, keys)), 'Value');
-  const funds = newestFirst(d.funds.rows.filter(r => (!P.pfnd || r.Account === P.pfnd) && invSearch(r, keys)), 'Value');
-  const chips = (attr, sel, names) => `<div class="b-months" style="margin-top:8px" role="group" aria-label="Account"><button ${attr}="" class="${sel ? '' : 'on'}">All accounts</button>${names.map(n => `<button ${attr}="${esc(n)}" class="${sel === n ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>`;
-  const totalOf = (list, keysToSum, extra) => {
-    const o = { ...extra };
-    for (const k of keysToSum) o[k] = list.reduce((x, r) => x + (+r[k] || 0), 0);
-    const cost = list.reduce((x, r) => x + (+r['Cost Basis'] || 0), 0);
-    if (cost) o['Unrealized %'] = o.Unrealized / cost;
-    return o;
-  };
-  const accts = [...a.rows].sort((x, y) => (x.Status === 'Active' ? 0 : 1) - (y.Status === 'Active' ? 0 : 1));
-  // Net liquidity: stocks and funds, plus MP2 and Pag-IBIG / SSS (in your view, Ellie's and Evan's too)
-  const pf = phFunds(), sumA = l => l.reduce((x, r) => x + (r['Current Amount'] || 0), 0);
-  const brok = t['Net Liquidity'] || 0, mp2T = sumA(pf.mp2), retT = sumA(pf.ret);
-  return `
-    <div class="b-kpis">
-      ${kpi('Net liquidity', f(brok + mp2T + retT))}
-      ${kpi('Capital', f(t.Capital || 0))}
-      ${kpi('Unrealized', plus(t.Unrealized || 0, f))}
-      ${kpi('Realized', plus(t.Realized || 0, f), `Trading ${f(t['Trading Profit'] || 0)}, dividends ${f(t.Dividends || 0)}`)}
-      ${kpi('Cash', f(t.Cash || 0))}
-    </div>
-    <div class="b-card"><h3>Accounts</h3>${invTable({ rows: accts, total: a.total }, [['Account Alias', 'text', { label: 'Account' }], ['Broker', 'text', { hide: 1 }], ['Account Number', 'text', { hide: 1, label: 'Number' }], ['Status', 'text'], ['Net Liquidity', 'money'], ['Day Change', 'signed', { hide: 1 }], ['Capital', 'money', { hide: 1 }], ['Realized', 'signed', { hide: 1 }], ['Unrealized', 'signed']], f)}</div>
-    ${benchCard(d.metrics)}
-    <div class="b-card"><h3>Stocks</h3>${chips('data-pstk', P.pstk, stockAccts)}${invTable({ rows: stocks, total: totalOf(stocks, ['Value', 'Unrealized', 'Day Change', 'Target ₱', 'Buy/(Sell) ₱'], { Ticker: `${fmtN(stocks.length)} position${stocks.length === 1 ? '' : 's'}` }) }, [['Ticker', 'text'], ['Account', 'text', { hide: 1 }], ['Price', 'price'], ['Change', 'pct', { hide: 1 }], ['Ave Price', 'price', { label: 'Average', hide: 1 }], ['Holdings', 'qty', { label: 'Shares' }], ['Value', 'money'], ['Unrealized', 'signed'], ['Unrealized %', 'pct', { hide: 1 }], ['Day Change', 'signed', { hide: 1 }], ['Action', 'text', { hide: 1 }], ['Target ₱', 'money', { label: 'Target', hide: 1 }], ['Buy/(Sell) ₱', 'signed', { label: 'Buy / (sell)', hide: 1 }], ['Div Yield', 'pct', { hide: 1 }], ['Ex-Date', 'date', { hide: 1 }]], f)}</div>
-    <div class="b-card"><h3>Funds</h3>${chips('data-pfnd', P.pfnd, fundAccts)}${invTable({ rows: funds, total: totalOf(funds, ['Value', 'Unrealized', 'Target', 'Buy/Sell'], { 'Fund Name': `${fmtN(funds.length)} fund${funds.length === 1 ? '' : 's'}` }) }, [['Fund Name', 'text', { label: 'Fund' }], ['Account', 'text', { hide: 1 }], ['Price', 'price', { hide: 1 }], ['Average Price', 'price', { label: 'Average', hide: 1 }], ['Holdings', 'qty', { hide: 1 }], ['Value', 'money'], ['Unrealized', 'signed'], ['Unrealized %', 'pct', { hide: 1 }], ['Target', 'money', { hide: 1 }], ['Buy/Sell', 'signed', { label: 'Buy / (sell)', hide: 1 }], ['Yield', 'pct', { hide: 1 }]], f)}</div>
-    ${phRetire()}
-    ${d.strategy ? invMore('p-strat', 'Dividend strategy', invTable(d.strategy, [['Account', 'text'], ['Capital', 'money'], ['Annual Income', 'money'], ['Yearly Add-on', 'money', { hide: 1 }], ['Future Value', 'money', { hide: 1 }], ['Future Income', 'money', { hide: 1 }], ['Future Monthly', 'money']], f)) : ''}
-    ${invMore('p-perf', 'Monthly performance', invTable({ rows: perfRows(d.perf) }, [['Date', 'month', { label: 'Month' }], ['Cash In', 'signed', { hide: 1 }], ['End Value', 'money'], ['Return', 'signed'], ['Return %', 'pct'], ['Realized', 'signed', { hide: 1 }]], f))}
-    ${invMore('p-st', 'Stock trades', invTable({ rows: newestFirst(d.stockTrades.rows, 'Date') }, [['Date', 'date'], ['Symbol', 'text'], ['Account', 'text', { hide: 1 }], ['Type', 'text'], ['Units', 'qty', { hide: 1 }], ['Transaction Price', 'price', { label: 'Price', hide: 1 }], ['Transaction Amount', 'money', { label: 'Amount' }], ['Gross Charges', 'money2', { label: 'Charges', hide: 1 }], ['Realized', 'signed', { hide: 1 }]], f))}
-    ${invMore('p-ft', 'Fund trades', invTable({ rows: newestFirst(d.fundTrades.rows, 'Date') }, [['Date', 'date'], ['Fund Name', 'text', { label: 'Fund' }], ['Account', 'text', { hide: 1 }], ['Type', 'text'], ['Units', 'qty', { hide: 1 }], ['Transaction Price', 'price', { label: 'Price', hide: 1 }], ['Net Proceeds', 'signed', { label: 'Net' }], ['Realized', 'signed', { hide: 1 }], ['Settled', 'text', { hide: 1 }]], f))}
-    ${invMore('p-div', 'Dividends', invTable({ rows: newestFirst(d.dividends.rows, 'Pay Date') }, [['Symbol', 'text'], ['Account', 'text', { hide: 1 }], ['Ex Date', 'date', { hide: 1 }], ['Pay Date', 'date'], ['Quantity', 'qty', { hide: 1 }], ['Gross Amount', 'money2', { label: 'Gross', hide: 1 }], ['Tax', 'money2', { hide: 1 }], ['Net Amount', 'money2', { label: 'Net' }], ['Net Yield', 'pct', { hide: 1 }]], f))}
-    ${invMore('p-dep', 'Deposits', invTable({ rows: newestFirst(d.deposits.rows, 'Deposit Date') }, [['Deposit Date', 'date', { label: 'Date' }], ['Account', 'text'], ['Amount', 'signed'], ['Src/Dst', 'text', { label: 'From / to' }]], f))}`;
-}
-
-function invSGD(d) {
-  const a = d.accounts, t = a.total || {}, f = sgdFmt, r0 = a.rows[0] || {};
-  const holds = newestFirst(d.holds.rows.filter(r => invSearch(r, ['Symbol', 'Category', 'Fund House'])), 'Market Value');
-  return `
-    <div class="b-kpis">
-      ${kpi('Net liquidity', f(t['Net Liquidity'] || 0), r0['Peso Value'] != null ? phpFmt(r0['Peso Value']) : '')}
-      ${kpi('Capital', f(t.Capital || 0))}
-      ${kpi('Unrealized', plus(t.Unrealized || 0, f))}
-      ${kpi('Realized', plus(t.Realized || 0, f), `Dividends ${f(t.Dividends || 0)}`)}
-    </div>
-    <div class="b-card"><h3>Account</h3>${invTable(a, [['Account Alias', 'text', { label: 'Account' }], ['Broker', 'text'], ['Account Number', 'text', { hide: 1, label: 'Number' }], ['Net Liquidity', 'money'], ['Capital', 'money', { hide: 1 }], ['Unrealized', 'signed'], ['Account Start', 'date', { hide: 1, label: 'Started' }]], f, { noTotal: true })}</div>
-    ${benchCard(Object.assign(d.metrics.filter(x => !/^\d{4} Return$/.test(x.label)), { bench: d.metrics.bench }))}
-    <div class="b-card"><h3>Holdings</h3>${invTable({ rows: holds, total: P.q ? null : d.holds.total }, [['Symbol', 'text', { label: 'Fund' }], ['Category', 'text', { hide: 1 }], ['Fund House', 'text', { hide: 1 }], ['Price', 'price', { hide: 1 }], ['Ave Purchase', 'price', { label: 'Average', hide: 1 }], ['Units', 'qty', { hide: 1 }], ['Market Value', 'money', { label: 'Value' }], ['Allocation', 'pct', { hide: 1 }], ['Unrealized', 'signed'], ['Unrealized %', 'pct']], f)}</div>
-    ${invMore('s-perf', 'Monthly performance', invTable({ rows: perfRows(d.perf) }, [['Date', 'month', { label: 'Month' }], ['Cash In', 'signed', { hide: 1 }], ['End Value', 'money'], ['Return', 'signed'], ['Return %', 'pct']], f))}
-    ${invMore('s-tr', 'Trades', invTable({ rows: newestFirst(d.trades.rows, 'Date') }, [['Date', 'date'], ['Symbol', 'text', { label: 'Fund' }], ['Type', 'text'], ['Units', 'qty'], ['Transaction Value', 'money2', { label: 'Value', hide: 1 }], ['Per Unit Price', 'price', { hide: 1 }]], f))}`;
-}
-
 // Colour follows the asset class, so filtering or a class going to zero never repaints the others
 const AC_COLOURS = { Equities: 1, 'Real Assets': 2, 'Fixed Income': 3, Cash: 4, 'Digital Assets': 5, Insurance: 6 };
 const shortName = n => bankName(String(n || 'Not set')).replace(/\s*\(.*\)\s*$/, '');
@@ -5667,102 +5702,411 @@ function acxLedger() {
   });
 })();
 
-// Malaysia: the EPF (KWSP) retirement fund, in MYR. The balance and dividend rate come from the Accounts sheet (everyone who
-// sees this tab); contributions by payslip (sndk) and the projected balance (nwp) are owner-only sheets, so only you see those.
-function invMY() {
-  const rm = (n, dp = 0) => (n < 0 ? '−RM' : 'RM') + money(Math.abs(n), dp), mine = CFG.personalFile.accountsOwner;
-  const epf = (P.data.acct || []).filter(r => /\b(EPF|KWSP)\b/i.test(`${r.Institution || ''} ${r['Account Type'] || ''}`) && (!mine || r['Account Owner'] === mine));
-  if (!epf.length) return pdEmpty('No EPF account in the Accounts sheet yet.');
-  const bal = epf.reduce((x, r) => x + (r['Current Amount'] || 0), 0), php = epf.reduce((x, r) => x + (r['Peso Value'] || 0), 0);
-  const rate = epf[0]['Net Return'] ?? epf[0]['Gross Return'], flow = epf.reduce((x, r) => x + (r['Net Flow'] || 0), 0);
-  // Contributions from the payslips
-  const pay = P.data.sndk && P.data.sndk.payroll ? P.data.sndk.payroll.rows.filter(r => (r['Gross Pay'] || 0) > 0) : [];
-  const cRows = [...pay].sort((a, b) => (a['Pay Date'] || 0) - (b['Pay Date'] || 0));
-  let run = 0;
-  const contrib = cRows.map(r => { const you = r['EPF (Employee)'] || 0, co = r['EPF (Employer)'] || 0; run += you + co; return { 'Pay Date': r['Pay Date'], You: you, Employer: co, Total: you + co, 'Running Total': run }; });
-  const cYou = contrib.reduce((x, r) => x + r.You, 0), cCo = contrib.reduce((x, r) => x + r.Employer, 0);
-  // Owner only: projected balance from the Net Worth plan (in pesos there; shown in MYR at the plan's MYR/PHP rate)
-  const nw = OWNER ? P.data.nwp : null, proj = [];
-  let retire = null;
-  if (nw && nw.years && nw.years.length) {
-    const key = Object.keys(nw.series).find(k => /^Memo: EPF balance/i.test(k)), yrs = nw.series[Object.keys(nw.series).find(k => k.startsWith('Years from base'))] || [];
-    const items = nw.assumptions.flatMap(a => a.items), fxI = items.find(x => /^MYR\s*\/\s*PHP/i.test(x.label)) || {};
-    const fx0 = typeof fxI.v === 'number' ? fxI.v : null, drift = typeof fxI.memo === 'number' ? fxI.memo : 0;
-    const lastWork = (items.find(x => x.label.startsWith('Last working year')) || {}).v;
-    if (key) nw.years.forEach((y, i) => {
-      const v = nw.series[key][i];
-      if (v == null) return;
-      const fx = fx0 ? fx0 * (1 + drift) ** (yrs[i] ?? i) : null;
-      proj.push({ Year: y, PHP: v, MYR: fx ? v / fx : null, retire: y === lastWork });
-    });
-    retire = proj.find(r => r.retire) || null;
-  }
-  return `
-    <div class="b-kpis">
-      ${kpi('EPF Balance', rm(bal), phpFmt(php))}
-      ${typeof rate === 'number' ? kpi('Dividend Rate', +(rate * 100).toFixed(2) + '%', `About ${rm(bal * rate)} a year at today's balance`) : ''}
-      ${contrib.length ? kpi('Contributed So Far', rm(cYou + cCo), `You ${rm(cYou)}, employer ${rm(cCo)}`) : kpi('Added This Month', plus(flow, rm))}
-      ${retire && retire.MYR != null ? kpi(`At Retirement (${retire.Year})`, rm(retire.MYR), `${phpM(retire.PHP)}, from the Net Worth plan`) : ''}
-    </div>
-    <div class="b-card"><h3>EPF Account</h3>${invTable({ rows: epf }, [['Institution', 'text', { label: 'Fund' }], ['Account Type', 'text', { label: 'Type', hide: 1 }], ['Purpose', 'text', { hide: 1 }], ['Current Amount', 'money2', { label: 'Balance' }], ['Previous Amount', 'money2', { label: 'Last month', hide: 1 }], ['Net Flow', 'signed', { label: 'Added' }], ['Net Return', 'pct', { label: 'Dividend', hide: 1 }]], rm)}</div>
-    ${contrib.length ? `<div class="b-card"><h3>Contributions by Payslip</h3>${invTable({ rows: [...contrib].reverse(), total: { 'Pay Date': 'Total', You: cYou, Employer: cCo, Total: cYou + cCo } }, [['Pay Date', 'date', { label: 'Paid' }], ['You', 'money2'], ['Employer', 'money2'], ['Total', 'money2'], ['Running Total', 'money2', { hide: 1 }]], rm)}
-      <div class="nw-yn">From the payslips in the Sandisk sheet.</div></div>` : ''}
-    ${proj.length ? invMore('my-proj', 'Projected EPF Balance', `<div class="b-scroll"><table class="b-t"><thead><tr><th>Year</th><th class="r">MYR</th><th class="r">Pesos</th></tr></thead><tbody>${proj.map(r => `<tr class="${r.retire ? 'pd-next' : ''}"><td>${r.Year}${r.retire ? ' (retire)' : ''}</td><td class="r">${r.MYR == null ? '' : rm(r.MYR)}</td><td class="r">${phpM(r.PHP)}</td></tr>`).join('')}</tbody></table></div>
-      <div class="nw-yn">Year-end, from the Net Worth plan; MYR at the plan's MYR/PHP rate.</div>`) : ''}`;
+// Investments screen, editorial design: a masthead across all countries (total, country bar and ring, the chosen
+// country's key figures), then that country's monthly performance, returns against its benchmarks, realized income,
+// holdings treemap, portfolio builder, account ledger and activity. The country tabs pick the detail below.
+const IVX_C = { usd: ['#1C1F24', '#E5E7EB'], php: ['#3B5B7C', '#7FA3C9'], sgd: ['#2E6F5E', '#5EB19B'], my: ['#B5A895', '#A89B87'] };
+const IVX_SYM = { USD: '$', PHP: '₱', SGD: 'S$', MYR: 'RM' };
+const IVX_LOC = { usd: 'USD', php: 'PHP', sgd: 'SGD', my: 'MYR' };
+const IVX_NAME = { all: 'Total Portfolio', usd: 'US / Global', php: 'Philippines', sgd: 'Singapore', my: 'Malaysia' };
+const ivxK = k => `--c:${IVX_C[k][0]};--cd:${IVX_C[k][1]}`;
+const ivxTone = v => (typeof v !== 'number' ? '' : v > 0.0049 ? 'ivx-pos' : v < -0.0049 ? 'ivx-neg' : 'ivx-mute');
+const ivxPct = (v, dp = 2) => (typeof v === 'number' ? (v > 0.00005 ? '+' : v < -0.00005 ? '−' : '') + Math.abs(v * 100).toFixed(dp) + '%' : '');
+const ivxMon = (v, long) => { const d = serialDate(v); return MONTHS[d.getUTCMonth()].slice(0, 3) + ' ' + (long ? d.getUTCFullYear() : String(d.getUTCFullYear()).slice(2)); };
+function ivxNice(x) { const e = 10 ** Math.floor(Math.log10(x || 1)); return [1, 2, 2.5, 5, 10].map(m => m * e).find(s => s >= x) || 10 * e; }
+let IVX = null;
+// amounts kept in their own currency, shown in another at the Accounts sheet's rates (pesos per unit)
+function ivxMoney(from, to, fx) {
+  const k = fx[from] && fx[to] ? fx[from] / fx[to] : 1, s = IVX_SYM[to], conv = n => (+n || 0) * k;
+  const cv = v => { const a = Math.abs(v), g = v < 0 ? '−' : ''; return a >= 1e6 ? `${g}${s}${(a / 1e6).toFixed(2)}M` : a >= 1e3 ? `${g}${s}${(a / 1e3).toFixed(a >= 1e5 ? 0 : 1)}K` : `${g}${s}${a.toFixed(0)}`; };
+  return { s, ccy: to, conv, cv, c: n => cv(conv(n)),
+    f: (n, dp = 0) => { const v = conv(n); return (v < 0 && Math.abs(v) >= .5 * 10 ** -dp ? '−' : '') + s + money(Math.abs(v), dp); },
+    sg: (n, dp = 0) => { const v = conv(n); return (v >= .5 * 10 ** -dp ? '+' : v <= -.5 * 10 ** -dp ? '−' : '') + s + money(Math.abs(v), dp); } };
 }
-// Investments across countries, in US dollars, as a donut like the Sandisk holdings summary. Each slice is the net liquidity its
-// sub-tab shows (in your view including Ellie's and Evan's accounts), converted at the Accounts sheet's own exchange rates.
-function invOverview(d) {
+// what each country holds, in its own currency and in pesos (as on the old overview ring)
+function ivxBase(d) {
   const mine = CFG.personalFile.accountsOwner, acct = P.data.acct || [];
   const fxOf = cur => { const r = acct.filter(x => x.Currency === cur && Math.abs(x['Current Amount']) >= 0.5 && x['Peso Value']); const c = r.reduce((a, x) => a + x['Current Amount'], 0); return c ? r.reduce((a, x) => a + x['Peso Value'], 0) / c : null; };
+  const fx = { PHP: 1, USD: fxOf('USD'), SGD: fxOf('SGD'), MYR: fxOf('MYR') };
   const sumA = l => l.reduce((x, r) => x + (r['Current Amount'] || 0), 0);
-  // US / Global: IBKR net liquidity, plus other people's IBKR totals in your view (as on that sub-tab)
   const usOthers = OWNER ? acct.filter(r => r['Account Owner'] !== mine && /^IBKR/i.test(r.Institution || '') && r.Currency === 'USD' && Math.abs(r['Current Amount']) >= 0.5) : [];
-  const us = ((d.usd && d.usd.accounts.total && d.usd.accounts.total['Net Liquidity']) || 0) + sumA(usOthers);
-  const pf = phFunds(), ph = ((d.php && d.php.accounts.total && d.php.accounts.total['Net Liquidity']) || 0) + sumA(pf.mp2) + sumA(pf.ret);
-  const sg = (d.sgd && d.sgd.accounts.total && d.sgd.accounts.total['Net Liquidity']) || 0;
-  const epf = acct.filter(r => /\b(EPF|KWSP)\b/i.test(`${r.Institution || ''} ${r['Account Type'] || ''}`) && (!mine || r['Account Owner'] === mine)), my = sumA(epf);
-  const fx = { USD: fxOf('USD'), SGD: fxOf('SGD'), MYR: fxOf('MYR') };
-  const segs = [
-    { k: 'US / Global', tab: 'usd', cur: 'USD', loc: us, f: usdFmt, v: fx.USD ? us * fx.USD : null, c: 'var(--viz1)' },
-    { k: 'Philippines', tab: 'php', cur: 'PHP', loc: ph, f: phpFmt, v: ph, c: 'var(--viz2)' },
-    { k: 'Singapore', tab: 'sgd', cur: 'SGD', loc: sg, f: sgdFmt, v: fx.SGD ? sg * fx.SGD : null, c: 'var(--viz3)' },
-    { k: 'Malaysia', tab: 'my', cur: 'MYR', loc: my, f: (n, dp = 0) => (n < 0 ? '−RM' : 'RM') + money(Math.abs(n), dp), v: epf.reduce((x, r) => x + (r['Peso Value'] || 0), 0), c: 'var(--viz4)' },
-  ].filter(x => x.v != null && Math.abs(x.v) >= 0.5);
-  // Shown in US dollars: pesos converted back at the USD rate
-  if (!fx.USD) return '';
-  segs.forEach(x => { x.v /= fx.USD; });
-  const total = segs.reduce((x, s) => x + Math.max(0, s.v), 0);
-  if (!total) return '';
-  const R = 70, C = 2 * Math.PI * R;
-  let at = 0, ring = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--chip)" stroke-width="22"/>`;
-  for (const x of segs) {
-    if (!(x.v > 0)) continue;
-    const len = x.v / total * C;
-    ring += `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${x.c}" stroke-width="22" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-at}" transform="rotate(-90 90 90)" data-pinv="${x.tab}" style="cursor:pointer"><title>${esc(x.k)} ${usdFmt(x.v)}</title></circle>`;
-    at += len;
+  const tot = x => (x && x.accounts && x.accounts.total) || {};
+  const pf = phFunds(), epf = acct.filter(r => /\b(EPF|KWSP)\b/i.test(`${r.Institution || ''} ${r['Account Type'] || ''}`) && (!mine || r['Account Owner'] === mine));
+  const loc = { usd: (tot(d.usd)['Net Liquidity'] || 0) + sumA(usOthers), php: (tot(d.php)['Net Liquidity'] || 0) + sumA(pf.mp2) + sumA(pf.ret), sgd: tot(d.sgd)['Net Liquidity'] || 0, my: sumA(epf) };
+  const peso = { usd: fx.USD ? loc.usd * fx.USD : null, php: loc.php, sgd: fx.SGD ? loc.sgd * fx.SGD : null, my: epf.reduce((x, r) => x + (r['Peso Value'] || 0), 0) };
+  const segs = ['usd', 'php', 'sgd', 'my'].filter(k => peso[k] != null && Math.abs(peso[k]) >= 0.5).map(k => ({ k, v: peso[k], loc: loc[k] }));
+  const others = [...new Set([...usOthers, ...pf.mp2, ...pf.ret].map(r => r['Account Owner']).filter(o => o && o !== mine))];
+  return { fx, segs, usOthers, pf, epf, others, mine };
+}
+// vertical bars (one measure, zero baseline), as in the design's monthly chart
+function ivxBars(items, tick, o = {}) {
+  const W = 1280, H = o.H || 340, pl = 64, pr = 16, pt = 22, pb = 44, pw = W - pl - pr, ph = H - pt - pb;
+  const vs = items.map(x => x.v), lo0 = Math.min(0, ...vs), hi0 = Math.max(0, ...vs);
+  const step = ivxNice(((hi0 - lo0) || 1) / 5), top = Math.ceil(hi0 / step) * step || step, bot = Math.floor(lo0 / step) * step;
+  const y = v => pt + (top - v) / (top - bot) * ph, zy = y(0);
+  let s = '';
+  for (let i = 0, t = bot; t <= top + step / 2; t = bot + ++i * step) { const tt = Math.abs(t) < step / 1e6 ? 0 : t, yy = y(tt).toFixed(1); s += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" class="${tt ? 'g' : 'z'}"/><text x="${pl - 10}" y="${(+yy + 4).toFixed(1)}" text-anchor="end" class="ax">${esc(tick(tt))}</text>`; }
+  const n = items.length, slot = pw / Math.max(n, 1), bw = Math.min(o.maxBw || 56, slot * .62), every = Math.max(1, Math.ceil(n / (o.labels || 12)));
+  items.forEach((x, i) => {
+    const bx = pl + i * slot + (slot - bw) / 2, by = x.v >= 0 ? y(x.v) : zy, bh = Math.max(Math.abs(y(x.v) - zy), 2);
+    s += `<g class="ivx-hit" data-tip="${esc(x.tip)}" data-tip-sm><rect x="${(pl + i * slot).toFixed(1)}" y="${pt}" width="${slot.toFixed(1)}" height="${ph}" fill="transparent"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" style="fill:${x.fill}"/></g>`;
+    if ((n - 1 - i) % every === 0) s += `<text x="${(bx + bw / 2).toFixed(1)}" y="${H - 16}" text-anchor="middle" class="xl">${esc(x.lab)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Bar chart')}">${s}</svg>`;
+}
+// grouped horizontal bars: portfolio against each benchmark, per period
+function ivxBench(rows, names, wide) {
+  const ser = [['Portfolio', 'var(--ax-ink)'], ...names.map((n, i) => [n, i ? 'var(--ax-sand)' : 'var(--ax-blue)'])];
+  const W = wide ? 1160 : 680, rH = 36, pt = 8, pb = 26, pl = 74, pr = 20, H = pt + pb + rows.length * rH;
+  const all = rows.flatMap(r => [r.v, ...names.map(n => r.b[n])]).filter(v => typeof v === 'number').map(v => v * 100);
+  const lo = Math.min(0, ...all), hi = Math.max(0, ...all), step = ivxNice(((hi - lo) || 1) / 5), top = Math.ceil(hi / step) * step || step, bot = Math.floor(lo / step) * step;
+  const x = v => pl + (v - bot) / (top - bot) * (W - pl - pr), zx = x(0);
+  let s = '';
+  for (let i = 0, t = bot; t <= top + step / 2; t = bot + ++i * step) { const tt = Math.abs(t) < step / 1e6 ? 0 : t, xx = x(tt).toFixed(1); if (tt) s += `<line x1="${xx}" x2="${xx}" y1="${pt}" y2="${H - pb}" class="g"/>`; s += `<text x="${xx}" y="${H - 8}" text-anchor="middle" class="ax">${+tt.toFixed(1)}%</text>`; }
+  s += `<line x1="${zx.toFixed(1)}" x2="${zx.toFixed(1)}" y1="${pt}" y2="${H - pb}" class="z"/>`;
+  rows.forEach((r, i) => {
+    const y0 = pt + i * rH, k = ser.length;
+    s += `<text x="${pl - 12}" y="${(y0 + rH / 2 + 4).toFixed(1)}" text-anchor="end" class="rl">${esc(r.lab)}</text>`;
+    ser.forEach(([n, c], j) => {
+      const v = j ? r.b[n] : r.v; if (typeof v !== 'number') return;
+      const pv = v * 100, bx = Math.min(x(pv), zx), w = Math.max(Math.abs(x(pv) - zx), 2), by = y0 + rH / 2 + (j - (k - 1) / 2) * 8 - 3;
+      s += `<rect class="ivx-hit" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="6" style="fill:${c}" data-tip="${esc(`${r.lab} · ${n}: ${ivxPct(v)}`)}" data-tip-sm/>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Returns against benchmarks">${s}</svg>`;
+}
+// treemap in rows, largest first, as in the design (5, 8, 10, then the rest per row)
+function ivxTree() {
+  const { holds, fm } = IVX, q = (P.q || '').toLowerCase();
+  if (P.ivAcct && !holds.groups.includes(P.ivAcct)) P.ivAcct = '';
+  const items = holds.items.filter(h => (!P.ivAcct || h.acct === P.ivAcct) && (!q || `${h.sym} ${h.name || ''} ${h.acct}`.toLowerCase().includes(q)));
+  const sum = items.reduce((a, h) => a + h.val, 0);
+  const meta = `<div class="ivx-meta"><span>Showing ${fmtN(items.length)} position${items.length === 1 ? '' : 's'} <span class="ivx-shade"><i class="t1"></i>Loss 40%+ <i class="t2"></i>18–40% <i class="t3"></i>0–18% <i class="t4"></i>Gain <i class="t5"></i>Gain 18%+</span></span><span>Total Holdings Value: <strong>${fm.f(sum)}</strong></span></div>`;
+  if (!items.length) return `<div class="acx-empty"><p>No holdings match the active search or account filter.</p><button data-ivreset>Reset filters</button></div>`;
+  const W = 1280, H = 410, pad = 2, rows = [];
+  for (let i = 0, k = 0, sz = [5, 8, 10]; i < items.length; k++) { const n = sz[k] || items.length; rows.push(items.slice(i, i + n)); i += n; }
+  const raw = rows.map(r => r.reduce((a, h) => a + h.val, 0) / (sum || 1) * H), minH = 34;
+  const fixed = raw.filter(h => h < minH).length * minH, big = raw.filter(h => h >= minH).reduce((a, h) => a + h, 0) || 1;
+  const hs = raw.map(h => (h < minH ? minH : h * (H - fixed) / big));
+  let s = '', y = 0;
+  rows.forEach((row, ri) => {
+    const rs = row.reduce((a, h) => a + h.val, 0) || 1, rh = ri === rows.length - 1 ? H - y : hs[ri];
+    let x = 0;
+    row.forEach((h, ci) => {
+      const tw = ci === row.length - 1 ? W - x : h.val / rs * W, r = (h.retPct || 0) * 100;
+      const t = r <= -40 ? 1 : r <= -18 ? 2 : r < 0 ? 3 : r < 18 ? 4 : 5, big2 = tw > 110;
+      const cut = (str, px) => { const m = Math.max(0, Math.floor((tw - 16) / px)); return str.length > m ? (m > 2 ? str.slice(0, m - 1) + '…' : '') : str; };
+      const tip = `${h.sym}${h.name && h.name !== h.sym ? ' · ' + h.name : ''} (${h.acct})\n${h.sh != null ? `Units: ${money(h.sh, Number.isInteger(h.sh) ? 0 : 2)} · ` : ''}${h.price != null ? `Price: ${money(h.price, Math.abs(h.price) < 10 ? 4 : 2)}` : ''}${h.avg ? ` · Avg: ${money(h.avg, Math.abs(h.avg) < 10 ? 4 : 2)}` : ''}\nValue: ${fm.f(h.val)} · Return: ${fm.sg(h.ret || 0)} (${ivxPct(h.retPct || 0)})`;
+      s += `<g class="ivx-hit" data-tip="${esc(tip)}" data-tip-sm><rect class="t${t}" x="${(x + pad).toFixed(1)}" y="${(y + pad).toFixed(1)}" width="${Math.max(tw - pad * 2, 1).toFixed(1)}" height="${Math.max(rh - pad * 2, 1).toFixed(1)}"/>`;
+      if (tw > 46 && rh > 30) s += `<text x="${(x + 9).toFixed(1)}" y="${(y + 20).toFixed(1)}" class="s${big2 ? '' : ' sm'}">${esc(cut(h.sym, big2 ? 8.4 : 6.6))}</text>`;
+      if (tw > 66 && rh > 48) s += `<text x="${(x + 9).toFixed(1)}" y="${(y + 35).toFixed(1)}" class="m">${esc(cut(`${fm.c(h.val)} · ${h.acct}`, 6))}</text>`;
+      s += '</g>';
+      x += tw;
+    });
+    y += rh;
+  });
+  return `<div class="ivx-chs"><svg class="ivx-tm" viewBox="0 0 ${W} ${H}" role="img" aria-label="Holdings treemap" style="min-width:740px">${s}</svg></div>${meta}`;
+}
+// editorial table; cols: [key, invCell type, { label, tone, hide, sub }]
+function ivxTable(cols, rows, total, f, minW = 680) {
+  cols = cols.filter(([k]) => rows.some(r => r[k] != null && r[k] !== ''));
+  const cls = (t, x, v) => [t === 'text' || t === 'date' ? '' : 'r', x.hide ? 'b-hide-m' : '', x.tone && (x.tone !== 'neg' || v < 0) ? ivxTone(v) : ''].filter(Boolean).join(' ');
+  const cell = (r, [k, t, x = {}], foot) => { let h = invCell(t, r[k], f); if (x.sub && !foot && r[x.sub]) h = `<b>${h}</b><small>${esc(String(r[x.sub]))}</small>`; return `<td class="${cls(t, x, r[k])}">${h}</td>`; };
+  return `<div class="ivx-ts"><table class="ivx-t" style="min-width:${minW}px"><thead><tr>${cols.map(([k, t, x = {}]) => `<th class="${cls(t, x)}">${esc(x.label || k)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr${r._dim ? ' class="dim"' : ''}>${cols.map(c => cell(r, c)).join('')}</tr>`).join('')}</tbody>
+    ${total ? `<tfoot><tr>${cols.map(c => cell(total, c, true)).join('')}</tr></tfoot>` : ''}</table></div>`;
+}
+const ivxHead = (title, sub, right = '') => `<div class="acx-sh"><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div>${right}</div>`;
+
+// ---- per country: the same sections, filled from that country's sheet ----
+function ivxPerfRows(t, benches, given) {
+  const rows = [...perfRows(t)].reverse();
+  return rows.map((r, i) => {
+    const prev = rows[i - 1], vs = [];
+    benches.forEach((n, j) => {
+      if (given && typeof r[given[j]] === 'number') return vs.push([n, r[given[j]]]);
+      if (prev && typeof r[n] === 'number' && typeof prev[n] === 'number' && prev[n] && typeof r['Return %'] === 'number') vs.push([n, r['Return %'] - (r[n] / prev[n] - 1)]);
+    });
+    return { date: r.Date, cash: r['Cash In/Out'] ?? r['Cash In'], end: r['End Value'], ret: r['Return %'], real: r.Realized, vs };
+  });
+}
+function ivxPerfChart(id, rows, fm) {
+  if (rows.length < 2) return null;
+  const metrics = [['ret', 'Return %'], ['end', 'End Value'], ['real', 'Realized P&L']].filter(([k]) => rows.some(r => typeof r[k] === 'number' && r[k]));
+  const tip = r => [`${ivxMon(r.date, 1)}${typeof r.cash === 'number' && Math.abs(r.cash) >= .5 ? ` · Cash in/out: ${fm.sg(r.cash)}` : ''}`,
+    `End value: ${fm.f(r.end)}${typeof r.ret === 'number' ? ` · Return: ${ivxPct(r.ret)}` : ''}`,
+    [typeof r.real === 'number' ? `Realized: ${fm.sg(r.real)}` : '', ...r.vs.map(([n, v]) => `vs ${n}: ${ivxPct(v)}`)].filter(Boolean).join(' · ')].filter(Boolean).join('\n');
+  return { id, title: `Monthly Performance · ${ivxMon(rows[0].date, 1)} – ${ivxMon(rows[rows.length - 1].date, 1)}`, sub: `${rows.length}-month history · Hover a bar for cash flows, value and returns`, metrics,
+    draw: m => ivxBars(rows.map(r => { const v = m === 'ret' ? (r.ret || 0) * 100 : fm.conv(r[m] || 0); return { lab: ivxMon(r.date), v, tip: tip(r), fill: m === 'end' ? 'var(--ax-ink)' : v >= 0 ? 'var(--ax-pos)' : 'var(--ax-debt)' }; }),
+      m === 'ret' ? t => `${+t.toFixed(2)}%` : fm.cv, { label: 'Monthly performance' }) };
+}
+const ivxLab = s => String(s).trim().replace(/^Ave /, 'Avg ').replace(/ Return$/, '').replace(/^Annual$/, 'Annual');
+function ivxUSD(d, b, fm) {
+  const t = d.accounts.total || {}, alias = {}, oT = b.usOthers.reduce((x, r) => x + r['Current Amount'], 0);
+  d.accounts.rows.forEach(r => { alias[r['Account Number']] = r['Account Alias']; });
+  const m = d.metrics ? d.metrics.rows.filter(r => typeof r.Portfolio === 'number') : [];
+  const items = d.holds.map(r => ({ sym: String(r.Symbol || '').trim(), acct: alias[r.Account] || r.Account || '', val: +r['Value (USD)'] || 0, ret: +r.Returns || 0, retPct: +r['Return %'] || 0, sh: +r.Shares, price: +r['Current Price'], avg: +r['Ave Purchase'] }))
+    .filter(h => h.val > 0.5).sort((x, y) => y.val - x.val);
+  const bl = d.builder.rows.filter(r => typeof r['Target Value'] === 'number' && r['Target Value'] > 0);
+  const tTot = bl.reduce((a, r) => a + r['Target Value'], 0);
+  const accts = [...d.accounts.rows, ...b.usOthers.map(r => ({ 'Account Alias': r['Account Owner'], 'Account Number': 'Total only', 'Net Liquidity': r['Current Amount'] }))];
+  const openOpts = d.options.rows.filter(r => +r.Contracts).map(r => ({ ...r, Alias: alias[r.Account] || r.Account }));
+  return {
+    kpis: [['Net Liquidity', fm.f((t['Net Liquidity'] || 0) + oT), b.usOthers.length ? `Yours ${fm.c(t['Net Liquidity'] || 0)} · ${b.usOthers.map(r => `${esc(r['Account Owner'])} ${fm.c(r['Current Amount'])}`).join(' · ')}` : ''],
+      ['Capital', fm.f(t.Capital || 0)], ['Unrealized', fm.sg(t.Unrealized || 0), '', t.Unrealized], ['Realized', fm.sg(t.Realized || 0), '', t.Realized], ['Cash', fm.f(t.Cash || 0)]],
+    perf: ivxPerfChart('usd', ivxPerfRows(d.perf, ['SPY', 'QQQ'], ['PvsS', 'PvsQ']), fm),
+    bench: m.length ? { rows: m.map(r => ({ lab: ivxLab(r['Return Metrics']), v: r.Portfolio, b: { SPY: r.SPY, QQQ: r.QQQ } })), names: ['SPY', 'QQQ'] } : null,
+    mix: { total: t.Realized || 0, items: [['Trading P&L', t['Trading Profit'], 'var(--ax-pos)'], ['Interest', t.Interests, 'var(--ax-blue)'], ['Dividends', t.Dividends, 'var(--ax-sand)']], passive: (t.Interests || 0) + (t.Dividends || 0), scope: 'US / Global accounts' },
+    holds: { items, groups: [...new Set(items.map(h => h.acct))], by: 'Account' },
+    builder: bl.length ? { total: tTot, rows: bl.map(r => ({ sym: r.Ticker, sub: r.Sector, tp: r['Target Alloc'], tv: r['Target Value'], cv: +r['Current Value'] || 0 })).sort((x, y) => y.tv - x.tv) } : null,
+    ledger: { rows: accts, total: { 'Account Alias': 'Total', 'Day Change': t['Day Change'], 'Net Liquidity': (t['Net Liquidity'] || 0) + oT, Capital: t.Capital, Cash: t.Cash, Realized: t.Realized, Unrealized: t.Unrealized },
+      cols: [['Account Alias', 'text', { label: 'Account' }], ['Account Number', 'text', { label: 'Number' }], ['Day Change', 'signed', { tone: 1 }], ['Net Liquidity', 'money'], ['Capital', 'money', { tone: 'neg' }], ['Cash', 'money'], ['Realized', 'signed', { tone: 1 }], ['Unrealized', 'signed', { tone: 1 }]] },
+    act: [
+      ['dep', 'Deposits', newestFirst(d.deposits.rows, 'Deposit Date'), [['Deposit Date', 'date', { label: 'Date' }], ['Account', 'text'], ['USD', 'signed', { label: 'Amount', tone: 1 }], ['Recipient', 'text', { label: 'Type', hide: 1 }], ['Recepient', 'text', { label: 'Via' }], ['Flow Type', 'text', { label: 'Flow', hide: 1 }]]],
+      ['div', 'Dividends', newestFirst(d.dividends.rows, 'Pay Date'), [['Pay Date', 'date'], ['Symbol', 'text'], ['Ex Date', 'date', { hide: 1 }], ['Quantity', 'qty', { hide: 1 }], ['Gross Amount', 'money2', { label: 'Gross' }], ['Tax', 'money2', { hide: 1 }], ['Net Amount', 'money2', { label: 'Net' }], ['Account', 'text', { hide: 1 }]]],
+      ['int', 'Interest', newestFirst(d.interests.rows, 'Date'), [['Date', 'date'], ['AccountFromIB', 'text', { label: 'Account' }], ['Description', 'text', { hide: 1 }], ['Net', 'money2', { tone: 1 }]]],
+      ['opt', 'Open Options', openOpts, [['Symbol', 'text'], ['Right', 'text'], ['Strike', 'price'], ['Expiry', 'date'], ['Contracts', 'qty'], ['Value (USD)', 'money', { label: 'Value' }], ['Unrealized', 'signed', { tone: 1 }], ['Alias', 'text', { label: 'Account' }]]]] };
+}
+function ivxPHP(d, b, fm) {
+  const t = d.accounts.total || {}, sumA = l => l.reduce((x, r) => x + (r['Current Amount'] || 0), 0), brok = t['Net Liquidity'] || 0, mp2 = sumA(b.pf.mp2), ret = sumA(b.pf.ret);
+  const nm = r => String(r['Fund Name'] || r.Code || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+Feeder Fund|\s+Fund$/i, '').trim();
+  const items = [...d.stocks.rows.map(r => ({ sym: String(r.Ticker || '').trim(), name: typeof r.Company === 'string' && !/^#/.test(r.Company) ? r.Company : '', acct: r.Account || '', val: +r.Value || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Holdings, price: +r.Price, avg: +r['Ave Price'] })),
+    ...d.funds.rows.map(r => ({ sym: nm(r), name: '', acct: r.Account || '', val: +r.Value || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Holdings, price: +r.Price, avg: +r['Average Price'] }))]
+    .filter(h => h.val > 0.5).sort((x, y) => y.val - x.val);
+  const tgtS = r => (typeof r['Target ₱'] === 'number' ? r['Target ₱'] : typeof r['Buy/(Sell) ₱'] === 'number' ? (+r.Value || 0) + r['Buy/(Sell) ₱'] : 0);
+  const bl = [...d.stocks.rows.map(r => ({ sym: String(r.Ticker || '').trim(), sub: `Stock · ${r.Account || ''}`, tv: tgtS(r), cv: +r.Value || 0 })),
+    ...d.funds.rows.map(r => ({ sym: nm(r), sub: `Fund · ${r.Account || ''}`, tv: +r.Target || 0, cv: +r.Value || 0 }))].filter(x => x.tv > 0.5).sort((x, y) => y.tv - x.tv);
+  const tTot = bl.reduce((a, x) => a + x.tv, 0); bl.forEach(x => { x.tp = x.tv / (tTot || 1); });
+  const bench = d.metrics.bench || [];
+  const accts = [...d.accounts.rows].sort((x, y) => (x.Status === 'Active' ? 0 : 1) - (y.Status === 'Active' ? 0 : 1)).map(r => ({ ...r, _dim: r.Status && r.Status !== 'Active' }));
+  return {
+    kpis: [['Net Liquidity', fm.f(brok + mp2 + ret), mp2 || ret ? `Brokerage ${fm.c(brok)}${mp2 ? ` · MP2 ${fm.c(mp2)}` : ''}${ret ? ` · Pag-IBIG/SSS ${fm.c(ret)}` : ''}` : ''],
+      ['Capital', fm.f(t.Capital || 0)], ['Unrealized', fm.sg(t.Unrealized || 0), '', t.Unrealized], ['Realized', fm.sg(t.Realized || 0), '', t.Realized], ['Cash', fm.f(t.Cash || 0)]],
+    perf: ivxPerfChart('php', ivxPerfRows(d.perf, bench.length ? bench : ['PSEi']), fm),
+    bench: d.metrics.length ? { rows: d.metrics.map(x => ({ lab: ivxLab(x.label), v: x.v, b: x.b || {} })), names: bench.filter(n => d.metrics.some(x => typeof (x.b || {})[n] === 'number')) } : null,
+    mix: { total: t.Realized || 0, items: [['Trading P&L', t['Trading Profit'], 'var(--ax-pos)'], ['Dividends', t.Dividends, 'var(--ax-sand)']], passive: t.Dividends || 0, scope: 'Philippine brokerage accounts' },
+    holds: { items, groups: [...new Set(items.map(h => h.acct))], by: 'Account' },
+    builder: bl.length ? { total: tTot, rows: bl } : null,
+    extra: phRetire(),
+    ledger: { rows: accts, total: { 'Account Alias': 'Total', 'Day Change': t['Day Change'], 'Net Liquidity': brok, Capital: t.Capital, Cash: t.Cash, Realized: t.Realized, Unrealized: t.Unrealized },
+      cols: [['Account Alias', 'text', { label: 'Account', sub: 'Status' }], ['Broker', 'text'], ['Day Change', 'signed', { tone: 1 }], ['Net Liquidity', 'money'], ['Capital', 'money'], ['Cash', 'money'], ['Realized', 'signed', { tone: 1 }], ['Unrealized', 'signed', { tone: 1 }]] },
+    act: [
+      ['st', 'Stock Trades', newestFirst(d.stockTrades.rows, 'Date'), [['Date', 'date'], ['Symbol', 'text'], ['Account', 'text', { hide: 1 }], ['Type', 'text'], ['Units', 'qty', { hide: 1 }], ['Transaction Price', 'price', { label: 'Price' }], ['Transaction Amount', 'money', { label: 'Amount' }], ['Gross Charges', 'money2', { label: 'Charges', hide: 1 }], ['Realized', 'signed', { tone: 1 }]]],
+      ['ft', 'Fund Trades', newestFirst(d.fundTrades.rows, 'Date'), [['Date', 'date'], ['Fund Name', 'text', { label: 'Fund' }], ['Account', 'text', { hide: 1 }], ['Type', 'text'], ['Units', 'qty', { hide: 1 }], ['Transaction Price', 'price', { label: 'Price', hide: 1 }], ['Net Proceeds', 'signed', { label: 'Net', tone: 1 }], ['Realized', 'signed', { tone: 1 }], ['Settled', 'text', { hide: 1 }]]],
+      ['div', 'Dividends', newestFirst(d.dividends.rows, 'Pay Date'), [['Pay Date', 'date'], ['Symbol', 'text'], ['Account', 'text', { hide: 1 }], ['Ex Date', 'date', { hide: 1 }], ['Quantity', 'qty', { hide: 1 }], ['Gross Amount', 'money2', { label: 'Gross' }], ['Tax', 'money2', { hide: 1 }], ['Net Amount', 'money2', { label: 'Net' }], ['Net Yield', 'pct', { hide: 1 }]]],
+      ['dep', 'Deposits', newestFirst(d.deposits.rows, 'Deposit Date'), [['Deposit Date', 'date', { label: 'Date' }], ['Account', 'text'], ['Amount', 'signed', { tone: 1 }], ['Src/Dst', 'text', { label: 'From / To' }]]],
+      ['strat', 'Dividend Strategy', d.strategy ? d.strategy.rows : [], [['Account', 'text'], ['Capital', 'money'], ['Annual Income', 'money'], ['Yearly Add-on', 'money', { hide: 1 }], ['Future Value', 'money'], ['Future Income', 'money', { hide: 1 }], ['Future Monthly', 'money']]]] };
+}
+function ivxSGD(d, b, fm) {
+  const t = d.accounts.total || {}, r0 = d.accounts.rows[0] || {};
+  const items = d.holds.rows.map(r => ({ sym: String(r.Symbol || '').trim(), acct: r.Category || 'Other', val: +r['Market Value'] || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Units, price: +r.Price, avg: +r['Ave Purchase'], name: r['Fund House'] || '' }))
+    .filter(h => h.val > 0.5).sort((x, y) => y.val - x.val);
+  const m = d.metrics.filter(x => !/^\d{4} Return$/.test(x.label));
+  return {
+    kpis: [['Net Liquidity', fm.f(t['Net Liquidity'] || 0), r0['Peso Value'] != null && fm.ccy !== 'PHP' ? phpFmt(r0['Peso Value']) : ''], ['Capital', fm.f(t.Capital || 0)],
+      ['Unrealized', fm.sg(t.Unrealized || 0), '', t.Unrealized], ['Realized', fm.sg(t.Realized || 0), t.Dividends ? 'All from dividends' : '', t.Realized], ['Cash', fm.f(t.Cash || 0)]],
+    perf: ivxPerfChart('sgd', ivxPerfRows(d.perf, d.metrics.bench && d.metrics.bench.length ? d.metrics.bench : ['SPY', 'QQQ']), fm),
+    bench: m.length ? { rows: m.map(x => ({ lab: ivxLab(x.label), v: x.v, b: x.b || {} })), names: (d.metrics.bench || []).filter(n => m.some(x => typeof (x.b || {})[n] === 'number')) } : null,
+    mix: null,
+    holds: { items, groups: [...new Set(items.map(h => h.acct))], by: 'Category' },
+    builder: null,
+    ledger: { rows: d.accounts.rows, total: null,
+      cols: [['Account Alias', 'text', { label: 'Account' }], ['Broker', 'text'], ['Account Number', 'text', { label: 'Number', hide: 1 }], ['Net Liquidity', 'money'], ['Capital', 'money'], ['Cash', 'money2'], ['Realized', 'signed', { tone: 1 }], ['Unrealized', 'signed', { tone: 1 }], ['Account Start', 'date', { label: 'Started', hide: 1 }]] },
+    act: [['tr', 'Trades', newestFirst(d.trades.rows, 'Date'), [['Date', 'date'], ['Symbol', 'text', { label: 'Fund' }], ['Type', 'text'], ['Units', 'qty'], ['Transaction Value', 'money2', { label: 'Value' }], ['Per Unit Price', 'price', { label: 'Unit Price', hide: 1 }]]]] };
+}
+// Malaysia: the EPF (KWSP) balance from the Accounts sheet; contributions (payslips) and the projection (Net Worth plan) are owner-only
+function ivxMY(b, fm) {
+  const epf = b.epf; if (!epf.length) return null;
+  const bal = epf.reduce((x, r) => x + (r['Current Amount'] || 0), 0), php = epf.reduce((x, r) => x + (r['Peso Value'] || 0), 0);
+  const rate = epf[0]['Net Return'] ?? epf[0]['Gross Return'], flow = epf.reduce((x, r) => x + (r['Net Flow'] || 0), 0);
+  const pay = P.data.sndk && P.data.sndk.payroll ? P.data.sndk.payroll.rows.filter(r => (r['Gross Pay'] || 0) > 0) : [];
+  let run = 0;
+  const contrib = [...pay].sort((a, c) => (a['Pay Date'] || 0) - (c['Pay Date'] || 0)).map(r => { const you = r['EPF (Employee)'] || 0, co = r['EPF (Employer)'] || 0; run += you + co; return { 'Pay Date': r['Pay Date'], You: you, Employer: co, Total: you + co, 'Running Total': run }; });
+  const cYou = contrib.reduce((x, r) => x + r.You, 0), cCo = contrib.reduce((x, r) => x + r.Employer, 0);
+  const nw = OWNER ? P.data.nwp : null, proj = [];
+  if (nw && nw.years && nw.years.length) {
+    const key = Object.keys(nw.series).find(k => /^Memo: EPF balance/i.test(k)), yrs = nw.series[Object.keys(nw.series).find(k => k.startsWith('Years from base'))] || [];
+    const its = nw.assumptions.flatMap(a => a.items), fxI = its.find(x => /^MYR\s*\/\s*PHP/i.test(x.label)) || {};
+    const fx0 = typeof fxI.v === 'number' ? fxI.v : null, drift = typeof fxI.memo === 'number' ? fxI.memo : 0, lastWork = (its.find(x => x.label.startsWith('Last working year')) || {}).v;
+    if (key) nw.years.forEach((y, i) => { const v = nw.series[key][i]; if (v == null) return; const f = fx0 ? fx0 * (1 + drift) ** (yrs[i] ?? i) : null; proj.push({ Year: y, PHP: v, MYR: f ? v / f : null, retire: y === lastWork }); });
   }
-  const pc = v => (v / total * 100).toFixed(2) + '%';
-  return `<div class="b-card sn-hold">
-    <h3>Total Value ${usdFmt(total)} <span class="b-sub" style="font-weight:500">(${phpFmt(total * fx.USD)})</span></h3>
-    <div class="sn-hold-body">
-      <svg class="sn-donut" viewBox="0 0 180 180" role="img" aria-label="Investments by country">${ring}</svg>
-      <div class="b-scroll"><table class="b-t"><thead><tr><th>Country</th><th class="r">Allocation</th><th class="r b-hide-m">Local Value</th><th class="r">Value (USD)</th></tr></thead><tbody>
-        ${segs.map(x => `<tr class="iv-row" data-pinv="${x.tab}"><td><i class="sn-sw" style="background:${x.c}"></i>${esc(x.k)}</td><td class="r">${pc(Math.max(0, x.v))}</td><td class="r b-hide-m">${x.f(x.loc)}</td><td class="r">${usdFmt(x.v)}</td></tr>`).join('')}
-        <tr class="tot"><td>Total</td><td class="r">100.00%</td><td class="b-hide-m"></td><td class="r">${usdFmt(total)}</td></tr>
-      </tbody></table></div>
-    </div>
-    <div class="nw-yn">${usOthers.length || [...pf.mp2, ...pf.ret].some(r => r['Account Owner'] !== mine) ? `Includes ${[...new Set([...usOthers, ...pf.mp2, ...pf.ret].map(r => r['Account Owner']).filter(o => o && o !== mine))].map(esc).join(' and ')}'s accounts. ` : ''}Converted to US dollars at the Accounts sheet's exchange rates. Tap a country to open it.</div>
-  </div>`;
+  const retire = proj.find(r => r.retire), charts = [];
+  if (contrib.length > 1) charts.push({ id: 'my-c', title: 'EPF Contributions by Payslip', sub: `${contrib.length} payslips · You ${fm.f(cYou)} · Employer ${fm.f(cCo)}`, metrics: [['tot', 'Per Payslip'], ['run', 'Running Total']],
+    draw: m => ivxBars(contrib.map(r => ({ lab: dayLabel(r['Pay Date']).replace(/ \d{4}$/, ''), v: fm.conv(m === 'run' ? r['Running Total'] : r.Total), fill: 'var(--ax-ink)',
+      tip: `${dayLabel(r['Pay Date'])}\nYou: ${fm.f(r.You, 2)} · Employer: ${fm.f(r.Employer, 2)}\nTotal: ${fm.f(r.Total, 2)} · Running: ${fm.f(r['Running Total'], 2)}` })), fm.cv, { label: 'EPF contributions', maxBw: 40 }) });
+  if (proj.some(r => r.MYR != null)) charts.push({ id: 'my-p', title: 'Projected EPF Balance', sub: 'Year-end, from the Net Worth plan · MYR at the plan’s MYR/PHP rate', metrics: [],
+    draw: () => ivxBars(proj.filter(r => r.MYR != null).map(r => ({ lab: String(r.Year), v: fm.conv(r.MYR), fill: r.retire ? 'var(--ax-blue)' : 'var(--ax-ink)', tip: `${r.Year}${r.retire ? ' (retire)' : ''}\n${fm.f(r.MYR)} · ${phpFmt(r.PHP)}` })), fm.cv, { label: 'Projected EPF balance', maxBw: 40 }) });
+  return {
+    kpis: [['EPF Balance', fm.f(bal), fm.ccy !== 'PHP' ? phpFmt(php) : ''], typeof rate === 'number' ? ['Dividend Rate', +(rate * 100).toFixed(2) + '%', `About ${fm.f(bal * rate)} a year`] : null,
+      contrib.length ? ['Contributed So Far', fm.f(cYou + cCo), `You ${fm.c(cYou)} · Employer ${fm.c(cCo)}`] : ['Added This Month', fm.sg(flow), '', flow],
+      retire && retire.MYR != null ? [`At Retirement (${retire.Year})`, fm.f(retire.MYR), phpM(retire.PHP)] : null].filter(Boolean),
+    charts, bench: null, mix: null, holds: null, builder: null,
+    ledger: { title: 'EPF Account', rows: epf, total: null, cols: [['Institution', 'text', { label: 'Fund' }], ['Account Type', 'text', { label: 'Type' }], ['Purpose', 'text', { hide: 1 }], ['Current Amount', 'money2', { label: 'Balance' }], ['Previous Amount', 'money2', { label: 'Last Month' }], ['Net Flow', 'signed', { label: 'Added', tone: 1 }], ['Net Return', 'pct', { label: 'Dividend' }]] },
+    act: [['pay', 'Contributions', [...contrib].reverse(), [['Pay Date', 'date', { label: 'Paid' }], ['You', 'money2'], ['Employer', 'money2'], ['Total', 'money2'], ['Running Total', 'money2']]]] };
 }
-const V2_PD = ['acct', 'inv', 'nwp', 'ins', 'props', 'rwd', 'sndk'];
+
+// Total Portfolio tab: every country added up in one currency, all holdings in one treemap, one row per country
+function ivxAll(d, b, D) {
+  const fx = b.fx, cv = (cur, n) => ivxMoney(cur, D, fx).conv(n), T = { usd: d.usd.accounts.total || {}, php: d.php.accounts.total || {}, sgd: d.sgd.accounts.total || {} };
+  const sumK = k => ['usd', 'php', 'sgd'].reduce((a, c) => a + cv(IVX_LOC[c], T[c][k] || 0), 0);
+  const total = b.segs.reduce((a, s) => a + cv('PHP', s.v), 0), own = c => ivxMoney(IVX_LOC[c], IVX_LOC[c], fx);
+  const views = { usd: ivxUSD(d.usd, b, own('usd')), php: ivxPHP(d.php, b, own('php')), sgd: ivxSGD(d.sgd, b, own('sgd')) };
+  const items = Object.entries(views).flatMap(([c, w]) => w.holds.items.map(h => ({ ...h, sym: h.sym, acct: IVX_NAME[c], val: cv(IVX_LOC[c], h.val), ret: cv(IVX_LOC[c], h.ret) }))).sort((x, y) => y.val - x.val);
+  const rows = b.segs.map(s => { const t = T[s.k] || {}, L = IVX_LOC[s.k];
+    return { Country: IVX_NAME[s.k], Local: own(s.k).f(s.loc), 'Net Liquidity': cv('PHP', s.v), Capital: s.k === 'my' ? null : cv(L, t.Capital || 0), Unrealized: s.k === 'my' ? null : cv(L, t.Unrealized || 0),
+      Realized: s.k === 'my' ? null : cv(L, t.Realized || 0), Cash: s.k === 'my' ? null : cv(L, t.Cash || 0), Share: total ? cv('PHP', s.v) / total : 0 }; });
+  return {
+    kpis: [['Net Liquidity', ivxMoney(D, D, fx).f(total), `${b.segs.length} countries`], ['Capital', ivxMoney(D, D, fx).f(sumK('Capital')), 'Brokerage accounts'],
+      ['Unrealized', ivxMoney(D, D, fx).sg(sumK('Unrealized')), '', sumK('Unrealized')], ['Realized', ivxMoney(D, D, fx).sg(sumK('Realized')), '', sumK('Realized')], ['Cash', ivxMoney(D, D, fx).f(sumK('Cash'))]],
+    holds: { items, groups: [...new Set(items.map(h => h.acct))], by: 'Country' },
+    ledger: { title: 'Country Summary Ledger', rows, total: { Country: 'Total', 'Net Liquidity': total, Capital: sumK('Capital'), Unrealized: sumK('Unrealized'), Realized: sumK('Realized'), Cash: sumK('Cash'), Share: 1 },
+      cols: [['Country', 'text'], ['Local', 'text', { label: 'Local Value' }], ['Net Liquidity', 'money'], ['Capital', 'money'], ['Unrealized', 'signed', { tone: 1 }], ['Realized', 'signed', { tone: 1 }], ['Cash', 'money'], ['Share', 'pct']] } };
+}
+// a country's accounts, for its own masthead bar and ring
+const IVX_PAL = [['#1C1F24', '#E5E7EB'], ['#3B5B7C', '#7FA3C9'], ['#2E6F5E', '#5EB19B'], ['#B5A895', '#A89B87'], ['#78716C', '#A8A29E'], ['#9CA3AF', '#6B7280'], ['#C8A98E', '#D6B89C'], ['#4E5D6C', '#94A3B8']];
+function ivxParts(k, d, b) {
+  const sumA = l => l.reduce((x, r) => x + (r['Current Amount'] || 0), 0), nl = r => +r['Net Liquidity'] || 0;
+  let p = [];
+  if (k === 'usd') p = [...d.usd.accounts.rows.map(r => [r['Account Alias'], nl(r)]), ...b.usOthers.map(r => [r['Account Owner'], r['Current Amount']])];
+  else if (k === 'php') p = [...d.php.accounts.rows.map(r => [r['Account Alias'], nl(r)]), ['Pag-IBIG MP2', sumA(b.pf.mp2)], ['Pag-IBIG / SSS', sumA(b.pf.ret)]];
+  else if (k === 'sgd') p = d.sgd.accounts.rows.map(r => [r['Account Alias'], nl(r)]);
+  else p = b.epf.map(r => [[r.Institution, r['Account Type']].filter(Boolean).join(' · '), r['Current Amount'] || 0]);
+  return p.filter(([, v]) => v >= 0.5).sort((x, y) => y[1] - x[1]).map(([n, v], i) => { const c = IVX_PAL[i % IVX_PAL.length]; return { k: 'a' + i, name: String(n || 'Account'), v, style: `--c:${c[0]};--cd:${c[1]}` }; });
+}
 function renderInv() {
-  const tabs = [['usd', 'US / Global'], ['php', 'Philippines'], ['sgd', 'Singapore'], ['my', 'Malaysia']], d = P.data.inv;
-  if (!tabs.some(t => t[0] === P.inv)) P.inv = 'usd';
-  return `    ${invOverview(d)}
-    <div class="inv-tabs"><div class="h-seg seg-pill" role="tablist" aria-label="Portfolio">${tabs.map(([k, l]) => `<button data-pinv="${k}" class="${P.inv === k ? 'on' : ''}" aria-pressed="${P.inv === k}">${l}</button>`).join('')}</div></div>
-    ${P.inv === 'usd' ? invUSD(d.usd) : P.inv === 'php' ? invPHP(d.php) : P.inv === 'my' ? invMY() : invSGD(d.sgd)}`;
+  const d = P.data.inv, tabs = ['all', 'usd', 'php', 'sgd', 'my'], all = () => P.inv === 'all';
+  if (!tabs.includes(P.inv)) P.inv = 'all';
+  const b = ivxBase(d), fx = b.fx, L = all() ? (fx.USD ? 'USD' : 'PHP') : IVX_LOC[P.inv];
+  const opts = [...new Set(['USD', 'PHP', L])].filter(c => c === L || (fx[c] && fx[L]));
+  const D = opts.includes(P.ivCcy) ? P.ivCcy : L, fm = all() ? ivxMoney(D, D, fx) : ivxMoney(L, D, fx);
+  const v = all() ? ivxAll(d, b, D) : P.inv === 'usd' ? ivxUSD(d.usd, b, fm) : P.inv === 'php' ? ivxPHP(d.php, b, fm) : P.inv === 'sgd' ? ivxSGD(d.sgd, b, fm) : ivxMY(b, fm);
+  P.ivM = P.ivM || {};
+  // masthead: countries on the Total tab, the country's own accounts on the others
+  const locF = s => ivxMoney(IVX_LOC[s.k], IVX_LOC[s.k], fx).f(s.loc);
+  const segs = all() ? b.segs.map(s => ({ k: s.k, name: IVX_NAME[s.k], v: s.v, style: ivxK(s.k), local: locF(s), pinv: s.k })) : ivxParts(P.inv, d, b).map(s => ({ ...s, local: ivxMoney(L, L, fx).f(s.v) }));
+  const mf = all() ? ivxMoney('PHP', D, fx) : fm, altC = D === 'PHP' ? 'USD' : 'PHP', alt = fx[altC] ? (all() ? ivxMoney('PHP', altC, fx) : ivxMoney(L, altC, fx)) : null;
+  const tot = segs.reduce((a, s) => a + Math.max(0, s.v), 0) || 1, pc = s => Math.max(0, s.v) / tot * 100;
+  const R = 68, circ = 2 * Math.PI * R, go = s => (s.pinv ? ` data-pinv="${s.pinv}"` : '');
+  let off = 0;
+  const ring = segs.filter(s => s.v > 0).map(s => { const dsh = pc(s) / 100 * circ, h = `<circle class="acx-k acx-sl" data-ivc="${s.k}"${go(s)} cx="90" cy="90" r="${R}" style="${s.style};stroke:var(--k)" stroke-dasharray="${Math.max(dsh - 1.5, .5).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(`${s.name} · ${s.local}${all() || D !== L ? ' · ' + mf.f(s.v) : ''} (${pc(s).toFixed(2)}%)`)}"/>`; off += dsh; return h; }).join('');
+  const centre = all() ? 'Global' : IVX_NAME[P.inv];
+  IVX = { segs, mf, tot, pc, fm, centre, holds: v && v.holds, act: v && v.act };
+  const kp = v ? v.kpis.map(([l, val, n, tn]) => `<div><p>${esc(l)}</p><b class="${ivxTone(tn)}">${val}</b>${n ? `<small>${n}</small>` : ''}</div>`).join('') : '';
+  const asOf = P.saved ? new Date(P.saved).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const rate = all() ? (fx.USD ? `1 USD = ₱${money(fx.USD, 3)}` : '') : L !== 'PHP' && fx[L] ? `1 ${L} = ₱${money(fx[L], 3)}` : D !== 'PHP' && fx[D] ? `1 ${D} = ₱${money(fx[D], 3)}` : '';
+  const note = [all() ? '' : `${fmtN(segs.length)} account${segs.length === 1 ? '' : 's'}`,
+    all() || D !== L ? `Converted at the Accounts sheet's exchange rates${rate ? ` (${rate})` : ''}` : ''].filter(Boolean).join(' · ');
+  const by = all() ? 'Country' : 'Account';
+  let h = `
+    <div class="ivx-top">
+      <div role="tablist" aria-label="Portfolio">${tabs.map(k => `<button class="acx-u${P.inv === k ? ' on' : ''}" data-pinv="${k}" aria-pressed="${P.inv === k}">${IVX_NAME[k]}</button>`).join('')}</div>
+      ${opts.length > 1 ? `<div class="ivx-ccy" role="tablist" aria-label="Display currency">${opts.map(c => `<button class="acx-u${D === c ? ' on' : ''}" data-ivccy="${c}">${c}</button>`).join('')}</div>` : ''}
+    </div>
+    <section class="acx-card acx-mast ivx-mast">
+      <div class="ivx-ml">
+        <p class="acx-eb">Investments · ${all() ? 'Global Portfolio' : IVX_NAME[P.inv]}</p>
+        <div class="ivx-hr"><div class="acx-hero">${mf.f(tot)}</div>${alt ? `<span class="ivx-alt">${alt.f(tot)}</span>` : ''}</div>
+        ${note ? `<p class="ivx-note">${note}</p>` : ''}
+        ${kp ? `<p class="ivx-kh">${all() ? 'Combined' : IVX_NAME[P.inv]} · Key Figures</p><div class="ivx-kpis">${kp}</div>` : ''}
+        <div class="ivx-mix">
+          <div class="acx-mh"><span>${by} Allocation</span><span>${all() ? 'Click a country to open it' : 'Hover to cross-highlight'}</span></div>
+          <div class="ivx-cbar" role="img" aria-label="${by} allocation">${segs.map(s => `<span class="acx-k" data-ivc="${s.k}"${go(s)} style="${s.style};width:${Math.max(pc(s), .8).toFixed(2)}%" data-tip="${esc(`${s.name} · ${s.local} (${pc(s).toFixed(2)}%)`)}"></span>`).join('')}</div>
+          <div class="ivx-cleg">${segs.map(s => `<button data-ivc="${s.k}"${go(s)}><span><i class="acx-k" style="${s.style}"></i>${esc(s.name)}</span><b>${pc(s).toFixed(2)}%<small>${mf.c(s.v)}</small></b></button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="ivx-mr">
+        <div class="acx-ring"><svg viewBox="0 0 180 180" aria-label="${by} allocation ring"><circle cx="90" cy="90" r="${R}" class="trk"/>${ring}</svg><div><span id="ivxDl">${centre}</span><b id="ivxDv">${mf.f(tot)}</b><small id="ivxDp">100.00%</small></div></div>
+        <div class="ivx-lv"><p>${all() ? 'Local Values' : 'Accounts'}</p>${segs.map(s => `<button data-ivc="${s.k}"${go(s)}><span>${esc(s.name)}</span><b>${s.local}</b></button>`).join('')}</div>
+      </div>
+    </section>`;
+  if (!v) return h + `<section class="acx-card"><div class="acx-empty"><p>No EPF account in the Accounts sheet yet.</p></div></section>`;
+  // charts (monthly performance, or the EPF charts)
+  for (const c of [v.perf, ...(v.charts || [])].filter(Boolean)) {
+    const m = c.metrics.some(([k]) => k === P.ivM[c.id]) ? P.ivM[c.id] : (c.metrics[0] || [])[0];
+    h += `<section class="acx-card">${ivxHead(c.title, c.sub, c.metrics.length > 1 ? `<div class="ivx-tabs" role="tablist" aria-label="Chart measure">${c.metrics.map(([k, l]) => `<button class="acx-u${m === k ? ' on' : ''}" data-ivm="${c.id}:${k}">${esc(l)}</button>`).join('')}</div>` : '')}
+      <div class="ivx-chs ivx-ch">${c.draw(m)}</div></section>`;
+  }
+  // returns vs benchmarks + realized income mix
+  const mixItems = v.mix ? v.mix.items.filter(([, x]) => typeof x === 'number' && Math.abs(x) >= 0.5) : [];
+  const mixOn = mixItems.length > 1, benchOn = v.bench && v.bench.rows.length;
+  if (benchOn || mixOn) {
+    const bn = benchOn ? v.bench.names : [];
+    const left = benchOn ? `<div>${ivxHead(bn.length ? `Returns vs ${bn.join(' & ')}` : 'Returns', '', `<div class="ivx-leg"><span><i style="--k:var(--ax-ink)"></i>Portfolio</span>${bn.map((n, i) => `<span><i style="--k:var(--ax-${i ? 'sand' : 'blue'})"></i>${esc(n)}</span>`).join('')}</div>`)}<div class="ivx-ch">${ivxBench(v.bench.rows, bn, !mixOn)}</div></div>` : '';
+    let right = '';
+    if (mixOn) {
+      const ab = mixItems.reduce((a, [, x]) => a + Math.abs(x), 0) || 1, tt = v.mix.total;
+      right = `<div><div>${ivxHead('Realized Income Mix', '', `<b class="ivx-it ${ivxTone(tt)}">${fm.sg(tt)}</b>`)}
+        <div class="ivx-strip">${mixItems.map(([k, x, c]) => `<span class="ivx-hit" style="width:${(Math.abs(x) / ab * 100).toFixed(2)}%;background:${c}" data-tip="${esc(`${k}: ${fm.sg(x)} (${(x / (tt || 1) * 100).toFixed(1)}%)`)}" data-tip-sm></span>`).join('')}</div>
+        <div class="ivx-inc" style="grid-template-columns:repeat(${mixItems.length},1fr)">${mixItems.map(([k, x, c]) => `<div><p><i style="background:${c}"></i>${esc(k)}</p><b class="${x < 0 ? 'ivx-neg' : ''}">${fm.f(x)}</b><small>${(x / (tt || 1) * 100).toFixed(1)}%</small></div>`).join('')}</div></div>
+        <p class="ivx-pass">Cumulative realized gains across ${esc(v.mix.scope)} since inception.${v.mix.passive ? ` Passive income (${mixItems.filter(([k]) => k !== 'Trading P&L').map(([k]) => k).join(' + ')}) totals <strong>${fm.f(v.mix.passive)}</strong> (${(v.mix.passive / (tt || 1) * 100).toFixed(1)}%).` : ''}</p></div>`;
+    }
+    h += `<section class="acx-card${left && right ? ' ivx-split' : ''}">${left}${right}</section>`;
+  }
+  // holdings treemap
+  if (v.holds && v.holds.items.length) {
+    const g = v.holds.groups;
+    h += `<section class="acx-card">
+      <div class="acx-sh ivx-tmh"><div><h2>Holdings Allocation Treemap</h2><p>${fmtN(v.holds.items.length)} positions${g.length > 1 ? ` across ${g.length} ${{ Account: 'accounts', Category: 'categories', Country: 'countries' }[v.holds.by]}` : ''} · Sized by current value, hover for units, cost, price and return</p></div>
+        <div class="ivx-tf">${g.length > 1 ? `<div class="ivx-tabs" role="tablist" aria-label="${v.holds.by} filter"><button class="acx-u${P.ivAcct ? '' : ' on'}" data-ivacct="">All (${fmtN(v.holds.items.length)})</button>${g.map(n => `<button class="acx-u${P.ivAcct === n ? ' on' : ''}" data-ivacct="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
+          <label class="acx-q ivx-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="ivxQ" type="search" placeholder="Filter ticker..." value="${esc(P.q)}"></label></div></div>
+      <div id="ivxTm">${ivxTree()}</div></section>`;
+  }
+  // portfolio builder
+  if (v.builder) {
+    const B = v.builder;
+    h += `<section class="acx-card">${ivxHead('Portfolio Builder · Target vs Current', 'Progress toward each target', `<span>Target: ${fm.f(B.total)}</span>`)}
+      <div class="ivx-bl">${B.rows.map(r => { const p = r.tv ? r.cv / r.tv * 100 : 0; return `<div class="ivx-hit" data-tip="${esc(`${r.sym}: ${fm.f(r.cv)} of ${fm.f(r.tv)} (${p.toFixed(2)}%)${r.cv < r.tv ? ` · ${fm.f(r.tv - r.cv)} to go` : ''}`)}" data-tip-sm>
+        <div><b>${esc(r.sym)}</b><small>${esc(r.sub || '')}${typeof r.tp === 'number' ? ` · ${(r.tp * 100).toFixed(r.tp * 100 % 1 ? 1 : 0)}%` : ''}</small></div>
+        <div class="ivx-bt"><i style="width:${Math.min(p, 100).toFixed(2)}%"></i></div>
+        <div class="ivx-bv"><b>${fm.f(r.cv)}</b><span>/ ${fm.c(r.tv)} (${p.toFixed(2)}%)</span></div></div>`; }).join('')}</div></section>`;
+  }
+  if (v.extra) h += `<section class="acx-card ivx-legacy">${v.extra}</section>`;
+  // account ledger
+  const Lg = v.ledger;
+  h += `<section class="acx-card">${ivxHead(Lg.title || `Account Summary Ledger · ${IVX_NAME[P.inv]}`, '', `<span>${fmtN(Lg.rows.length)} ${P.inv === 'all' ? 'countr' + (Lg.rows.length === 1 ? 'y' : 'ies') : 'account' + (Lg.rows.length === 1 ? '' : 's')}</span>`)}${ivxTable(Lg.cols, Lg.rows, Lg.total, fm.f)}</section>`;
+  // activity
+  const act = (v.act || []).filter(a => a[2].length);
+  if (act.length) {
+    const cur = act.find(a => a[0] === P.ivAct) || act[0], q = (P.q || '').toLowerCase();
+    const rows = cur[2].filter(r => !q || Object.values(r).join(' ').toLowerCase().includes(q)), many = rows.length > 12 && !P.ivAll;
+    h += `<section class="acx-card">${ivxHead('Activity Ledger', `${fmtN(rows.length)} ${cur[1].toLowerCase()} record${rows.length === 1 ? '' : 's'}${many ? ' · latest 12 shown' : ''}`, act.length > 1 ? `<div class="ivx-tabs" role="tablist" aria-label="Activity">${act.map(a => `<button class="acx-u${a === cur ? ' on' : ''}" data-ivact="${a[0]}">${esc(a[1])}</button>`).join('')}</div>` : '')}
+      ${rows.length ? ivxTable(cur[3], many ? rows.slice(0, 12) : rows, null, fm.f, 560) : '<div class="acx-empty"><p>No records match the search.</p></div>'}
+      ${rows.length > 12 ? `<div class="acx-ex ivx-more"><button data-ivall>${P.ivAll ? 'Show latest 12' : `Show all ${fmtN(rows.length)}`}</button></div>` : ''}</section>`;
+  }
+  h += `<p class="acx-foot ivx-foot"><span>Investments · ${IVX_NAME[P.inv]}</span><span>${asOf ? 'As of ' + asOf : ''}${asOf && fx.USD ? ' · ' : ''}${fx.USD ? `1 USD = ₱${money(fx.USD, 3)}` : ''}</span></p>`;
+  return h;
 }
+// one-time listeners for the Investments screen (country tabs use data-pinv, handled with the other workbook screens)
+(function bindIvx() {
+  const body = document.getElementById('pdBody'); if (!body) return;
+  const hl = k => {
+    body.querySelectorAll('[data-ivc]').forEach(el => el.classList.toggle('dim', !!k && el.dataset.ivc !== k));
+    const l = $('#ivxDl'); if (!l || !IVX) return;
+    const s = k && IVX.segs.find(x => x.k === k);
+    l.textContent = s ? s.name : IVX.centre;
+    $('#ivxDv').textContent = IVX.mf.f(s ? s.v : IVX.tot);
+    $('#ivxDp').textContent = (s ? IVX.pc(s) : 100).toFixed(2) + '%';
+  };
+  body.addEventListener('mouseover', e => { if (TAB !== 'inv') return; const el = e.target.closest('[data-ivc]'); hl(el ? el.dataset.ivc : null); });
+  body.addEventListener('mouseleave', () => { if (TAB === 'inv') hl(null); });
+  body.addEventListener('click', e => {
+    if (TAB !== 'inv') return;
+    const t = e.target.closest('[data-ivccy],[data-ivm],[data-ivacct],[data-ivact],[data-ivall],[data-ivreset]'); if (!t) return;
+    const keep = () => { const y = scrollY; renderPD(); scrollTo(0, y); };
+    if (t.dataset.ivccy) { P.ivCcy = t.dataset.ivccy; return keep(); }
+    if (t.dataset.ivm) { const [id, m] = t.dataset.ivm.split(':'); P.ivM[id] = m; return keep(); }
+    if (t.dataset.ivacct !== undefined) { P.ivAcct = t.dataset.ivacct; t.parentElement.querySelectorAll('.acx-u').forEach(x => x.classList.toggle('on', x === t)); $('#ivxTm').innerHTML = ivxTree(); return; }
+    if (t.dataset.ivact) { P.ivAct = t.dataset.ivact; P.ivAll = false; return keep(); }
+    if (t.hasAttribute('data-ivall')) { P.ivAll = !P.ivAll; return keep(); }
+    if (t.hasAttribute('data-ivreset')) { P.q = ''; P.ivAcct = ''; const top = $('#q'); if (top) top.value = ''; return keep(); }
+  });
+  body.addEventListener('input', e => {
+    if (e.target.id !== 'ivxQ') return;
+    P.q = e.target.value.trim(); const top = $('#q'); if (top) top.value = P.q;
+    $('#ivxTm').innerHTML = ivxTree();
+  });
+})();
+const V2_PD = ['acct', 'inv', 'nwp', 'ins', 'props', 'rwd', 'sndk'];
 
 const pdEmpty = t => `<div class="b-card"><p class="b-sub" style="margin:0">${esc(t)}</p></div>`;
 // Holdings summary, laid out like E*TRADE's: by status (vested / unvested / cash) or by equity type (ESPP / restricted stock)
@@ -7215,11 +7559,15 @@ function bindShellUI() {
   $('#bottomNav').addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; if (b.dataset.bn === 'more') railOpen(true); else setTab(b.dataset.bn); });
   $('#railScrim').onclick = () => railOpen(false);
   $('#tabs').addEventListener('click', () => railOpen(false));
-  $('#btnTheme').onclick = () => {
-    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    r.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', r.dataset.theme);
+  // light / dark: the choice is kept and wins over the system setting
+  const isDark = () => { const r = document.documentElement; return r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  const thLabel = () => $$('.th-btn').forEach(b => { const t = isDark() ? 'Light mode' : 'Dark mode'; b.title = t; b.setAttribute('aria-label', 'Switch to ' + t.toLowerCase()); });
+  $$('.th-btn').forEach(b => { b.onclick = () => {
+    const r = document.documentElement;
+    r.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', r.dataset.theme); thLabel();
     if (TAB === 'home') renderHome(); else if (PD_TABS.includes(TAB) && P.data) renderPD(); else if (TAB === 'budget' && B.data) renderBudget();
-  };
+  }; });
+  thLabel(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', thLabel);
 }
 
 async function main() {
