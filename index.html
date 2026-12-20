@@ -1564,6 +1564,300 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
   .v3-jump::before { inset: 0 0 auto 0; width: auto; height: 560px; background-position: center bottom; background-size: cover;
     -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent); mask-image: linear-gradient(180deg, #000 88%, transparent); }
 }
+/* ===== Expenses screen: Editorial Split design ===== */
+#budgetLayout { --ex-slate: #2E343B; --ex-slate2: #525E6C; --ex-coral: #F08A5D; --ex-coralsoft: #FDF1EC; --ex-dove: #E6EAEE; --ex-canvas: #F8F9FA; --ex-ink: #1F2429; --ex-mut: #6C7580; --ex-line: #E5E8EC; --ex-card: #fff;
+  --ex-shadow: 0 22px 55px -16px rgba(46,52,59,.065); }
+:root[data-theme="dark"] #budgetLayout { --ex-slate: #7a8490; --ex-slate2: #5e6772; --ex-coralsoft: #3a2f2a; --ex-dove: #383c42; --ex-canvas: #2f3237; --ex-ink: #eceae7; --ex-mut: #a3a6ab; --ex-line: #383b40; --ex-card: #26292d; --ex-shadow: 0 22px 55px -16px rgba(0,0,0,.4); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #budgetLayout { --ex-slate: #7a8490; --ex-slate2: #5e6772; --ex-coralsoft: #3a2f2a; --ex-dove: #383c42; --ex-canvas: #2f3237; --ex-ink: #eceae7; --ex-mut: #a3a6ab; --ex-line: #383b40; --ex-card: #26292d; --ex-shadow: 0 22px 55px -16px rgba(0,0,0,.4); } }
+#budgetLayout { color: var(--ex-ink); }
+#app #budgetLayout .b-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 30px; }
+#app #budgetLayout .b-head::before { display: none; }
+#app #budgetLayout .b-head h2 { font-size: 40px !important; line-height: 1 !important; font-weight: 600 !important; letter-spacing: -.025em; color: var(--ex-ink); }
+#budgetLayout .ex-hb { display: flex; align-items: center; gap: 10px; margin: 0 0 8px !important; font-size: 10px !important; font-weight: 600 !important; letter-spacing: .22em; text-transform: uppercase; color: var(--ex-mut) !important; }
+#budgetLayout .ex-hb i { width: 20px; height: 1.5px; background: var(--ex-coral); }
+#app #budgetLayout .b-head .b-months { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+#app #budgetLayout .b-head .b-months button { flex: none; padding: 6px 14px; font-size: 11px; font-weight: 600; border-radius: 99px; border: 1px solid var(--ex-line); background: color-mix(in srgb, var(--ex-card) 80%, transparent); color: var(--ex-mut); box-shadow: none; white-space: nowrap; }
+#app #budgetLayout .b-head .b-months button:hover { color: var(--ex-ink); background: var(--ex-card); }
+#app #budgetLayout .b-head .b-months button.on { background: var(--ex-slate); border-color: var(--ex-slate); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+#bBody { display: grid; gap: 32px; }
+#budgetLayout .ex-eb { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ex-mut); }
+#budgetLayout .ex-eb.cor { color: var(--ex-coral); }
+#budgetLayout :is(.ex-big, .ex-ci, .ex-pace, .ex-pils, .ex-src, .ex-kv, .ex-dri, .ex-tx, .ex-bt, .ex-bf, .ex-ms, .ex-cf, .sum) { font-variant-numeric: tabular-nums; }
+#app #budgetLayout .ex-split h2, #app #budgetLayout .ex-card h3, #app #budgetLayout .ex-ledger h2 { font-size: 20px !important; line-height: 1.25 !important; font-weight: 600 !important; letter-spacing: -.025em; color: var(--ex-ink); margin: 0; }
+#app #budgetLayout .ex-ledger h2 { font-size: 24px !important; margin-top: 2px; }
+/* 1. split hero */
+.ex-split { display: grid; grid-template-columns: 5fr 7fr; background: var(--ex-card); border: 1px solid var(--ex-line); border-radius: 24px; box-shadow: var(--ex-shadow); overflow: hidden; }
+.ex-dark { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 36px; background: #2E343B; color: #fff; }
+.ex-dark::after { content: ""; position: absolute; right: -48px; bottom: -48px; width: 192px; height: 192px; border-radius: 50%; background: rgba(255,255,255,.03); pointer-events: none; }
+.ex-dark .ex-eb { color: #cbd5e1; }
+.ex-dh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 24px; }
+.ex-tag { padding: 4px 10px; border-radius: 99px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.ex-tag.good { background: rgba(52,211,153,.15); color: #6ee7b7; }
+.ex-tag.warn { background: rgba(240,138,93,.18); color: #f6b394; }
+.ex-big { font: 600 48px/1 Outfit, Inter, system-ui, sans-serif; letter-spacing: -.025em; }
+.ex-php { margin-top: 8px; font-size: 12px; color: #94a3b8; }
+.ex-bench { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); }
+.ex-bt { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; margin-bottom: 8px; } .ex-bt span { color: #cbd5e1; } .ex-bt b { font-weight: 600; }
+.ex-bar { position: relative; height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+.ex-bar i { display: block; height: 100%; border-radius: 99px; background: #F08A5D; }
+.ex-bar s { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.6); }
+.ex-bf { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; color: #94a3b8; }
+.ex-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+.ex-ms { display: flex; align-items: center; gap: 20px; }
+.ex-ms > span { width: 1px; height: 24px; background: rgba(255,255,255,.1); }
+.ex-ms small { display: block; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: #94a3b8; }
+.ex-ms b { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; } .ex-ms b.cor { color: #F08A5D; }
+.ex-cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 0; border-radius: 99px; background: #F08A5D; color: #fff; font-weight: 600; font-size: 12px; line-height: 1.2; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: background .2s; }
+.ex-cta:hover { background: #e57c4e; }
+.ex-comp { display: flex; flex-direction: column; justify-content: space-between; padding: 36px; background: linear-gradient(to bottom right, var(--ex-card), var(--ex-card), color-mix(in srgb, var(--ex-card) 70%, #E6EAEE)); }
+:root[data-theme="dark"] .ex-comp { background: var(--ex-card); }
+.ex-ch { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.ex-hint { font-size: 11px; color: var(--ex-mut); }
+.ex-reset { border: 0; background: none; padding: 0; font-weight: 600; font-size: 11px; line-height: 1.2; font-family: inherit; color: var(--ex-coral); cursor: pointer; } .ex-reset:hover { text-decoration: underline; }
+#app #budgetLayout .ex-comp h2 { margin-bottom: 20px; }
+.ex-ribbon { display: flex; gap: 2px; height: 36px; padding: 4px; margin-bottom: 24px; border-radius: 12px; background: color-mix(in srgb, var(--ex-dove) 60%, transparent); overflow: hidden; }
+.ex-seg { height: 100%; cursor: pointer; transition: all .22s cubic-bezier(.22,1,.36,1); }
+.ex-seg:first-child { border-radius: 8px 0 0 8px; } .ex-seg:last-child { border-radius: 0 8px 8px 0; } .ex-seg:only-child { border-radius: 8px; }
+.ex-seg:hover { filter: brightness(1.05); transform: scaleY(1.12); }
+.ex-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.ex-gh { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--ex-line); font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ex-mut); }
+.ex-ci { display: flex; width: calc(100% + 16px); align-items: center; justify-content: space-between; gap: 10px; margin: 0 -8px; padding: 10px 8px; border: 0; border-top: 1px solid color-mix(in srgb, var(--ex-line) 70%, transparent); border-radius: 12px; background: none; color: var(--ex-ink); font-weight: 500; font-size: 12px; line-height: 1.3; font-family: inherit; text-align: left; cursor: pointer; transition: background .15s; }
+.ex-gh + .ex-ci { border-top-color: transparent; }
+.ex-ci:hover { background: var(--ex-canvas); } .ex-ci.on { background: var(--ex-coralsoft); }
+.ex-ci > span:first-child { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ex-ci i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.ex-ci b { font-weight: 600; } .ex-ci small { margin-left: 6px; font-size: 11px; color: var(--ex-mut); }
+.ex-ci > span:last-child { white-space: nowrap; }
+.ex-cf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ex-line); font-size: 11px; color: var(--ex-mut); }
+.ex-cf b { font-weight: 600; color: var(--ex-ink); }
+/* 2. three cards */
+.ex-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ex-card { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 24px; background: var(--ex-card); border: 1px solid var(--ex-line); border-radius: 24px; box-shadow: var(--ex-shadow); }
+.ex-kh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+#app #budgetLayout .ex-card h3 { margin-bottom: 20px; }
+.ex-dot { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ex-coralsoft); color: var(--ex-coral); font-size: 12px; font-weight: 700; }
+.ex-dot.cor { background: #F08A5D; color: #fff; font-size: 9px; }
+.ex-paces { display: grid; gap: 16px; }
+.ex-pace { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ex-ink); font: inherit; text-align: left; cursor: pointer; }
+.ex-pt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.ex-pt > span:first-child { font-weight: 500; transition: color .15s; } .ex-pace:hover .ex-pt > span:first-child { color: var(--ex-coral); }
+.ex-pt > span:last-child { font-size: 11px; color: var(--ex-mut); white-space: nowrap; } .ex-pt b { font-weight: 600; color: var(--ex-ink); }
+.ex-track { position: relative; display: block; height: 3px; border-radius: 99px; background: var(--ex-dove); }
+.ex-track i { display: block; height: 100%; border-radius: 99px; }
+.ex-track s { position: absolute; top: -4px; right: 0; width: 1.5px; height: 11px; background: color-mix(in srgb, var(--ex-slate) 40%, transparent); }
+.ex-kf { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--ex-line); font-size: 11px; color: var(--ex-mut); } .ex-kf b { color: var(--ex-ink); }
+.ex-tog { display: flex; padding: 2px; border: 1px solid var(--ex-line); border-radius: 99px; background: var(--ex-canvas); }
+.ex-tog button { padding: 2px 10px; border: 0; border-radius: 99px; background: none; color: var(--ex-mut); font-weight: 600; font-size: 10px; line-height: 1.5; font-family: inherit; cursor: pointer; }
+.ex-tog button.on { background: #F08A5D; color: #fff; }
+#app #budgetLayout .ex-pils + .ex-leg, #app #budgetLayout .ex-card:has(.ex-pils) h3 { margin-bottom: 24px; }
+.ex-pils { position: relative; display: flex; align-items: flex-end; justify-content: space-around; height: 224px; box-sizing: border-box; padding: 24px 0 0; border-bottom: 1px solid var(--ex-line); }
+.ex-avg { position: absolute; left: 0; right: 0; border-top: 1px dashed color-mix(in srgb, #F08A5D 80%, transparent); pointer-events: none; }
+.ex-avg span { position: absolute; right: 0; top: -16px; padding: 0 6px; background: var(--ex-card); color: var(--ex-coral); font-size: 10px; font-weight: 600; }
+.ex-pil { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 0 6px; border: 0; background: none; font: inherit; cursor: pointer; }
+.ex-pv { font-size: 10px; font-weight: 600; color: var(--ex-mut); } .ex-pil.cur .ex-pv { color: var(--ex-coral); }
+.ex-pb { display: flex; flex-direction: column; width: 28px; border-radius: 6px 6px 0 0; overflow: hidden; background: color-mix(in srgb, var(--ex-dove) 40%, transparent); }
+.ex-pb i { display: block; flex: none; }
+.ex-pl { font-size: 11px; font-weight: 600; color: var(--ex-mut); } .ex-pil.cur .ex-pl { color: var(--ex-ink); }
+.ex-pil:hover .ex-pb { filter: brightness(1.06); }
+.ex-leg { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; font-size: 11px; color: var(--ex-mut); }
+.ex-leg span { display: flex; align-items: center; gap: 6px; } .ex-leg i { width: 8px; height: 8px; border-radius: 50%; }
+.ex-card.ex-slate { background: #2E343B; border-color: #2E343B; color: #fff; }
+#app #budgetLayout .ex-card.ex-slate h3 { color: #fff; }
+.ex-slate .ex-eb, .ex-slate .ex-sl { color: #94a3b8; }
+.ex-sec { display: grid; gap: 12px; padding: 0 0 20px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.ex-sec + .ex-sec { gap: 6px; padding-top: 16px; padding-bottom: 16px; }
+.ex-sl { font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
+.ex-sec + .ex-sec .ex-sl { margin-bottom: 2px; }
+.ex-src > div { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 12px; } .ex-src > div span:first-child { font-weight: 500; } .ex-src em { font-style: normal; color: #94a3b8; }
+.ex-sb { display: block; height: 4px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; } .ex-sb i { display: block; height: 100%; border-radius: 99px; background: #F08A5D; }
+.ex-kv { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; } .ex-kv span { color: #cbd5e1; } .ex-kv b { font-weight: 600; }
+.ex-drs { display: grid; gap: 6px; padding-top: 12px; }
+.ex-dr { border-radius: 12px; background: rgba(255,255,255,.05); overflow: hidden; }
+.ex-dr > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border: 0; background: none; color: #fff; font-weight: 500; font-size: 12px; line-height: 1.3; font-family: inherit; text-align: left; cursor: pointer; transition: background .15s; }
+.ex-dr > button:hover { background: rgba(255,255,255,.08); } .ex-dr > button b { color: #F08A5D; font-weight: 700; }
+.ex-dri { display: grid; gap: 6px; padding: 4px 14px 12px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; }
+.ex-dri > div { display: flex; justify-content: space-between; gap: 10px; } .ex-dri span { color: #94a3b8; } .ex-dri b { flex: none; max-width: 60%; font-weight: 600; text-align: right; }
+:root[data-theme="dark"] :is(.ex-dark, .ex-card.ex-slate) { background: #33383f; border-color: #3d434b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ex-dark, .ex-card.ex-slate) { background: #33383f; border-color: #3d434b; } :root:not([data-theme="light"]) .ex-comp { background: var(--ex-card); } }
+/* 3. ledger */
+.ex-ledger { display: block; padding: 32px; scroll-margin-top: 16px; }
+.ex-lh { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.ex-ls { display: flex; align-items: center; gap: 12px; }
+.ex-search { position: relative; display: block; }
+.ex-search svg { position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: var(--ex-mut); }
+.ex-search input { width: 256px; box-sizing: border-box; padding: 8px 16px 8px 36px; border: 1px solid var(--ex-line); border-radius: 99px; background: var(--ex-canvas); color: var(--ex-ink); font-size: 12px; line-height: 1.4; font-family: inherit; outline: none; }
+.ex-search input::placeholder { color: var(--ex-mut); } .ex-search input:focus { border-color: #F08A5D; }
+.ex-ledger .sum { font-size: 12px; color: var(--ex-mut); white-space: nowrap; } .ex-ledger .sum b { font-weight: 600; color: var(--ex-ink); }
+.ex-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--ex-line); scrollbar-width: none; }
+.ex-pills button { flex: none; padding: 4px 14px; border: 0; border-radius: 99px; background: var(--ex-canvas); color: var(--ex-mut); font-weight: 500; font-size: 11px; line-height: 1.5; font-family: inherit; white-space: nowrap; cursor: pointer; transition: all .15s; }
+.ex-pills button:hover { color: var(--ex-ink); } .ex-pills button.on { background: var(--ex-slate); color: #fff; }
+.ex-pills button.cat { padding: 4px 12px; background: #F08A5D; color: #fff; font-weight: 600; }
+.ex-tx { display: grid; grid-template-columns: 1fr 5fr 2fr 2fr 2fr; align-items: center; gap: 16px; margin: 0 -8px; padding: 14px 8px; border-top: 1px solid color-mix(in srgb, var(--ex-line) 70%, transparent); border-radius: 12px; font-size: 12px; transition: background .15s; }
+.ex-tx:first-child { border-top-color: transparent; }
+.ex-tx:hover { background: color-mix(in srgb, var(--ex-canvas) 80%, transparent); }
+.ex-td { color: var(--ex-mut); font-weight: 500; }
+.ex-tm { font-size: 13px; font-weight: 600; color: var(--ex-ink); min-width: 0; } .ex-tm small { display: none; }
+.ex-tc { display: inline-flex; align-items: center; gap: 6px; color: var(--ex-mut); font-weight: 500; } .ex-tc i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #F08A5D; }
+.ex-tp { color: var(--ex-mut); }
+.ex-ta { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.ex-ta b { width: 80px; font-size: 13px; font-weight: 700; color: var(--ex-ink); text-align: right; }
+.ex-type { padding: 2px 10px; border-radius: 99px; background: var(--ex-canvas); color: var(--ex-mut); font-size: 10px; font-weight: 600; white-space: nowrap; }
+.ex-type.rec { background: var(--ex-coralsoft); color: var(--ex-coral); }
+.ex-none { padding: 48px 0; text-align: center; font-size: 14px; color: var(--ex-mut); }
+@media (max-width: 1180px) and (min-width: 861px) { .ex-row3 { grid-template-columns: 1fr 1fr; } .ex-row3 > .ex-slate { grid-column: 1 / -1; } }
+/* phone */
+@media (max-width: 860px) {
+  #app #budgetLayout .b-head { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 20px; }
+  #app #budgetLayout .b-head .ex-hb { margin: 0 !important; }   /* the top bar already names the screen; h2 stays hidden */
+  #bBody { gap: 20px; }
+  .ex-split { grid-template-columns: 1fr; }
+  .ex-dark { padding: 24px; } .ex-comp { padding: 20px; }
+  .ex-big { font-size: 36px; }
+  .ex-cols { grid-template-columns: 1fr; gap: 20px; }
+  .ex-row3 { grid-template-columns: 1fr; gap: 20px; }
+  .ex-ledger { padding: 20px; }
+  .ex-lh { flex-direction: column; align-items: stretch; gap: 16px; }
+  .ex-ls { flex-direction: column; align-items: stretch; } .ex-search input { width: 100%; }
+  .ex-tx { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0; padding: 14px 0; border-radius: 0; }
+  .ex-td, .ex-tc, .ex-tp { display: none; }
+  .ex-tm { flex: 1; overflow: hidden; } .ex-tm { white-space: nowrap; text-overflow: ellipsis; line-height: 1.35; }
+  .ex-tm small { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; color: var(--ex-mut); overflow: hidden; text-overflow: ellipsis; } .ex-tm small em { font-style: normal; font-weight: 500; color: color-mix(in srgb, var(--ex-ink) 80%, transparent); }
+  .ex-ta { flex-direction: column-reverse; align-items: flex-end; gap: 4px; flex: none; }
+  .ex-ta b { width: auto; }
+  .ex-type { font-size: 9px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; }
+}
+
+/* ===== Accounts screen: Editorial Ledger design ===== */
+#pdLayout[data-tab="acct"] { --ax-card: #fff; --ax-hover: #F8F8F6; --ax-track: #EFEFEB; --ax-ink: #141413; --ax-ink2: #585854; --ax-ink3: #8C8C85; --ax-rule: #E8E8E6; --ax-strong: #141413; --ax-debt: #B84A39; }
+:root[data-theme="dark"] #pdLayout[data-tab="acct"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F2F2EE; --ax-ink2: #A6A69F; --ax-ink3: #8a8a83; --ax-rule: #383b40; --ax-strong: #F2F2EE; --ax-debt: #E07A6B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pdLayout[data-tab="acct"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F2F2EE; --ax-ink2: #A6A69F; --ax-ink3: #8a8a83; --ax-rule: #383b40; --ax-strong: #F2F2EE; --ax-debt: #E07A6B; } }
+#pdLayout .acx-k { --k: var(--c); }
+:root[data-theme="dark"] #pdLayout .acx-k { --k: var(--cd); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pdLayout .acx-k { --k: var(--cd); } }
+#pdLayout :is(.acx-card, .acx-ccy) { color: var(--ax-ink); font-variant-numeric: tabular-nums; line-height: 1.5; }
+#pdLayout .acx-card { background: var(--ax-card); border-radius: 24px; box-shadow: 0 22px 55px -16px rgba(46,52,59,.065), 0 1px 0 rgba(0,0,0,.02); padding: 40px; margin-bottom: 28px; }
+#pdLayout .debt { color: var(--ax-debt) !important; }
+/* underline tabs */
+#pdLayout .acx-u { position: relative; padding: 5px 0; border: 0; background: none; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--ax-ink3); cursor: pointer; white-space: nowrap; transition: color .15s; }
+#pdLayout .acx-u:hover { color: var(--ax-ink); }
+#pdLayout .acx-u.on { color: var(--ax-ink); font-weight: 600; }
+#pdLayout .acx-u.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--ax-strong); }
+#pdLayout .acx-ccy { display: flex; justify-content: flex-start; gap: 18px; margin: -8px 0 24px; }
+/* masthead */
+#pdLayout .acx-mast { display: grid; grid-template-columns: 44fr 56fr; align-items: start; }
+#pdLayout .acx-ml { display: flex; flex-direction: column; justify-content: space-between; padding-right: 48px; }
+#pdLayout .acx-mr { padding-left: 48px; border-left: 1px solid var(--ax-rule); }
+#pdLayout .acx-eb { margin: 0 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .acx-hero { font: 300 42px/1.08 Outfit, Inter, system-ui, sans-serif; letter-spacing: -.03em; color: var(--ax-ink); }
+#pdLayout .acx-hs { margin: 8px 0 0; font-size: 12.5px; font-weight: 500; color: var(--ax-ink2); }
+#pdLayout .acx-eq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--ax-rule); }
+#pdLayout .acx-eq p { margin: 0 0 4px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .acx-eq b { font-size: 13px; font-weight: 500; } #pdLayout .acx-eq b.strong { font-weight: 600; }
+#pdLayout .acx-eq > div:last-child { text-align: right; }
+#pdLayout .acx-mix { margin-top: 36px; }
+#pdLayout .acx-mh { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .acx-comp { display: flex; width: 100%; height: 7px; gap: 2px; }
+#pdLayout .acx-seg { height: 100%; background: var(--k); cursor: pointer; transition: opacity .16s; }
+#pdLayout .acx-cl { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 10.5px; color: var(--ax-ink2); }
+#pdLayout .acx-cl span { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+#pdLayout .acx-cl i { width: 8px; height: 8px; background: var(--k); flex: none; }
+#pdLayout .acx-cl b { font-weight: 600; color: var(--ax-ink); } #pdLayout .acx-cl .debt b { color: var(--ax-debt); }
+#pdLayout .acx-dh { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--ax-rule); }
+#pdLayout .acx-dh > div { display: flex; gap: 24px; }
+#pdLayout .acx-dh > span { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .acx-dg { display: grid; grid-template-columns: 190px 1fr; gap: 32px; align-items: center; }
+#pdLayout .acx-ring { position: relative; width: 184px; height: 184px; }
+#pdLayout .acx-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+#pdLayout .acx-ring circle { fill: none; stroke-width: 12; }
+#pdLayout .acx-ring .trk { stroke: var(--ax-track); }
+#pdLayout .acx-sl { cursor: pointer; transition: opacity .16s, stroke-width .16s; } #pdLayout .acx-sl.on { stroke-width: 15; }
+#pdLayout .acx-ring > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px; text-align: center; pointer-events: none; }
+#pdLayout .acx-ring > div span { font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .acx-ring > div b { margin-top: 2px; font-size: 16px; font-weight: 600; line-height: 1.25; }
+#pdLayout .acx-ring > div small { margin-top: 2px; font-size: 10.5px; color: var(--ax-ink2); }
+#pdLayout .acx-rk { padding: 8px 4px; border-top: 1px solid var(--ax-rule); cursor: pointer; transition: background .14s; }
+#pdLayout .acx-rk:first-child { border-top: 0; }
+#pdLayout .acx-rk:hover, #pdLayout .acx-rk.hl { background: var(--ax-hover); }
+#pdLayout .acx-rk > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+#pdLayout .acx-rk span { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; font-weight: 500; }
+#pdLayout .acx-rk span i { width: 8px; height: 8px; flex: none; background: var(--k); }
+#pdLayout .acx-rk b { font-size: 11.5px; font-weight: 600; }
+#pdLayout .acx-tr { height: 3px; background: var(--ax-track); } #pdLayout .acx-tr i { display: block; height: 100%; background: var(--k); transition: width .35s cubic-bezier(.22,1,.36,1); }
+#pdLayout :is(.acx-seg, .acx-sl, .acx-bar).dim { opacity: .2; }
+/* section heads */
+#pdLayout .acx-sh, #pdLayout .acx-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--ax-rule); }
+#app #pdLayout :is(.acx-sh, .acx-lh) h2 { margin: 0; font-weight: 600 !important; font-size: 12px !important; line-height: 1.4 !important; font-family: inherit !important; font-weight: 600 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink); }
+#pdLayout :is(.acx-sh, .acx-lh) p { margin: 2px 0 0; font-size: 11px; color: var(--ax-ink3); }
+#pdLayout .acx-sh > span { white-space: nowrap; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ax-ink3); }
+/* waterfall: full span */
+#pdLayout .acx-wfs { width: 100%; overflow-x: auto; }
+#pdLayout .acx-wfs svg { display: block; width: 100%; height: auto; min-width: 760px; }
+#pdLayout .acx-wf line.g { stroke: var(--ax-rule); stroke-width: 1; } #pdLayout .acx-wf line.z { stroke: var(--ax-strong); stroke-width: 1.3; }
+#pdLayout .acx-wf text { font-family: inherit; }
+#pdLayout .acx-wf .ax { font-size: 12px; fill: var(--ax-ink3); }
+#pdLayout .acx-wf .vl { font-size: 12.5px; font-weight: 600; fill: var(--ax-ink); }
+#pdLayout .acx-wf .xl { font-size: 13px; font-weight: 500; fill: var(--ax-ink2); } #pdLayout .acx-wf .xl.tot { font-weight: 600; fill: var(--ax-ink); }
+#pdLayout .acx-wf .pl { font-size: 11px; fill: var(--ax-ink3); }
+#pdLayout .acx-wf text.debt { fill: var(--ax-debt); }
+#pdLayout .acx-bar { cursor: pointer; transition: opacity .15s; }
+/* ledger */
+#pdLayout .acx-lh { align-items: flex-end; gap: 24px; padding-bottom: 20px; margin-bottom: 0; }
+#pdLayout .acx-lh p { font-size: 11.5px; margin-top: 4px; } #pdLayout .acx-lh .acx-note { margin-top: 2px; }
+#pdLayout .acx-lf { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+#pdLayout .acx-own { display: flex; align-items: center; gap: 16px; }
+#pdLayout .acx-own > span { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .acx-q { position: relative; display: block; width: 224px; }
+#pdLayout .acx-q svg { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); color: var(--ax-ink3); pointer-events: none; }
+#pdLayout .acx-q input { width: 100%; box-sizing: border-box; padding: 4px 4px 4px 20px; border: 0; border-bottom: 1px solid var(--ax-rule); border-radius: 0; background: transparent; color: var(--ax-ink); font-family: inherit; font-size: 12px; outline: none; transition: border-color .2s; }
+#pdLayout .acx-q input:focus { border-bottom-color: var(--ax-strong); } #pdLayout .acx-q input::placeholder { color: var(--ax-ink3); }
+#pdLayout .acx-ex { display: flex; gap: 16px; }
+#pdLayout .acx-ex button, #pdLayout .acx-empty button { padding: 0; border: 0; background: none; font-family: inherit; font-size: 11px; font-weight: 500; color: var(--ax-ink); opacity: .65; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+#pdLayout .acx-ex button:hover { opacity: 1; }
+#pdLayout .acx-g { border-bottom: 1px solid var(--ax-rule); }
+#pdLayout .acx-gh { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border: 0; background: none; color: var(--ax-ink); font-family: inherit; text-align: left; cursor: pointer; transition: opacity .15s; }
+#pdLayout .acx-gh:hover { opacity: .8; }
+#pdLayout .acx-gh > span:first-child { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#pdLayout .acx-gh .chev { width: 12px; height: 12px; flex: none; color: var(--ax-ink3); transition: transform .18s; }
+#pdLayout .acx-g.shut .chev { transform: rotate(-90deg); }
+#pdLayout .acx-gh i { width: 8px; height: 8px; flex: none; background: var(--k); }
+#app #pdLayout .acx-gh h3 { margin: 0; font-weight: 600 !important; font-size: 13.5px !important; line-height: 1.3 !important; font-family: inherit !important; font-weight: 600 !important; letter-spacing: 0; color: var(--ax-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pdLayout .acx-gh small { font-size: 11px; color: var(--ax-ink3); }
+#pdLayout .acx-gh > span:last-child { flex: none; font-size: 13.5px; font-weight: 600; text-align: right; } #pdLayout .acx-gh > span:last-child small { margin-left: 8px; font-weight: 400; }
+#pdLayout .acx-gb { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .26s cubic-bezier(.22,1,.36,1); }
+#pdLayout .acx-g.shut .acx-gb { grid-template-rows: 0fr; } #pdLayout .acx-gb > div { overflow: hidden; }
+#pdLayout .acx-row { padding: 12px 4px 12px 24px; border-top: 1px solid var(--ax-rule); cursor: pointer; transition: background .12s; }
+#pdLayout .acx-row:hover { background: var(--ax-hover); }
+#pdLayout .acx-rw { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#pdLayout .acx-rn { flex: 1; min-width: 0; padding-right: 16px; }
+#pdLayout .acx-rn > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+#pdLayout .acx-rn b { font-size: 13px; font-weight: 500; }
+#pdLayout .acx-rn em { font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .acx-rn span { padding: 2px 6px; background: var(--ax-track); color: var(--ax-ink2); font-size: 10px; font-weight: 500; }
+#pdLayout .acx-rn p { margin: 2px 0 0; font-size: 11.5px; color: var(--ax-ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pdLayout .acx-rv { display: flex; align-items: center; gap: 20px; flex: none; }
+#pdLayout .acx-rb { width: 96px; height: 3px; background: var(--ax-track); } #pdLayout .acx-rb i { display: block; height: 100%; background: var(--k); }
+#pdLayout .acx-rv > div:last-child { min-width: 125px; text-align: right; } #pdLayout .acx-rv b { font-size: 13px; font-weight: 600; } #pdLayout .acx-rv small { display: block; font-size: 10.5px; color: var(--ax-ink3); }
+#pdLayout .acx-rd { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .2s; } #pdLayout .acx-row.open .acx-rd { grid-template-rows: 1fr; }
+#pdLayout .acx-rd > div { overflow: hidden; } #pdLayout .acx-rd p { margin: 0; padding: 8px 0 4px; font-size: 11.5px; color: var(--ax-ink3); }
+#pdLayout .acx-empty { padding: 56px 0; text-align: center; border-bottom: 1px solid var(--ax-rule); } #pdLayout .acx-empty p { margin: 0 0 12px; font-size: 13px; font-weight: 500; }
+#pdLayout .acx-foot { display: flex; justify-content: space-between; gap: 8px; margin: 40px 0 0; padding-top: 20px; border-top: 1px solid var(--ax-rule); font-size: 11px; letter-spacing: .02em; color: var(--ax-ink3); }
+@media (max-width: 1100px) and (min-width: 861px) { #pdLayout .acx-mast { grid-template-columns: 1fr; gap: 40px; } #pdLayout .acx-ml { padding-right: 0; } #pdLayout .acx-mr { padding-left: 0; border-left: 0; } }
+@media (max-width: 860px) {
+  #pdLayout .acx-card { padding: 22px 18px; border-radius: 18px; margin-bottom: 18px; }
+  #pdLayout .acx-ccy { margin: 0 0 14px; justify-content: flex-start; }
+  #pdLayout .acx-mast { grid-template-columns: 1fr; gap: 40px; } #pdLayout .acx-ml { padding-right: 0; } #pdLayout .acx-mr { padding-left: 0; border-left: 0; }
+  #pdLayout .acx-hero { font-size: 32px; }
+  #pdLayout .acx-eq b { font-size: 12px; }
+  #pdLayout .acx-mh span:last-child, #pdLayout .acx-dh > span { display: none; }
+  #pdLayout .acx-dg { grid-template-columns: 1fr; } #pdLayout .acx-ring { margin: 0 auto; }
+  #pdLayout .acx-lh { flex-direction: column; align-items: stretch; }
+  #pdLayout .acx-own { flex-wrap: wrap; gap: 12px; } #pdLayout .acx-q { width: 100%; }
+  #pdLayout .acx-row { padding-left: 8px; }
+  #pdLayout .acx-rw { flex-direction: column; align-items: stretch; }
+  #pdLayout .acx-rb { display: none; } #pdLayout .acx-rv > div:last-child { text-align: left; min-width: 0; }
+  #pdLayout .acx-foot { flex-direction: column; }
+}
+
 </style>
 </head>
 <body>
@@ -1750,7 +2044,7 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
 
   <!-- Files tab (owner only): every document in EEE except the photo folders -->
   <div id="budgetLayout" hidden>
-    <div class="b-head"><h2>Expenses</h2><p class="b-sub" id="bSub"></p></div>
+    <div class="b-head"><div><p class="b-sub ex-hb" id="bSub"></p><h2>Expenses</h2></div><div class="b-months" id="bMonths" role="group" aria-label="Month"></div></div>
     <div class="b-state" id="bState" hidden></div>
     <div id="bBody"></div>
   </div>
@@ -4062,84 +4356,180 @@ function budgetCharts(d, months, rowsC) {
       <div class="nw-legend">${legend}<span><i class="ln dash"></i>Monthly avg</span></div>
       <div class="nw-yn">Tap a month to open it. ${withOne ? 'One-offs are included.' : 'One-offs (such as the car) are left out; the monthly avg line is for all spending.'}</div></div>` : ''}` };
 }
+// Expenses screen, Editorial Split layout: dark summary panel + category composition, three cards
+// (pacing, monthly pillars, sources & commitments), then the ledger. Amounts in MYR.
+const EX_FIX_COL = ['var(--ex-slate)', 'var(--ex-slate2)', '#8A96A3', '#A7B0BA', '#C2C9D1', '#D3D9DF'];
+const EX_LIV_COL = ['#F08A5D', '#F4A988', '#B5BEC7', '#CBD2D9', '#DCE1E7', '#E6EAEE'];
+function exFixedSet(d) {
+  // Fixed commitments: the Commitments sheet's categories, plus the fixed lines of the salary allocation (rent, car loan, allowance, tuition)
+  const s = new Set();
+  const head = d.commitments.find(r => r.includes('Category'));
+  if (head) { const ci = head.indexOf('Category'); for (const r of d.commitments) if (r !== head && typeof r[ci] === 'string' && r[ci].trim()) s.add(r[ci].trim()); }
+  const labels = d.salary.map(r => r.label.trim().toLowerCase());
+  for (const c of d.cats) if (labels.includes(c.name.toLowerCase())) s.add(c.name);
+  if (labels.some(l => /tuition/.test(l))) d.cats.forEach(c => { if (/^education$/i.test(c.name)) s.add(c.name); });
+  return s;
+}
+function exDrawers(d) {
+  const out = [];
+  if (d.salary.length) out.push({ id: 'salary', title: 'Salary Allocation (Estimate)', items: d.salary.map(r => [r.label, (r.myr < 0 ? '−RM ' : 'RM ') + money(Math.abs(r.myr))]) });
+  const ch = d.commitments.find(r => r.includes('Item') && r.includes('Category'));
+  if (ch) {
+    const ii = ch.indexOf('Item'), mi = ch.findIndex(h => /MYR a month/i.test(String(h || '')));
+    const items = d.commitments.slice(d.commitments.indexOf(ch) + 1).filter(r => typeof r[ii] === 'string' && typeof r[mi] === 'number').map(r => [r[ii], 'RM ' + money(r[mi])]);
+    if (items.length) out.push({ id: 'commit', title: 'Monthly Commitments', items });
+  }
+  const uh = d.uow.find(r => r.includes('Semester') && r.includes('Total'));
+  if (uh) {
+    const yi = uh.indexOf('Year'), si = uh.indexOf('Semester'), ti = uh.indexOf('Total'), st = uh.indexOf('Status'), items = [];
+    for (const r of d.uow) {
+      if (typeof r[yi] === 'number' && typeof r[ti] === 'number') items.push([`Year ${r[yi]}, semester ${r[si]}`, 'RM ' + money(r[ti]) + (r[st] ? ' · ' + r[st] : '')]);
+      else if (typeof r[0] === 'string' && /^(Total|Monthly reserve)/.test(r[0])) { const v = r.slice(1).filter(x => typeof x === 'number').pop(); if (v != null) items.push([r[0], 'RM ' + money(v)]); }
+    }
+    if (items.length) out.push({ id: 'uow', title: 'UOW Fees', items });
+  }
+  return out;
+}
 function renderBudget() {
   const d = B.data; if (!d) return;
   const months = [...new Set(d.tx.filter(t => t.type !== 'Excluded' && t.ym).map(t => t.ym))].sort();
   if (!months.includes(B.month)) B.month = months[months.length - 1] || '';
   if (TAB === 'budget') writeBudgetHash();
-  const saved = B.saved ? ' · Last updated ' + new Date(B.saved).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  $('#bSub').textContent = 'MYR' + saved;
+  const mon = ymLabel(B.month), monName = mon.split(' ')[0];
+  const saved = B.saved ? ' · Updated ' + new Date(B.saved).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  $('#bSub').innerHTML = `<i></i><span>Money · MYR${saved}</span>`;
+  $('#bMonths').innerHTML = months.map(m => `<button data-bm="${m}" class="${m === B.month ? 'on' : ''}">${ymLabel(m)}</button>`).join('');
   const inMonth = d.tx.filter(t => t.ym === B.month), spent = inMonth.filter(t => t.type !== 'Excluded');
   const reg = spent.filter(t => t.type !== 'One-off'), one = spent.filter(t => t.type === 'One-off');
   const total = t => t.reduce((a, x) => a + x.myr, 0);
   const actualT = total(spent), regT = total(reg), oneT = total(one);
   const left = d.salary.find(r => /^Left over/i.test(r.label));
-  const actualBy = sumBy(spent, t => t.cat), oneBy = sumBy(one, t => t.cat);
-  const rowsC = d.cats.map(c => ({ ...c, actual: actualBy.get(c.name) || 0, one: oneBy.get(c.name) || 0 })).filter(c => c.actual || c.one || c.avg);
-  const scale = Math.max(1, ...rowsC.map(c => Math.max(c.actual, c.avg)));
-  const vs = (a, b) => { const x = a - b; return Math.abs(x) < 0.5 ? '<span class="b-under">on average</span>' : x > 0 ? `<span class="b-over">▲ ${money(x)} over</span>` : `<span class="b-under">▼ ${money(-x)} under</span>`; };
-  const small = (title, m) => `<div class="b-card"><h3>${esc(title)}</h3><table class="b-t"><tbody>${[...m].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, v]) => `<tr><td>${esc(k || 'Not set')}</td><td class="r">${money(v)}</td></tr>`).join('') || '<tr><td>None</td></tr>'}</tbody></table></div>`;
-  const pct = n => (n == null ? '' : Math.round(n * 100) + '%');
-  const salaryBold = /^(Gross pay|Net pay|Total deductions|Total to allocate|Left over|Yearly)/i;
-  const rawTable = all => {
-    const heads = all.find(r => r.includes('Notes')), noteCol = heads ? heads.indexOf('Notes') : -1;
-    const rows = all.filter(r => r.filter(v => v != null).length > 1).map(r => r.filter((v, i) => i !== noteCol));   // no title or note lines
-    const w = Math.max(...rows.map(r => r.length)); return `<div class="b-scroll"><table class="b-t"><tbody>${rows.map(r => {
-    const vals = r.filter(v => v != null);
-    const isHead = vals.length >= 3 && vals.every(v => typeof v === 'string');
-    return '<tr>' + Array.from({ length: w }, (_, i) => { const v = r[i]; return isHead ? `<th>${esc(v == null ? '' : String(v))}</th>` : typeof v === 'number' ? `<td class="r">${money(v, Number.isInteger(v) ? 0 : 2)}</td>` : `<td>${esc(v == null ? '' : String(v))}</td>`; }).join('') + '</tr>'; }).join('')}</tbody></table></div>`; };
-  const opt = (name, label, list) => `<select data-bf="${name}" aria-label="${label}"><option value="">${label}: all</option>${list.map(v => `<option value="${esc(v)}"${B[name] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
-  const uniq = k => [...new Set(d.tx.map(t => t[k]).filter(Boolean))].sort();
-  const ch = budgetCharts(d, months, rowsC);
-  const over = actualT - d.avgTotal, dayF = (() => { const now = new Date(), ym = now.toISOString().slice(0, 7); if (ym !== B.month) return 1; const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(); return now.getDate() / dim; })();
-  const pill = (cls, t) => `<span class="h-pill ${cls}">${t}</span>`;
-  const avgRow = c => {
-    const x = c.actual - c.avg, st = Math.abs(x) < 0.5 ? pill('', 'On average') : x > 0 ? pill('warn', '▲ ' + money(x) + ' over') : pill('', '▼ ' + money(-x) + ' under');
-    return `<button class="bx-row${B.cat === c.name ? ' on' : ''}" data-bcat="${esc(c.name)}" title="${esc(c.name)}: actual ${money(c.actual, 2)}${c.one ? ', of which one-off ' + money(c.one, 2) : ''}, monthly avg ${money(c.avg, 2)}">
-      <span class="bx-n"><b>${esc(c.name)}</b><small>${money(c.actual)} of ${money(c.avg)} avg${c.one ? ' · ' + money(c.one) + ' one-off' : ''}</small></span>
-      <span class="bx-bar"><i class="${x > 0.5 ? 'over' : ''}" style="width:${(c.actual / scale * 100).toFixed(1)}%"></i>${c.avg ? `<b style="left:${(c.avg / scale * 100).toFixed(1)}%"></b>` : ''}</span>
-      <span class="bx-st">${st}</span></button>`;
-  };
-  const spentRows = rowsC.filter(c => c.actual || c.one || c.name === B.cat), idle = rowsC.filter(c => !spentRows.includes(c));
-  const avgRows = spentRows.map(avgRow).join('') + (idle.length ? `<details class="bx-idle"><summary><b>${idle.length} more with nothing spent yet</b><small>${esc(idle.map(c => c.name).join(', '))}</small></summary>${idle.map(avgRow).join('')}</details>` : '');
+  const actualBy = sumBy(spent, t => t.cat);
+  const fixed = exFixedSet(d);
+  const rowsC = d.cats.map(c => ({ ...c, actual: actualBy.get(c.name) || 0, fixed: fixed.has(c.name) })).filter(c => c.actual || c.avg);
+  const over = actualT - d.avgTotal;
+  const dayF = (() => { const now = new Date(), ym = now.toISOString().slice(0, 7); if (ym !== B.month) return 1; return now.getDate() / new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(); })();
+  const pctSpent = Math.round(actualT / (d.avgTotal || 1) * 100);
+  // categories with spending this month, coloured within their group by size
+  const spentC = rowsC.filter(c => c.actual > 0).sort((a, b) => b.actual - a.actual);
+  const fixC = spentC.filter(c => c.fixed), livC = spentC.filter(c => !c.fixed);
+  fixC.forEach((c, i) => c.col = EX_FIX_COL[Math.min(i, EX_FIX_COL.length - 1)]);
+  livC.forEach((c, i) => c.col = EX_LIV_COL[Math.min(i, EX_LIV_COL.length - 1)]);
+  const ribbon = [...fixC, ...livC];
+  const share = c => (actualT ? c.actual / actualT * 100 : 0);
+  const grpShare = list => (actualT ? list.reduce((a, c) => a + c.actual, 0) / actualT * 100 : 0);
+  const idle = rowsC.filter(c => !c.actual);
+  const catItem = c => `<button class="ex-ci${B.cat === c.name ? ' on' : ''}" data-bcat="${esc(c.name)}"><span><i style="background:${c.col}"></i>${esc(c.name)}</span><span><b>RM ${money(c.actual)}</b><small>${share(c).toFixed(1)}%</small></span></button>`;
+  const grpCol = (title, list) => list.length ? `<div><div class="ex-gh">${title} · ${grpShare(list).toFixed(1)}%</div>${list.map(catItem).join('')}</div>` : '';
+  // pacing against a usual month
+  const pace = spentC.map(c => {
+    const p = c.avg ? Math.min(100, c.actual / c.avg * 100) : 100;
+    return `<button class="ex-pace" data-bcat="${esc(c.name)}"><span class="ex-pt"><span>${esc(c.name)}</span><span><b>RM ${money(c.actual)}</b> / ${money(c.avg)}</span></span>
+      <span class="ex-track"><i style="width:${p.toFixed(1)}%;background:${p >= 95 ? 'var(--ex-slate)' : 'var(--ex-coral)'}"></i><s></s></span></button>`;
+  }).join('');
+  const idleNames = idle.filter(c => c.avg).map(c => c.name);
+  const idleNote = idleNames.length ? `${esc(idleNames.slice(0, 4).join(', '))}${idleNames.length > 4 ? ` &amp; ${idleNames.length - 4} more` : ''} at <b>RM 0</b>` : '';
+  // monthly pillars: fixed commitments (slate) under everyday & other (coral)
+  const withOne = B.trend === 'all', counts = t => t.type !== 'Excluded' && (withOne || t.type !== 'One-off');
+  const hist = months.slice(-6).map(ym => { const l = d.tx.filter(t => t.ym === ym && counts(t)); const f = l.filter(t => fixed.has(t.cat)).reduce((a, t) => a + t.myr, 0), tot = l.reduce((a, t) => a + t.myr, 0); return { ym, tot, f: Math.max(0, f), v: Math.max(0, tot - f) }; });
+  const maxV = Math.max(1, d.avgTotal, ...hist.map(h => h.f + h.v)) * 1.08, PH = 165;
+  const pillars = hist.map(h => {
+    const tH = Math.max(10, (h.f + h.v) / maxV * PH), fH = (h.f + h.v) ? h.f / (h.f + h.v) * tH : 0, cur = h.ym === B.month;
+    return `<button class="ex-pil${cur ? ' cur' : ''}" data-bm="${h.ym}" title="${ymLabel(h.ym)}: RM ${money(h.tot)} (fixed RM ${money(h.f)}, everyday & other RM ${money(h.v)})">
+      <span class="ex-pv">${(h.tot / 1000).toFixed(1)}k</span><span class="ex-pb" style="height:${tH.toFixed(1)}px"><i style="height:${(tH - fH).toFixed(1)}px;background:var(--ex-coral)"></i><i style="height:${fH.toFixed(1)}px;background:var(--ex-slate)"></i></span><span class="ex-pl">${ymShort(h.ym)}</span></button>`;
+  }).join('');
+  const avgLine = d.avgTotal ? `<div class="ex-avg" style="bottom:${(28 + d.avgTotal / maxV * PH).toFixed(1)}px"><span>Avg RM ${money(d.avgTotal)}</span></div>` : '';
+  // sources, non-expenses, drawers
+  const src = [...sumBy(spent, t => t.source)].filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const srcHtml = src.map(([k, v]) => { const s = actualT ? v / actualT * 100 : 0; return `<div class="ex-src"><div><span>${esc(k || 'Not set')}</span><span>RM ${money(v)} <em>(${s.toFixed(1)}%)</em></span></div><span class="ex-sb"><i style="width:${Math.max(0, Math.min(100, s)).toFixed(1)}%"></i></span></div>`; }).join('');
+  const nonEx = [...sumBy(inMonth.filter(t => t.type === 'Excluded'), t => t.cat)].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const drawers = exDrawers(d);
+  B.open = B.open || '';
+  const drawerHtml = drawers.map(dr => `<div class="ex-dr${B.open === dr.id ? ' open' : ''}"><button data-bdr="${dr.id}"><span>${esc(dr.title)}</span><b>${B.open === dr.id ? '−' : '+'}</b></button>
+    ${B.open === dr.id ? `<div class="ex-dri">${dr.items.map(([k, v]) => `<div><span>${esc(String(k).trim())}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}</div>`).join('');
+  const short = left && left.myr < 0;
   $('#bBody').innerHTML = `
     ${d.check && d.check !== 'OK' ? `<div class="b-state">The workbook's own check says: ${esc(d.check)}</div>` : ''}
-    <div class="b-months bx-months" role="group" aria-label="Month">${months.map(m => `<button data-bm="${m}" class="${m === B.month ? 'on' : ''}">${ymLabel(m)}</button>`).join('')}</div>
-    <div class="b-kpis bx-kpis">
-      <div class="b-kpi"><div class="l">Spent in ${ymLabel(B.month)}</div><div class="v">RM ${money(actualT)}</div><div class="n">${pill(over > 0.5 ? 'warn' : 'good', over > 0.5 ? 'Above average' : 'Within average')} PHP ${money(spent.reduce((a, x) => a + x.php, 0))}</div></div>
-      <div class="b-kpi"><div class="l">Usual month</div><div class="v">RM ${money(d.avgTotal)}</div><div class="n">${Math.round(actualT / (d.avgTotal || 1) * 100)}% spent${dayF < 1 ? `, ${Math.round(dayF * 100)}% of the month gone` : ''}</div></div>
-      <div class="b-kpi"><div class="l">One-offs, included</div><div class="v">RM ${money(oneT)}</div><div class="n">Without them: RM ${money(regT)}</div></div>
-      ${left ? `<div class="b-kpi"><div class="l">${left.myr < 0 ? 'Monthly shortfall' : 'Monthly left over'} (estimate)</div><div class="v">RM ${money(Math.abs(left.myr))}</div><div class="n">${pill(left.myr < 0 ? 'bad' : 'good', left.myr < 0 ? 'Short each month' : 'Left over')}</div></div>` : ''}
-    </div>
-    <div class="bx-2">
-      ${ch.donut}
-      <div class="b-card"><div class="bx-h"><h3>Against a usual month</h3>${B.cat ? `<button class="h-link" data-bcat="${esc(B.cat)}">Show all ✕</button>` : ''}</div>
-        <p class="note">Bar: spent so far. Line: monthly average. Tap a category to list its transactions.</p>
-        <div class="bx-list">${avgRows}</div>
-        <div class="bx-tot"><b>Total</b><span>RM ${money(actualT)} of RM ${money(d.avgTotal)}</span></div>
+    <div class="ex-split">
+      <div class="ex-dark">
+        <div>
+          <div class="ex-dh"><span class="ex-eb">${esc(mon)} Outflow</span><span class="ex-tag ${over > 0.5 ? 'warn' : 'good'}">${over > 0.5 ? 'Above average' : 'Within average'}</span></div>
+          <div class="ex-big">RM ${money(actualT)}</div>
+          <div class="ex-php">PHP ${money(spent.reduce((a, x) => a + x.php, 0))} equivalent</div>
+          <div class="ex-bench">
+            <div class="ex-bt"><span>Usual month benchmark</span><b>RM ${money(d.avgTotal)}</b></div>
+            <div class="ex-bar"><i style="width:${Math.min(100, pctSpent)}%"></i>${dayF < 1 ? `<s style="left:${Math.round(dayF * 100)}%"></s>` : ''}</div>
+            <div class="ex-bf"><span>${pctSpent}% utilized</span>${dayF < 1 ? `<span>${Math.round(dayF * 100)}% of month elapsed</span>` : ''}</div>
+          </div>
+        </div>
+        <div class="ex-foot">
+          <div class="ex-ms">
+            <div><small>One-Offs</small><b>RM ${money(oneT)}</b></div>
+            ${left ? `<span></span><div><small>${short ? 'Est. Shortfall' : 'Est. Left Over'}</small><b class="${short ? 'cor' : ''}">RM ${money(Math.abs(left.myr))}</b></div>` : ''}
+          </div>
+          <button class="ex-cta" data-bledger>View Ledger <span>↓</span></button>
+        </div>
+      </div>
+      <div class="ex-comp">
+        <div>
+          <div class="ex-ch"><span class="ex-eb">Proportional Spend Composition</span>${B.cat ? `<button class="ex-reset" data-bcat="${esc(B.cat)}">Reset filter (${esc(B.cat)}) ×</button>` : `<span class="ex-hint">Select any segment to filter</span>`}</div>
+          <h2>Where ${esc(monName)} went</h2>
+          <div class="ex-ribbon">${ribbon.map(c => `<span class="ex-seg" data-bcat="${esc(c.name)}" style="width:${Math.max(share(c), 1.2).toFixed(2)}%;background:${c.col};opacity:${B.cat && B.cat !== c.name ? .25 : 1}" title="${esc(c.name)}: RM ${money(c.actual)} (${share(c).toFixed(1)}%)"></span>`).join('')}</div>
+          <div class="ex-cols">${grpCol('Fixed Commitments', fixC)}${grpCol('Everyday Living', livC)}</div>
+        </div>
+        <div class="ex-cf"><span>${idle.length ? `${idle.length} additional categor${idle.length === 1 ? 'y' : 'ies'} at RM 0 so far` : ''}</span><b>100% · RM ${money(actualT)}</b></div>
       </div>
     </div>
-    <div class="b-card" id="bTxCard">
-      <div class="bx-h"><h3>Transactions</h3><span class="sum" id="bTxSum"></span></div>
-      <div class="b-filters">${opt('cat', 'Category', uniq('cat'))}${d.tx.some(t => t.person) ? opt('person', 'Person', uniq('person')) : ''}${opt('source', 'Source', uniq('source'))}${opt('type', 'Type', uniq('type').filter(t => t !== 'Excluded'))}</div>
-      <div class="b-scroll"><table class="b-t"><thead><tr><th>Date</th><th>Merchant</th><th>Category</th>${d.tx.some(t => t.person) ? '<th class="b-hide-m">Person</th>' : ''}<th class="b-hide-m">Source</th><th class="b-hide-m">Type</th><th class="r">MYR</th></tr></thead><tbody id="bTx"></tbody></table></div>
+    <div class="ex-row3">
+      <div class="ex-card">
+        <div>
+          <div class="ex-kh"><span class="ex-eb">Benchmark Pacing</span><span class="ex-dot">→</span></div>
+          <h3>Against a Usual Month</h3>
+          <div class="ex-paces">${pace}</div>
+        </div>
+        ${idleNote ? `<div class="ex-kf">${idleNote}</div>` : ''}
+      </div>
+      ${hist.length > 1 ? `<div class="ex-card">
+        <div>
+          <div class="ex-kh"><span class="ex-eb">${hist.length}-Month Horizon</span><span class="ex-tog"><button data-btrend="reg" class="${withOne ? '' : 'on'}">Regular</button><button data-btrend="all" class="${withOne ? 'on' : ''}">One-Offs</button></span></div>
+          <h3>Spending by Month</h3>
+          <div class="ex-pils">${avgLine}${pillars}</div>
+        </div>
+        <div class="ex-leg"><span><i style="background:var(--ex-slate)"></i>Fixed Commitments</span><span><i style="background:var(--ex-coral)"></i>Everyday &amp; Other</span></div>
+      </div>` : ''}
+      <div class="ex-card ex-slate">
+        <div>
+          <div class="ex-kh"><span class="ex-eb">Cashflow &amp; Accounts</span><span class="ex-dot cor">MYR</span></div>
+          <h3>Sources &amp; Commitments</h3>
+          ${srcHtml ? `<div class="ex-sec"><div class="ex-sl">By Payment Source</div>${srcHtml}</div>` : ''}
+          ${nonEx.length ? `<div class="ex-sec"><div class="ex-sl">Not Counted as Expense</div>${nonEx.map(([k, v]) => `<div class="ex-kv"><span>${esc(k)}</span><b>${v < 0 ? '−RM ' : 'RM '}${money(Math.abs(v))}</b></div>`).join('')}</div>` : ''}
+        </div>
+        ${drawerHtml ? `<div class="ex-drs">${drawerHtml}</div>` : ''}
+      </div>
     </div>
-    ${ch.trend}
-    <div class="b-3">${small('By source', sumBy(spent, t => t.source))}${small('Not counted as expense', sumBy(inMonth.filter(t => t.type === 'Excluded'), t => t.cat))}</div>
-    ${d.salary.length ? `<details class="b-card"><summary>Salary allocation (estimate)</summary>
-      <div class="b-scroll"><table class="b-t"><thead><tr><th>Item</th><th class="r">MYR a month</th><th class="r b-hide-m">PHP a month</th><th class="r b-hide-m">Rate or share</th></tr></thead>
-      <tbody>${d.salary.map(r => `<tr class="${salaryBold.test(r.label) ? 'tot' : ''}"><td>${esc(r.label)}</td><td class="r">${money(r.myr)}</td><td class="r b-hide-m">${money(r.php)}</td><td class="r b-hide-m">${pct(r.rate)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
-    ${d.commitments.length ? `<details class="b-card"><summary>Monthly commitments</summary>${rawTable(d.commitments)}</details>` : ''}
-    ${d.uow.length ? `<details class="b-card"><summary>UOW fees</summary>${rawTable(d.uow)}</details>` : ''}`;
-  const mOn = $('.bx-months button.on'); if (mOn) mOn.parentElement.scrollLeft = mOn.offsetLeft - mOn.parentElement.offsetLeft - 12;   // phone: the chosen month in view
+    <div class="ex-card ex-ledger" id="bTxCard">
+      <div class="ex-lh">
+        <div><span class="ex-eb cor">${esc(mon)} Journal</span><h2>Transactions</h2></div>
+        <div class="ex-ls"><label class="ex-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/></svg><input id="bTxQ" type="search" placeholder="Search merchant or category..." value="${esc(B.q)}"></label><span class="sum" id="bTxSum"></span></div>
+      </div>
+      <div class="ex-pills" id="bPills"></div>
+      <div id="bTx"></div>
+    </div>`;
+  const mOn = $('#bMonths button.on'); if (mOn) mOn.parentElement.scrollLeft = mOn.offsetLeft - mOn.parentElement.offsetLeft - 12;   // phone: the chosen month in view
   renderBudgetTx();
 }
 
 function renderBudgetTx() {
   const d = B.data, body = $('#bTx'); if (!d || !body) return;
   const q = B.q.toLowerCase();
-  const list = d.tx.filter(t => t.ym === B.month && t.type !== 'Excluded' && (!B.cat || t.cat === B.cat) && (!B.person || t.person === B.person)
-    && (!B.source || t.source === B.source) && (!B.type || t.type === B.type)
+  const inMonth = d.tx.filter(t => t.ym === B.month && t.type !== 'Excluded');
+  // filter pills: people, sources, types found this month
+  const uq = k => [...new Set(inMonth.map(t => t[k]).filter(Boolean))].sort();
+  const pills = [['', 'All'], ...uq('person').map(v => ['person:' + v, v]), ...uq('source').map(v => ['source:' + v, v]), ...uq('type').map(v => ['type:' + v, v])];
+  if (!pills.some(p => p[0] === B.pill)) B.pill = '';
+  $('#bPills').innerHTML = (B.cat ? `<button class="cat" data-bcat="${esc(B.cat)}">${esc(B.cat)} ×</button>` : '') + pills.map(([k, l]) => `<button data-bpill="${esc(k)}" class="${(B.pill || '') === k ? 'on' : ''}">${esc(l)}</button>`).join('');
+  const [pk, pv] = (B.pill || '').split(/:(.*)/);
+  const list = inMonth.filter(t => (!B.cat || t.cat === B.cat) && (!pk || t[pk] === pv)
     && (!q || [t.merchant, t.desc, t.cat, t.person, t.source].join(' ').toLowerCase().includes(q)));
   // Fees paid together to UOW show as one row; the workbook keeps them line by line
   const rows = [], paid = new Map();
@@ -4150,27 +4540,38 @@ function renderBudgetTx() {
     g.fees++; g.myr += t.myr; g.merchant = `UOW (${g.fees} fees)`;
     if (g.type !== t.type) g.type = 'Mixed';
   }
-  const hasP = d.tx.some(t => t.person);
-  body.innerHTML = rows.map(t => `<tr><td style="white-space:nowrap">${serialDate(t.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}</td>
-    <td>${esc(t.merchant)}</td>
-    <td>${esc(t.cat)}</td>${hasP ? `<td class="b-hide-m">${esc(t.person)}</td>` : ''}<td class="b-hide-m">${esc(t.source)}</td><td class="b-hide-m">${esc(t.type)}</td><td class="r">${money(t.myr, 2)}</td></tr>`).join('')
-    || `<tr><td colspan="${hasP ? 7 : 6}">No transactions match.</td></tr>`;
-  $('#bTxSum').textContent = `${fmtN(rows.length)} item${rows.length === 1 ? '' : 's'} · MYR ${money(list.reduce((a, t) => a + t.myr, 0), 2)}`;
+  const dt = t => serialDate(t.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const tag = t => `<span class="ex-type${t.type === 'Recurring' ? ' rec' : ''}">${esc(t.type)}</span>`;
+  body.innerHTML = rows.map(t => `<div class="ex-tx">
+      <span class="ex-td">${dt(t)}</span>
+      <span class="ex-tm">${esc(t.merchant)}<small>${dt(t)} · <em>${esc(t.cat)}</em> · ${esc(t.source)}</small></span>
+      <span class="ex-tc"><i></i>${esc(t.cat)}</span>
+      <span class="ex-tp">${esc([t.person, t.source].filter(Boolean).join(' · '))}</span>
+      <span class="ex-ta">${tag(t)}<b>${money(t.myr, 2)}</b></span>
+    </div>`).join('') || '<div class="ex-none">No matching transactions for this filter.</div>';
+  const qi = $('#bTxQ'); if (qi && document.activeElement !== qi) qi.value = B.q;
+  $('#bTxSum').innerHTML = `${fmtN(rows.length)} entr${rows.length === 1 ? 'y' : 'ies'} · <b>MYR ${money(list.reduce((a, t) => a + t.myr, 0), 2)}</b>`;
 }
 
 function bindBudgetUI() {
-  $('#bBody').addEventListener('click', e => {
+  $('#budgetLayout').addEventListener('click', e => {
+    const keep = fn => { const y = scrollY; fn(); scrollTo(0, y); };
     const tb = e.target.closest('[data-btrend]');
-    if (tb) { B.trend = tb.dataset.btrend; const y = scrollY; renderBudget(); return scrollTo(0, y); }
+    if (tb) return keep(() => { B.trend = tb.dataset.btrend; renderBudget(); });
+    const dr = e.target.closest('[data-bdr]');
+    if (dr) return keep(() => { B.open = B.open === dr.dataset.bdr ? '' : dr.dataset.bdr; renderBudget(); });
+    const pl = e.target.closest('[data-bpill]');
+    if (pl) { B.pill = pl.dataset.bpill; return renderBudgetTx(); }
+    if (e.target.closest('[data-bledger]')) return $('#bTxCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     const m = e.target.closest('[data-bm]');
     if (m) { B.month = m.dataset.bm; return renderBudget(); }
     const c = e.target.closest('[data-bcat]');
-    if (c) { B.cat = B.cat === c.dataset.bcat ? '' : c.dataset.bcat; const y = scrollY; renderBudget(); scrollTo(0, y); }
+    if (c) keep(() => { B.cat = B.cat === c.dataset.bcat ? '' : c.dataset.bcat; renderBudget(); });
   });
-  $('#bBody').addEventListener('change', e => {
-    const k = e.target.dataset.bf; if (!k) return;
-    B[k] = e.target.value;
-    if (k === 'cat') { const y = scrollY; renderBudget(); scrollTo(0, y); } else renderBudgetTx();
+  $('#bBody').addEventListener('input', e => {
+    if (e.target.id !== 'bTxQ') return;
+    B.q = e.target.value.trim(); const top = $('#q'); if (top) top.value = B.q;
+    renderBudgetTx();
   });
 }
 
@@ -5075,7 +5476,26 @@ function acRanked(title, note, rows, keyOf, assets, top = 6) {
     return `<div data-tip="${esc(k)}: ${php(v)}, ${pc}% of assets"><div class="t"><span>${esc(k)}</span><b>${php(v)} <small style="color:var(--muted);font-weight:400">${pc}%</small></b></div><div class="b"><i style="width:${v / max * 100}%"></i></div></div>`;
   }).join('')}</div></div>`;
 }
-// Owner only: money in and out each month from the exp sheet, as paired columns, then the chosen month split by source / item
+// Accounts screen, Editorial Ledger design: masthead (net total, gross − debt, class mix, allocation ring),
+// a full-width Asset Class vs. Debt chart, then the account directory grouped by asset class.
+const ACX_COL = {
+  Equities: ['#1C1F24', '#E5E7EB'], 'Fixed Income': ['#4E5D6C', '#94A3B8'], 'Real Assets': ['#B5A895', '#A89B87'], Cash: ['#5E7C74', '#769E93'],
+  Insurance: ['#9CA3AF', '#6B7280'], 'Digital Assets': ['#D1D5DB', '#4B5563'], 'Business Interests': ['#D1D5DB', '#4B5563'], Debt: ['#B84A39', '#E07A6B'],
+  'Capital Growth': ['#1C1F24', '#E5E7EB'], 'Income Generation': ['#4E5D6C', '#94A3B8'], 'Emergency Fund': ['#5E7C74', '#769E93'], 'Retirement Fund': ['#78716C', '#A8A29E'],
+  'Lifestyle and Utility': ['#B5A895', '#A89B87'], 'Philanthropy Fund': ['#C8A98E', '#D6B89C'], 'Net Total': ['#141413', '#F2F2EE'] };
+const ACX_GRP = { Cash: 'Cash & Liquidity', Equities: 'Equities & ETFs', 'Fixed Income': 'Fixed Income & Retirement', 'Real Assets': 'Real Assets & Property Equity', Insurance: 'Insurance & Protection', Debt: 'Debt & Liabilities' };
+const ACX_SHORT = { 'Fixed Income': 'Fixed Inc.', 'Digital Assets': 'Digital', 'Business Interests': 'Business' };
+const acxC = k => { const c = ACX_COL[k] || ['#9CA3AF', '#6B7280']; return `--c:${c[0]};--cd:${c[1]}`; };
+const acxId = k => String(k).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+let ACX = null;
+function acxFmt(v, ccy, dp = 2) {   // ₱1,234.56 · (₱1,234.56) for negatives, as in the design
+  const s = ccy === 'USD' ? '$' : '₱', a = money(Math.abs(v), dp);
+  return Math.abs(v) < 0.005 ? s + '0.00' : v < 0 ? `(${s}${a})` : s + a;
+}
+function acxCompact(v, ccy) {
+  const s = ccy === 'USD' ? '$' : '₱', a = Math.abs(v), sg = v < 0 ? '-' : '';
+  return a >= 1e6 ? `${sg}${s}${(a / 1e6).toFixed(2)}M` : a >= 1e3 ? `${sg}${s}${(a / 1e3).toFixed(1)}K` : `${sg}${s}${a.toFixed(0)}`;
+}
 function renderAcct() {
   const mine = CFG.personalFile.accountsOwner, every = P.data.acct || [];
   const owners = OWNER ? [...new Set(every.map(r => r['Account Owner']))].sort((a, b) => (a === mine ? -1 : b === mine ? 1 : a.localeCompare(b))) : [];
@@ -5083,61 +5503,169 @@ function renderAcct() {
   const all = every.filter(r => OWNER ? !P.acOwner || r['Account Owner'] === P.acOwner : r['Account Owner'] === mine);   // family: never anyone else's
   if (!all.length) return '<div class="b-state">No accounts found for this owner in the workbook.</div>';
   const has = r => Math.abs(r['Peso Value']) >= 0.5;
-  const live = all.filter(has), assetsRows = live.filter(r => r['Peso Value'] > 0), debts = live.filter(r => r['Peso Value'] < 0);
-  const sum = l => l.reduce((x, r) => x + r['Peso Value'], 0), net = sum(live), assets = sum(assetsRows), debt = sum(debts);
-  const byClass = new Map();
-  for (const r of assetsRows) byClass.set(r['Asset Class'], (byClass.get(r['Asset Class']) || 0) + r['Peso Value']);
-  const classes = [...byClass].sort((a, b) => b[1] - a[1]);
-  const slot = c => AC_COLOURS[c] || 6, pctOf = v => (assets ? v / assets * 100 : 0);
-  const byInst = new Map();
-  for (const r of assetsRows) { const k = shortName(r.Institution); byInst.set(k, (byInst.get(k) || 0) + r['Peso Value']); }
-  const [topName, topVal] = [...byInst].sort((a, b) => b[1] - a[1])[0] || ['', 0];
-  const foreign = assetsRows.filter(r => r.Currency !== 'PHP'), cash = sum(live.filter(r => r['Asset Class'] === 'Cash'));
-  const q = P.q.toLowerCase(), cols = [...(OWNER && !P.acOwner ? [['Account Owner', 0, 'Owner']] : []), ['Asset Class'], ['Subclass'], ['Institution'], ['Account Type'], ['Purpose'], ['Currency'], ['Current Amount', 0, 'Amount (local)'], ['Peso Value', 0, 'Peso value']];
-  const shownBase = P.acZero ? all : all.filter(r => has(r) || r['Asset Class'] === 'Insurance');   // a policy is worth listing even before it has a cash value
-  const list = shownBase.filter(r => (!P.acClass || r['Asset Class'] === P.acClass) && (!q || [r['Account Owner'], r['Asset Class'], r.Subclass, r.Institution, r['Account Type'], r.Purpose, r.Currency].join(' ').toLowerCase().includes(q)));
-  const { k, d } = P.acSort;
-  list.sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k] ?? '').localeCompare(String(b[k] ?? ''))) * d);
-  const num = h => /Amount|Value/.test(h);
-  const showOwner = OWNER && !P.acOwner;
-  const brk = P.acBrk || 'cur', brkTabs = [['cur', 'Currency', r => r.Currency], ['pur', 'Purpose', r => r.Purpose], ['inst', 'Institution', r => r.Institution]];
-  const ranked = acRanked('', '', assetsRows, brkTabs.find(t => t[0] === brk)[2], assets).replace(/^<div class="b-card"><h3><\/h3>/, '').replace(/<\/div>$/, '');
-  // accounts grouped by asset class, biggest class first; rows by peso value
+  const live = all.filter(has), pos = live.filter(r => r['Peso Value'] > 0), neg = live.filter(r => r['Peso Value'] < 0);
+  const sum = l => l.reduce((x, r) => x + r['Peso Value'], 0), gross = sum(pos), debt = sum(neg), net = gross + debt;
+  const usdRows = every.filter(r => r.Currency === 'USD' && Math.abs(r['Current Amount']) >= 0.5 && r['Peso Value']);
+  const fx = usdRows.length ? sum(usdRows) / usdRows.reduce((a, r) => a + r['Current Amount'], 0) : null;   // pesos per US dollar
+  const ccy = fx ? (P.acCcy || 'PHP') : 'PHP', U = v => (fx ? v / fx : 0);
+  const main = (v, dp = 2) => (ccy === 'USD' ? acxFmt(U(v), 'USD', dp) : acxFmt(v, 'PHP', dp));
+  const pctN = v => (net ? v / net * 100 : 0);
+  // asset classes: positive holdings by class, all debts as one "Debt" line
+  const byC = new Map();
+  for (const r of all) if (r['Asset Class'] !== 'Debt') byC.set(r['Asset Class'] || 'Other', 0);
+  for (const r of pos) byC.set(r['Asset Class'] || 'Other', (byC.get(r['Asset Class'] || 'Other') || 0) + r['Peso Value']);
+  const classes = [...byC].map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v);
+  if (debt) classes.push({ k: 'Debt', v: debt, debt: true });
+  const byP = new Map();
+  for (const r of pos) { const k = r.Purpose || 'Not set'; byP.set(k, (byP.get(k) || 0) + r['Peso Value']); }
+  const purposes = [...byP].map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v);
+  const dim = P.acDim || 'class', ring = dim === 'class' ? classes : purposes;
+  const tipOf = x => `${x.k} · ${main(x.v)} (${pctN(x.v).toFixed(2)}%)`;
+  // composition bar
+  const mix = classes.filter(x => Math.abs(x.v) >= 0.5), absSum = mix.reduce((a, x) => a + Math.abs(x.v), 0) || 1;
+  const comp = mix.map(x => `<span class="acx-k acx-seg" data-axid="${acxId(x.k)}" style="${acxC(x.k)};width:${Math.max(Math.abs(x.v) / absSum * 100, x.debt ? 1.2 : .4).toFixed(2)}%" data-tip="${esc(tipOf(x))}"></span>`).join('');
+  const compLeg = mix.filter(x => Math.abs(pctN(x.v)) >= .5).map(x => `<span class="${x.debt ? 'debt' : ''}" data-axid="${acxId(x.k)}"><i class="acx-k" style="${acxC(x.k)}"></i>${esc(x.k)}<b>${pctN(x.v).toFixed(2)}%</b></span>`).join('');
+  // ring
+  const rPos = ring.filter(x => x.v > 0), rTot = rPos.reduce((a, x) => a + x.v, 0) || 1, R = 68, circ = 2 * Math.PI * R;
+  let off = 0;
+  const slices = rPos.map(x => { const dsh = x.v / rTot * circ, s = `<circle class="acx-k acx-sl" data-axid="${acxId(x.k)}" cx="90" cy="90" r="${R}" style="${acxC(x.k)};stroke:var(--k)" stroke-dasharray="${Math.max(dsh - 1.5, .5).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(tipOf(x))}"/>`; off += dsh; return s; }).join('');
+  const maxAbs = Math.max(1, ...ring.map(x => Math.abs(x.v)));
+  const rank = [...ring].sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).map(x => `<div class="acx-rk${x.debt ? ' debt' : ''}" data-axid="${acxId(x.k)}" data-tip="${esc(`${x.k} · ${acxFmt(x.v, 'PHP')}${fx ? ' | ' + acxFmt(U(x.v), 'USD') : ''}`)}">
+      <div><span><i class="acx-k" style="${acxC(x.k)}"></i>${esc(x.k)}</span><b>${pctN(x.v).toFixed(2)}%</b></div>
+      <div class="acx-tr"><i class="acx-k" style="${acxC(x.k)};width:${x.v ? Math.max(Math.abs(x.v) / maxAbs * 100, 1).toFixed(2) : 0}%"></i></div></div>`).join('');
+  // Asset Class vs. Debt: every class with a balance, debt below the line, then the net total
+  const isU = ccy === 'USD', div = isU ? 1e3 : 1e6, unit = isU ? 'K' : 'M';
+  const wf = [...classes.filter(x => Math.abs(x.v) >= 0.5), { k: 'Net Total', v: net, total: true }];
+  const vals = wf.map(x => (isU ? U(x.v) : x.v) / div);
+  const W = 1160, H = 420, pl = 64, pr = 16, pt = 40, pb = 64, pw = W - pl - pr, ph = H - pt - pb;
+  const hi = Math.max(1e-9, ...vals), lo = Math.min(0, ...vals);
+  const step = [1, 2, 2.5, 5, 10].map(m => m * 10 ** Math.floor(Math.log10(hi / 4))).find(s => hi / s <= 5);
+  const top = Math.ceil(hi / step) * step, bot = lo < 0 ? Math.min(lo * 1.6, -step * .25) : -top * .02;
+  const yOf = v => pt + (top - v) / (top - bot) * ph, zy = yOf(0);
+  let svg = '';
+  for (let t = 0; t <= top + step / 2; t += step) svg += `<line x1="${pl}" x2="${W - pr}" y1="${yOf(t)}" y2="${yOf(t)}" class="${t ? 'g' : 'z'}"/><text x="${pl - 14}" y="${yOf(t) + 4}" text-anchor="end" class="ax">${+t.toFixed(2)}${unit}</text>`;
+  const slot = pw / wf.length, bw = Math.min(110, slot * .56);
+  wf.forEach((x, i) => {
+    const v = vals[i], bx = pl + i * slot + (slot - bw) / 2, by = v >= 0 ? yOf(v) : zy, bh = Math.max(Math.abs(yOf(v) - zy), 3), cls = x.debt ? 'debt' : x.total ? 'tot' : '';
+    svg += `<rect class="acx-k acx-bar" data-axid="${acxId(x.k)}" x="${bx}" y="${by}" width="${bw}" height="${bh}" style="${acxC(x.k)};fill:var(--k)${x.total ? ';opacity:.94' : ''}" data-tip="${esc(tipOf(x))}"/>`;
+    svg += `<text x="${bx + bw / 2}" y="${v >= 0 ? by - 10 : by + bh + 18}" text-anchor="middle" class="vl ${cls}">${isU ? v.toFixed(0) : v.toFixed(1)}${unit}</text>`;
+    svg += `<text x="${bx + bw / 2}" y="${H - 34}" text-anchor="middle" class="xl ${cls}">${esc(ACX_SHORT[x.k] || x.k)}</text><text x="${bx + bw / 2}" y="${H - 14}" text-anchor="middle" class="pl ${cls}">${pctN(x.v).toFixed(2)}%</text>`;
+  });
+  // ledger groups: the workbook's asset classes, accounts with a balance (policies even without one)
+  const shown = all.filter(r => has(r) || r['Asset Class'] === 'Insurance');
   const grp = new Map();
-  for (const r of list) { const c = r['Asset Class'] || 'Other'; (grp.get(c) || grp.set(c, []).get(c)).push(r); }
-  const groups = [...grp].map(([c, rows]) => ({ c, rows: rows.sort((x, y) => y['Peso Value'] - x['Peso Value']), tot: sum(rows) })).sort((x, y) => y.tot - x.tot);
+  for (const r of shown) { const c = r['Asset Class'] || 'Other'; (grp.get(c) || grp.set(c, []).get(c)).push(r); }
+  const order = ['Cash', 'Equities', 'Fixed Income', 'Real Assets', 'Insurance', 'Digital Assets', 'Business Interests'];
+  const groups = [...grp].map(([c, rows]) => ({ c, rows: rows.sort((x, y) => Math.abs(y['Peso Value']) - Math.abs(x['Peso Value'])) }))
+    .sort((a, b) => (a.c === 'Debt') - (b.c === 'Debt') || ((order.indexOf(a.c) + 1 || 99) - (order.indexOf(b.c) + 1 || 99)));
+  ACX = { groups, ccy, U, main, showOwner: OWNER, fx };
   P.acShut = P.acShut || new Set();
-  const row = r => {
-    const inst = bankName(String(r.Institution ?? '')), local = r.Currency && r.Currency !== 'PHP' ? `${esc(r.Currency)} ${(r['Current Amount'] < 0 ? '−' : '') + money(Math.abs(r['Current Amount']), 2)}` : '';
-    const sub = [r['Account Type'], r.Subclass !== r['Asset Class'] ? r.Subclass : '', r.Purpose].filter(Boolean).map(x => esc(bankName(String(x)))).join(' · ');
-    return `<div class="ac-row${r['Peso Value'] < 0 ? ' neg' : ''}"><i class="ac-ini" style="--c:var(--viz${slot(r['Asset Class'])})">${esc(inst.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·')}</i>
-      <span class="ac-n"><b>${esc(inst)}</b><small>${sub}</small></span>
-      ${showOwner ? `<span class="ac-who">${esc(r['Account Owner'] || '')}</span>` : ''}
-      <span class="ac-v"><b>${phpFmt(r['Peso Value'])}</b>${local ? `<small>${local}</small>` : ''}</span></div>`;
-  };
+  const ccyTabs = fx ? `<div class="acx-ccy" role="tablist" aria-label="Display currency">${['PHP', 'USD', 'Both'].map(c => `<button class="acx-u${ccy === c.toUpperCase() ? ' on' : ''}" data-axccy="${c.toUpperCase()}">${c}</button>`).join('')}</div>` : '';
+  const ringCenter = `<span id="acxDl">Net Total</span><b id="acxDv">${acxCompact(isU ? U(net) : net, ccy === 'USD' ? 'USD' : 'PHP')}</b><small id="acxDp">100.00%</small>`;
+  ACX.ring = ring; ACX.net = net; ACX.pctN = pctN;
+  const asOf = P.saved ? new Date(P.saved).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
   return `
-    <div class="ac-top">
-      ${owners.length > 1 ? `<div class="h-seg ac-owners" role="group" aria-label="Owner"><button data-acowner="" class="${P.acOwner ? '' : 'on'}">All</button>${owners.map(o => `<button data-acowner="${esc(o)}" class="${P.acOwner === o ? 'on' : ''}">${esc(o)}</button>`).join('')}</div>` : ''}
-      ${CFG.personalFile.accountsNote && (!OWNER || P.acOwner === mine) ? `<span class="b-sub">${esc(CFG.personalFile.accountsNote)}</span>` : ''}
-    </div>
-    <div class="b-kpis ac-kpis">
-      ${kpi('Net worth', php(net), `${fmtN(live.length)} accounts with a balance`)}
-      ${kpi('Total assets', php(assets))}
-      ${kpi('Debts', php(Math.abs(debt)), `${pctOf(Math.abs(debt)).toFixed(1)}% of assets`)}
-      ${kpi('Cash', php(cash), `${pctOf(cash).toFixed(1)}% of assets`)}
-      ${topName ? kpi('Largest holding', esc(topName), `${php(topVal)}, ${Math.round(pctOf(topVal))}% of assets`) : ''}
-      ${kpi('Held outside pesos', Math.round(pctOf(sum(foreign))) + '%', php(sum(foreign)))}
-    </div>
-    <div class="bx-2">
-      ${donutCard('Assets by Class:', 'Asset Class', classes.map(([c, v]) => ({ k: c, v, c: `var(--viz${slot(c)})`, attr: `data-acclass="${esc(c)}"` })), php, 'Excludes debts. Tap a class to show only its accounts.')}
-      <div class="b-card"><div class="bx-h"><h3>Where It Sits</h3><div class="h-seg" role="tablist" aria-label="Breakdown">${brkTabs.map(([k2, l]) => `<button data-acbrk="${k2}" class="${brk === k2 ? 'on' : ''}" aria-pressed="${brk === k2}">${l}</button>`).join('')}</div></div>${ranked}</div>
-    </div>
-    <div class="ac-head"><h3>Accounts</h3>
-      <div class="b-filters">${P.acClass ? `<button class="chip on" data-acclass="${esc(P.acClass)}">${esc(P.acClass)} ✕</button>` : ''}<label><input type="checkbox" id="pAcZero"${P.acZero ? ' checked' : ''}> Include zero balances (${fmtN(all.length - all.filter(r => has(r) || r['Asset Class'] === 'Insurance').length)})</label><span class="sum">${fmtN(list.length)} shown · ${php(sum(list))}</span></div></div>
-    ${groups.length ? groups.map(g => { const shut = P.acShut.has(g.c); return `<section class="b-card ac-grp${shut ? ' shut' : ''}">
-      <button class="ac-gh" data-acgrp="${esc(g.c)}" aria-expanded="${!shut}"><i class="dot" style="background:var(--viz${slot(g.c)})"></i><b>${esc(g.c)}</b><small>${fmtN(g.rows.length)} account${g.rows.length === 1 ? '' : 's'}</small><span class="ac-gt">${phpFmt(g.tot)}</span><span class="ac-car">▾</span></button>
-      ${shut ? '' : `<div class="ac-rows">${g.rows.map(row).join('')}</div>`}</section>`; }).join('') : '<div class="b-card"><p class="note" style="margin:0">Nothing matches.</p></div>'}`;
+    ${ccyTabs}
+    <section class="acx-card acx-mast">
+      <div class="acx-ml">
+        <div>
+          <p class="acx-eb">Net Total Accounts</p>
+          <div class="acx-hero">${main(net)}</div>
+          <p class="acx-hs">${ccy === 'USD' ? `${acxFmt(net, 'PHP')} PHP · 100.00% Net` : fx ? `${acxFmt(U(net), 'USD')} USD · ${ccy === 'BOTH' ? 'Dual-Currency View' : '100.00% Net'}` : '100.00% Net'}</p>
+        </div>
+        <div class="acx-eq">
+          <div><p>Gross Assets</p><b>${main(gross)}</b></div>
+          <div><p>Less Debt</p><b class="debt">${main(debt)}</b></div>
+          <div><p>Net Total</p><b class="strong">${main(net)}</b></div>
+        </div>
+        <div class="acx-mix">
+          <div class="acx-mh"><span>Asset Class Mix</span><span>Hover segment to cross-highlight</span></div>
+          <div class="acx-comp" role="img" aria-label="Asset class mix">${comp}</div>
+          <div class="acx-cl">${compLeg}</div>
+        </div>
+      </div>
+      <div class="acx-mr">
+        <div class="acx-dh"><div role="tablist" aria-label="Ring chart dimension"><button class="acx-u${dim === 'class' ? ' on' : ''}" data-axdim="class">By Asset Class</button><button class="acx-u${dim === 'purpose' ? ' on' : ''}" data-axdim="purpose">By Asset Purpose</button></div><span>Allocation Share</span></div>
+        <div class="acx-dg">
+          <div class="acx-ring"><svg viewBox="0 0 180 180" aria-label="Allocation ring chart"><circle cx="90" cy="90" r="${R}" class="trk"/>${slices}</svg><div>${ringCenter}</div></div>
+          <div class="acx-rank">${rank}</div>
+        </div>
+      </div>
+    </section>
+    <section class="acx-card acx-wf">
+      <div class="acx-sh"><div><h2>Asset Class vs. Debt</h2><p>Positive holdings rising to Gross Assets, Debt below baseline, reconciled to Net Total</p></div><span>${isU ? 'USD (K)' : 'PHP (M)'}</span></div>
+      <div class="acx-wfs"><svg viewBox="0 0 ${W} ${H}" aria-label="Asset Class vs. Debt chart">${svg}</svg></div>
+    </section>
+    <section class="acx-card acx-led">
+      <div class="acx-lh">
+        <div><h2>Account Directory Ledger</h2><p id="acxMeta"></p>${CFG.personalFile.accountsNote && (!OWNER || P.acOwner === mine) ? `<p class="acx-note">${esc(CFG.personalFile.accountsNote)}</p>` : ''}</div>
+        <div class="acx-lf">
+          ${owners.length > 1 ? `<div class="acx-own" role="group" aria-label="Filter ledger by owner"><span>Owner</span><button class="acx-u${P.acOwner ? '' : ' on'}" data-acowner="">All</button>${owners.map(o => `<button class="acx-u${P.acOwner === o ? ' on' : ''}" data-acowner="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}
+          <label class="acx-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="acxQ" type="search" placeholder="Search accounts..." value="${esc(P.q)}"></label>
+          <div class="acx-ex"><button data-axall="open">Expand all</button><button data-axall="shut">Collapse all</button></div>
+        </div>
+      </div>
+      <div id="acxGroups">${acxLedger()}</div>
+      ${asOf || fx ? `<p class="acx-foot"><span>Accounts Statement</span><span>${asOf ? 'As of ' + asOf : ''}${asOf && fx ? ' · ' : ''}${fx ? `1 USD ≈ ₱${money(fx, 2)}` : ''}</span></p>` : ''}
+    </section>`;
 }
+function acxLedger() {
+  const { groups, ccy, U, showOwner } = ACX, q = P.q.toLowerCase();
+  let n = 0;
+  const v2 = v => (ccy === 'USD' ? acxFmt(U(v), 'USD') : acxFmt(v, 'PHP'));
+  const html = groups.map(g => {
+    const rows = g.rows.filter(r => !q || [r['Account Owner'], r['Asset Class'], r.Subclass, r.Institution, r['Account Type'], r.Purpose, r.Currency].join(' ').toLowerCase().includes(q));
+    if (!rows.length) return '';
+    n += rows.length;
+    const sub = rows.reduce((a, r) => a + r['Peso Value'], 0), mx = Math.max(1, ...rows.map(r => Math.abs(r['Peso Value']))), shut = P.acShut.has(g.c);
+    return `<div class="acx-g${shut ? ' shut' : ''}">
+      <button class="acx-gh" data-axgrp="${esc(g.c)}"><span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg><i class="acx-k" style="${acxC(g.c)}"></i><h3>${esc(ACX_GRP[g.c] || g.c)}</h3><small>${rows.length}</small></span>
+        <span class="${sub < 0 ? 'debt' : ''}">${v2(sub)}${ccy === 'BOTH' ? `<small>/ ${acxFmt(U(sub), 'USD')}</small>` : ''}</span></button>
+      <div class="acx-gb"><div>${rows.map(r => {
+        const inst = bankName(String(r.Institution ?? '')), v = r['Peso Value'];
+        const sub2 = [r['Account Type'], r.Purpose].filter(Boolean).map(x => esc(bankName(String(x)))).join(' · ');
+        const detail = [r.Subclass && r.Subclass !== r['Asset Class'] ? esc(r.Subclass) : '', r.Currency && r.Currency !== 'PHP' ? `Local amount: ${esc(r.Currency)} ${(r['Current Amount'] < 0 ? '−' : '') + money(Math.abs(r['Current Amount']), 2)}` : '',
+          typeof r['Previous Amount'] === 'number' ? `Previous month: ${esc(r.Currency || 'PHP')} ${money(r['Previous Amount'], 2)}` : '', `Account Share within Group: ${(Math.abs(v) / Math.abs(sub || 1) * 100).toFixed(1)}%`].filter(Boolean).join(' · ');
+        return `<div class="acx-row" data-axrow>
+          <div class="acx-rw"><div class="acx-rn"><div><b>${esc(inst)}</b>${showOwner ? `<em>${esc(r['Account Owner'] || '')}</em>` : ''}${r.Currency ? `<span>${esc(r.Currency)}</span>` : ''}</div><p>${sub2}</p></div>
+            <div class="acx-rv"><div class="acx-rb"><i class="acx-k" style="${acxC(g.c)};width:${(Math.abs(v) / mx * 100).toFixed(1)}%"></i></div><div><b class="${v < 0 ? 'debt' : ''}">${v2(v)}</b>${ccy === 'BOTH' ? `<small>${acxFmt(U(v), 'USD')}</small>` : ''}</div></div></div>
+          <div class="acx-rd"><div><p>${detail}</p></div></div></div>`;
+      }).join('')}</div></div></div>`;
+  }).join('');
+  setTimeout(() => { const m = $('#acxMeta'); if (m) m.textContent = `${fmtN(n)} ${n === 1 ? 'account' : 'accounts'} · Owner: ${P.acOwner || 'All'} · Click any row for notes`; });
+  return html || `<div class="acx-empty"><p>No accounts match the active search or owner filter.</p><button data-axreset>Reset filters</button></div>`;
+}
+// one-time listeners for the Accounts screen: cross-highlighting, currency, ring dimension, groups, rows, search
+(function bindAcx() {
+  const body = document.getElementById('pdBody'); if (!body) return;
+  const hl = id => {
+    body.querySelectorAll('.acx-seg, .acx-sl, .acx-bar').forEach(el => { el.classList.toggle('dim', !!id && el.dataset.axid !== id); el.classList.toggle('on', !!id && el.dataset.axid === id); });
+    body.querySelectorAll('.acx-rk').forEach(el => el.classList.toggle('hl', !!id && el.dataset.axid === id));
+    const l = $('#acxDl'); if (!l || !ACX) return;
+    const x = id && ACX.ring.find(r => acxId(r.k) === id), cu = ACX.ccy === 'USD';
+    l.textContent = x ? x.k : 'Net Total';
+    $('#acxDv').textContent = acxCompact(x ? (cu ? ACX.U(x.v) : x.v) : (cu ? ACX.U(ACX.net) : ACX.net), cu ? 'USD' : 'PHP');
+    $('#acxDp').textContent = (x ? ACX.pctN(x.v) : 100).toFixed(2) + '%';
+  };
+  body.addEventListener('mouseover', e => { if (TAB !== 'acct') return; const el = e.target.closest('[data-axid]'); hl(el && el.dataset.axid !== 'net-total' ? el.dataset.axid : null); });
+  body.addEventListener('mouseleave', () => hl(null));
+  body.addEventListener('click', e => {
+    if (TAB !== 'acct') return;
+    const t = e.target.closest('[data-axccy],[data-axdim],[data-axgrp],[data-axall],[data-axrow],[data-axreset]'); if (!t) return;
+    const keep = () => { const y = scrollY; renderPD(); scrollTo(0, y); };
+    if (t.dataset.axccy) { P.acCcy = t.dataset.axccy; return keep(); }
+    if (t.dataset.axdim) { P.acDim = t.dataset.axdim; return keep(); }
+    if (t.dataset.axgrp !== undefined) { const g = t.dataset.axgrp; P.acShut.has(g) ? P.acShut.delete(g) : P.acShut.add(g); t.parentElement.classList.toggle('shut', P.acShut.has(g)); return; }
+    if (t.dataset.axall) { P.acShut = new Set(t.dataset.axall === 'shut' ? ACX.groups.map(g => g.c) : []); $('#acxGroups').innerHTML = acxLedger(); return; }
+    if (t.dataset.axreset !== undefined) { P.q = ''; P.acOwner = ''; const top = $('#q'); if (top) top.value = ''; return keep(); }
+    if (t.hasAttribute('data-axrow')) t.classList.toggle('open');
+  });
+  body.addEventListener('input', e => {
+    if (e.target.id !== 'acxQ') return;
+    P.q = e.target.value.trim(); const top = $('#q'); if (top) top.value = P.q;
+    $('#acxGroups').innerHTML = acxLedger();
+  });
+})();
 
 // Malaysia: the EPF (KWSP) retirement fund, in MYR. The balance and dividend rate come from the Accounts sheet (everyone who
 // sees this tab); contributions by payslip (sndk) and the projected balance (nwp) are owner-only sheets, so only you see those.
