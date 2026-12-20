@@ -2000,6 +2000,254 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
 #btnTheme2 { display: none; }
 @media (max-width: 860px) { #btnTheme2 { display: grid; margin-left: 8px; } }
 
+/* ===== Rewards: editorial design (from the Rewards mockup) ===== */
+#pdLayout[data-tab="rwd"] { --ax-card: #fff; --ax-hover: #F8F9FA; --ax-track: #E5E7EB; --ax-ink: #2E343B; --ax-ink2: #6B7280; --ax-ink3: #8A94A6; --ax-rule: #E5E7EB; --ax-strong: #2E343B;
+  --rw-coral: #F08A5D; --rw-coral-s: rgba(240,138,93,.16); --rw-slate: #3B4958; --rw-sage: #6B8E78; --rw-sand: #B5A895; }
+:root[data-theme="dark"] #pdLayout[data-tab="rwd"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F3F4F6; --ax-ink2: #9CA3AF; --ax-ink3: #80868f; --ax-rule: #383b40; --ax-strong: #F3F4F6;
+  --rw-coral: #F08A5D; --rw-coral-s: rgba(240,138,93,.2); --rw-slate: #52657A; --rw-sage: #7DA38B; --rw-sand: #A89B87; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pdLayout[data-tab="rwd"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F3F4F6; --ax-ink2: #9CA3AF; --ax-ink3: #80868f; --ax-rule: #383b40; --ax-strong: #F3F4F6;
+  --rw-coral: #F08A5D; --rw-coral-s: rgba(240,138,93,.2); --rw-slate: #52657A; --rw-sage: #7DA38B; --rw-sand: #A89B87; } }
+#pdLayout[data-tab="rwd"] .acx-card { color: var(--ax-ink); font-variant-numeric: tabular-nums; line-height: 1.5; }
+#pdLayout[data-tab="rwd"] .acx-u.on::after { background: var(--rw-coral); }
+#pdLayout[data-tab="rwd"] .dim { opacity: .28; }
+#pdLayout .rw-mast { grid-template-columns: 58fr 42fr; }
+#pdLayout .rw-asof { font-weight: 400; letter-spacing: 0; text-transform: none; }
+#pdLayout .rw-bar { height: 7px; }
+#pdLayout .rw-mast .prx-ll { width: 192px; }
+#pdLayout .rw-tm .hit:hover rect { opacity: .7; }
+#pdLayout .rw-tf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; }
+/* ledger */
+#pdLayout .rw-led .acx-sh { align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+#pdLayout .rw-zero { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ax-ink2); cursor: pointer; }
+#pdLayout .rw-grp + .rw-grp { margin-top: 24px; }
+#pdLayout .rw-gh { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--ax-rule); background: none; color: var(--ax-ink); font-family: inherit; cursor: pointer; text-align: left; }
+#pdLayout .rw-gh > span:first-child { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+#pdLayout .rw-gh > span:first-child small { font-weight: 500; opacity: .6; letter-spacing: 0; }
+#pdLayout .rw-gh i { width: 10px; height: 10px; }
+#pdLayout .rw-gh > span:last-child { font-size: 12px; font-weight: 600; }
+#pdLayout .rw-gh em { display: inline-block; margin-left: 8px; font-style: normal; opacity: .6; transition: transform .18s; }
+#pdLayout .rw-gh[aria-expanded="false"] em { transform: rotate(-90deg); }
+#pdLayout .rw-rows > .rw-row + .rw-row { border-top: 1px solid var(--ax-rule); }
+#pdLayout .rw-row { display: grid; grid-template-columns: 34fr 24fr 16fr 26fr; gap: 12px; align-items: center; padding: 12px 4px; font-size: 12px; scroll-margin-top: 120px; transition: background-color .25s; }
+#pdLayout .rw-row.hl { background: var(--rw-coral-s); }
+#pdLayout .rw-n { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#pdLayout .rw-n i { display: flex; width: 28px; height: 28px; flex: none; align-items: center; justify-content: center; border: 1px solid var(--ax-rule); font-size: 10px; font-style: normal; font-weight: 700; color: var(--ax-ink2); }
+#pdLayout .rw-n b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+#pdLayout .rw-id { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#pdLayout .rw-id code { overflow: hidden; font-size: 11px; color: var(--ax-ink3); text-overflow: ellipsis; }
+#pdLayout .rw-cp { flex: none; padding: 1px 6px; border: 1px solid var(--ax-rule); background: none; color: var(--ax-ink2); font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+#pdLayout .rw-cp:hover { opacity: .75; }
+#pdLayout .rw-raw { text-align: right; color: var(--ax-ink2); }
+#pdLayout .rw-v { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+#pdLayout .rw-tr { width: 64px; height: 6px; background: var(--ax-track); } #pdLayout .rw-tr i { display: block; height: 100%; }
+#pdLayout .rw-v b { width: 72px; text-align: right; font-weight: 600; }
+#pdLayout .rw-v small { width: 48px; text-align: right; font-size: 11px; color: var(--ax-ink3); }
+#pdLayout .rw-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--ax-rule); }
+#pdLayout .rw-foot > div { display: flex; align-items: baseline; gap: 12px; }
+#pdLayout .rw-foot > div:first-child b { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+#pdLayout .rw-foot span { font-size: 11.5px; color: var(--ax-ink3); }
+#pdLayout .rw-foot > div:last-child b { font-size: 18px; font-weight: 700; }
+@media (max-width: 860px) {
+  #pdLayout .rw-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  #pdLayout .rw-id { grid-column: 1; grid-row: 2; padding-left: 40px; }
+  #pdLayout .rw-raw { grid-column: 2; grid-row: 2; }
+  #pdLayout .rw-v { grid-column: 2; grid-row: 1; } #pdLayout .rw-tr, #pdLayout .rw-v small { display: none; }
+  #pdLayout .rw-mast .prx-ll { width: auto; }
+}
+/* ===== Insurance: editorial design (from the Insurance mockup) ===== */
+#pdLayout[data-tab="ins"] { --ax-card: #fff; --ax-hover: #F8F9FA; --ax-track: #E5E7EB; --ax-ink: #2E343B; --ax-ink2: #64748B; --ax-ink3: #8A94A6; --ax-rule: #E5E7EB; --ax-strong: #2E343B;
+  --is-coral: #F08A5D; --is-coral-s: rgba(240,138,93,.14); --is-emerald: #10B981; --is-emerald-s: rgba(16,185,129,.14); --is-blue: #3B82F6; --is-slate: #64748B; --is-sand: #B5A895; --is-rose: #C05A5A; }
+:root[data-theme="dark"] #pdLayout[data-tab="ins"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F3F4F6; --ax-ink2: #A1A6B0; --ax-ink3: #8a8f98; --ax-rule: #383b40; --ax-strong: #F3F4F6;
+  --is-coral: #F08A5D; --is-coral-s: rgba(240,138,93,.18); --is-emerald: #10B981; --is-emerald-s: rgba(16,185,129,.18); --is-blue: #60A5FA; --is-slate: #94A3B8; --is-sand: #C4B7A3; --is-rose: #E07E7E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pdLayout[data-tab="ins"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #F3F4F6; --ax-ink2: #A1A6B0; --ax-ink3: #8a8f98; --ax-rule: #383b40; --ax-strong: #F3F4F6;
+  --is-coral: #F08A5D; --is-coral-s: rgba(240,138,93,.18); --is-emerald: #10B981; --is-emerald-s: rgba(16,185,129,.18); --is-blue: #60A5FA; --is-slate: #94A3B8; --is-sand: #C4B7A3; --is-rose: #E07E7E; } }
+#pdLayout[data-tab="ins"] .acx-card { color: var(--ax-ink); font-variant-numeric: tabular-nums; line-height: 1.5; }
+#pdLayout[data-tab="ins"] .acx-u.on::after { background: var(--is-coral); }
+#pdLayout[data-tab="ins"] .dim { opacity: .3; }
+#pdLayout .prx-leg i.hollow { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ax-ink3); background: var(--ax-card); }
+/* masthead */
+#pdLayout .is-mast { display: grid; grid-template-columns: 60fr 40fr; align-items: center; }
+#pdLayout .is-ml { padding-right: 48px; }
+#pdLayout .is-mast .acx-eb { margin-bottom: 8px; font-size: 10.5px; letter-spacing: .16em; }
+#pdLayout .is-mast .acx-hero { display: block; font-size: 48px; font-weight: 600; line-height: 1; }
+#pdLayout .is-bar { display: flex; gap: 2px; height: 8px; margin-top: 24px; }
+#pdLayout .is-seg { height: 100%; cursor: pointer; transition: opacity .14s; } #pdLayout .is-seg:hover { opacity: .82; }
+#pdLayout .is-lgs { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 10px; }
+#pdLayout .is-lg { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--ax-ink2); font: inherit; font-size: 11.5px; cursor: pointer; }
+#pdLayout .is-lg:hover { opacity: .75; } #pdLayout .is-lg i { width: 10px; height: 10px; }
+#pdLayout .is-kp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ax-rule); }
+#pdLayout .is-kp p { margin: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .is-kp b { display: block; margin-top: 2px; font-size: 20px; font-weight: 600; }
+#pdLayout .is-kp small { display: block; font-size: 11.5px; color: var(--ax-ink2); }
+#pdLayout .is-mr { display: flex; align-items: center; justify-content: center; gap: 32px; padding-left: 48px; border-left: 1px solid var(--ax-rule); }
+#pdLayout .is-ring { width: 198px; height: 198px; }
+#pdLayout .is-ring > div b { font-size: 20px; }
+#pdLayout .is-mr .prx-ll { flex: none; width: 176px; }
+#pdLayout .is-mr .prx-li:hover span { color: inherit; } #pdLayout .is-mr .prx-li:hover { opacity: .75; }
+/* chips */
+#pdLayout .is-chip { padding: 2px 6px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+#pdLayout .is-chip.up { background: var(--is-emerald-s); color: var(--is-emerald); }
+#pdLayout .is-chip.due { background: var(--is-coral-s); color: var(--is-coral); }
+#pdLayout .is-chip.dn { background: rgba(192,90,90,.14); color: var(--is-rose); }
+/* policy ledger */
+#pdLayout .is-pols > .is-pol + .is-pol { border-top: 1px solid var(--ax-rule); }
+#pdLayout .is-pol { display: grid; grid-template-columns: 27fr 73fr; gap: 20px; align-items: center; padding: 24px 0; }
+#pdLayout .is-pol:first-child { padding-top: 4px; } #pdLayout .is-pol:last-child { padding-bottom: 0; }
+#pdLayout .is-pn > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#pdLayout .is-pn i { width: 10px; height: 10px; flex: none; }
+#pdLayout .is-pn b { font-size: 15px; font-weight: 600; }
+#pdLayout .is-pn small { display: block; margin-top: 4px; padding-left: 20px; font-size: 11.5px; color: var(--ax-ink3); }
+#pdLayout .is-pf { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 14px; font-size: 12px; }
+#pdLayout .is-pf p { margin: 0; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .is-pf b { font-weight: 600; white-space: nowrap; }
+#pdLayout .is-pr { display: flex; align-items: center; gap: 12px; }
+#pdLayout .is-pr > div { flex: 1; height: 6px; background: var(--ax-track); } #pdLayout .is-pr > div i { display: block; height: 100%; }
+#pdLayout .is-pr span { flex: none; font-size: 10.5px; font-weight: 600; color: var(--ax-ink2); }
+@media (max-width: 1100px) {
+  #pdLayout .is-mast { grid-template-columns: 1fr; }
+  #pdLayout .is-ml { padding-right: 0; }
+  #pdLayout .is-mr { margin-top: 28px; padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--ax-rule); }
+  #pdLayout .is-pol { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 860px) {
+  #pdLayout .is-mast .acx-hero { font-size: 38px; }
+  #pdLayout .is-kp { grid-template-columns: 1fr; gap: 16px; }
+  #pdLayout .is-mr { flex-direction: column; align-items: stretch; } #pdLayout .is-ring { align-self: center; }
+  #pdLayout .is-mr .prx-ll { width: auto; }
+  #pdLayout .is-pf { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* ===== Net Worth: editorial design (from the Net Worth mockup) ===== */
+#pdLayout[data-tab="nwp"] { --ax-card: #fff; --ax-hover: #F8F9FA; --ax-track: #E9ECEF; --ax-ink: #2E343B; --ax-ink2: #5C646E; --ax-ink3: #848C96; --ax-rule: #E5E7EB; --ax-strong: #2E343B;
+  --nx-coral: #F08A5D; --nx-sage: #3D7A6E; --nx-sage-s: rgba(61,122,110,.14); --nx-rose: #C05A5A; --nx-rose-s: rgba(192,90,90,.14); --nx-slate: #64748B; --nx-steel: #3B5B7C; --nx-sand: #B5A895;
+  --nx-ph-a: rgba(240,138,93,.045); --nx-ph-b: rgba(59,91,124,.045); --nx-ph-c: rgba(61,122,110,.045); --nx-ph-d: rgba(100,116,139,.055); }
+:root[data-theme="dark"] #pdLayout[data-tab="nwp"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #ECEFF2; --ax-ink2: #A7B0BA; --ax-ink3: #8a929c; --ax-rule: #383b40; --ax-strong: #ECEFF2;
+  --nx-coral: #F4A27E; --nx-sage: #67B3A4; --nx-sage-s: rgba(103,179,164,.16); --nx-rose: #E07E7E; --nx-rose-s: rgba(224,126,126,.16); --nx-slate: #94A3B8; --nx-steel: #7FA3C9; --nx-sand: #C4B7A3;
+  --nx-ph-a: rgba(244,162,126,.06); --nx-ph-b: rgba(127,163,201,.06); --nx-ph-c: rgba(103,179,164,.06); --nx-ph-d: rgba(148,163,184,.06); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pdLayout[data-tab="nwp"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #ECEFF2; --ax-ink2: #A7B0BA; --ax-ink3: #8a929c; --ax-rule: #383b40; --ax-strong: #ECEFF2;
+  --nx-coral: #F4A27E; --nx-sage: #67B3A4; --nx-sage-s: rgba(103,179,164,.16); --nx-rose: #E07E7E; --nx-rose-s: rgba(224,126,126,.16); --nx-slate: #94A3B8; --nx-steel: #7FA3C9; --nx-sand: #C4B7A3;
+  --nx-ph-a: rgba(244,162,126,.06); --nx-ph-b: rgba(127,163,201,.06); --nx-ph-c: rgba(103,179,164,.06); --nx-ph-d: rgba(148,163,184,.06); } }
+#pdLayout[data-tab="nwp"] .acx-card { color: var(--ax-ink); font-variant-numeric: tabular-nums; line-height: 1.5; }
+#pdLayout[data-tab="nwp"] .acx-u.on::after { background: var(--nx-coral); }
+#pdLayout .nx-tabs { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+/* masthead */
+#pdLayout .nx-mast { display: grid; grid-template-columns: 56fr 44fr; align-items: center; }
+#pdLayout .nx-ml { padding-right: 48px; }
+#pdLayout .nx-mast .acx-eb { margin-bottom: 8px; font-size: 10.5px; letter-spacing: .16em; }
+#pdLayout .nx-mast .acx-hero { font-size: 48px; font-weight: 600; line-height: 1; }
+#pdLayout .nx-mast .ivx-alt { font-size: 17px; }
+#pdLayout .nx-ch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 14px; font-size: 13px; }
+#pdLayout .nx-ch b { font-weight: 600; } #pdLayout .nx-ch span { color: var(--ax-ink2); }
+#pdLayout .nx-ch i { width: 1px; height: 14px; background: var(--ax-rule); }
+#pdLayout .nx-note { margin: 8px 0 0; font-size: 12px; color: var(--ax-ink3); }
+#pdLayout .nx-mrs { padding-left: 48px; border-left: 1px solid var(--ax-rule); }
+#pdLayout .nx-mr { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ax-rule); }
+#pdLayout .nx-mr:first-child { padding-top: 0; } #pdLayout .nx-mr:last-child { padding-bottom: 0; border-bottom: 0; }
+#pdLayout .nx-mr p { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .nx-mr small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ax-ink2); }
+#pdLayout .nx-mr > b { font-size: 22px; font-weight: 600; white-space: nowrap; }
+/* year to date vs target */
+#pdLayout .nx-chip { padding: 2px 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+#pdLayout .nx-chip.up { background: var(--nx-sage-s); color: var(--nx-sage); } #pdLayout .nx-chip.dn { background: var(--nx-rose-s); color: var(--nx-rose); }
+#pdLayout .nx-kp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; }
+#pdLayout .nx-kp p { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .nx-kp b { display: block; margin-top: 4px; font-size: 22px; font-weight: 600; }
+#pdLayout .nx-kp small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ax-ink2); }
+#pdLayout .nx-bars { display: grid; gap: 16px; padding-top: 20px; border-top: 1px solid var(--ax-rule); }
+#pdLayout .nx-yb { display: grid; grid-template-columns: 64px 1fr 80px; align-items: center; gap: 16px; font-size: 12px; }
+#pdLayout .nx-yb > span { color: var(--ax-ink2); } #pdLayout .nx-yb > span.on { font-weight: 600; color: var(--ax-ink); }
+#pdLayout .nx-yb > span.r { text-align: right; font-weight: 600; color: var(--ax-ink); }
+#pdLayout .nx-yt { position: relative; height: 12px; background: var(--ax-track); }
+#pdLayout .nx-yt i { display: block; height: 100%; }
+#pdLayout .nx-yt b { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--ax-strong); cursor: pointer; }
+#pdLayout .nx-leg { margin: -8px 0 12px; }
+@media (max-width: 960px) {
+  #pdLayout .nx-mast { grid-template-columns: 1fr; }
+  #pdLayout .nx-ml { padding-right: 0; }
+  #pdLayout .nx-mrs { margin-top: 24px; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--ax-rule); }
+}
+@media (max-width: 860px) {
+  #pdLayout .nx-mast .acx-hero { font-size: 38px; }
+  #pdLayout .nx-kp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pdLayout .nx-yb { grid-template-columns: 52px 1fr 64px; gap: 10px; }
+}
+#app #pdLayout:is([data-tab="nwp"], [data-tab="props"], [data-tab="ins"]) details.b-card > summary { font-family: Outfit, Inter, system-ui, sans-serif !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink); }
+/* ===== Properties: editorial design (from the Properties mockup) ===== */
+#pdLayout[data-tab="props"] { --ax-card: #fff; --ax-hover: #F8F9FA; --ax-track: #E5E8EC; --ax-ink: #2E343B; --ax-ink2: #5A626A; --ax-ink3: #848C94; --ax-rule: #E2E5E9; --ax-strong: #2E343B;
+  --pr-coral: #F08A5D; --pr-coral-s: rgba(240,138,93,.14); --pr-sage: #2E6F5E; --pr-steel: #4B6B8A; --pr-steel-s: rgba(75,107,138,.14); --pr-slate: #7C8794; --pr-sand: #C4B7A6; }
+:root[data-theme="dark"] #pdLayout[data-tab="props"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #ECEFF1; --ax-ink2: #A4ACB4; --ax-ink3: #8a929a; --ax-rule: #383b40; --ax-strong: #ECEFF1;
+  --pr-coral: #F59E76; --pr-coral-s: rgba(245,158,118,.16); --pr-sage: #5BB89E; --pr-steel: #7FA3C9; --pr-steel-s: rgba(127,163,201,.16); --pr-slate: #94A3B8; --pr-sand: #A89B87; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pdLayout[data-tab="props"] { --ax-card: #26292d; --ax-hover: #2c2f33; --ax-track: #34373b; --ax-ink: #ECEFF1; --ax-ink2: #A4ACB4; --ax-ink3: #8a929a; --ax-rule: #383b40; --ax-strong: #ECEFF1;
+  --pr-coral: #F59E76; --pr-coral-s: rgba(245,158,118,.16); --pr-sage: #5BB89E; --pr-steel: #7FA3C9; --pr-steel-s: rgba(127,163,201,.16); --pr-slate: #94A3B8; --pr-sand: #A89B87; } }
+#pdLayout[data-tab="props"] .acx-card { color: var(--ax-ink); font-variant-numeric: tabular-nums; line-height: 1.5; }
+#pdLayout .prx-sec .acx-sh { align-items: flex-end; flex-wrap: wrap; margin-bottom: 20px; }
+#pdLayout .prx-sub { margin: 3px 0 0; font-size: 11px; line-height: 1.5; color: var(--ax-ink3); }
+#pdLayout .prx-sub strong { font-weight: 700; }
+#pdLayout .cor { color: var(--pr-coral) !important; } #pdLayout .pos { color: var(--pr-sage) !important; }
+/* masthead */
+#pdLayout .prx-mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 32px 40px; }
+#pdLayout .prx-mast .acx-eb { margin-bottom: 8px; font-size: 10px; letter-spacing: .16em; }
+#pdLayout .prx-hr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+#pdLayout .prx-mast .acx-hero { font-size: 36px; line-height: 1; }
+#pdLayout .prx-tag { font-size: 12px; font-weight: 600; color: var(--ax-ink2); } #pdLayout .prx-tag.pos { color: var(--pr-sage); }
+#pdLayout .prx-kp { display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: 12.5px; }
+#pdLayout .prx-kp p { margin: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .prx-kp b { font-size: 14px; font-weight: 600; }
+#pdLayout .prx-kp small { margin-left: 6px; font-size: 10.5px; color: var(--ax-ink3); }
+/* funding: donut + legend, proportional bar + shares */
+#pdLayout .prx-fund { display: grid; grid-template-columns: 44fr 56fr; align-items: center; }
+#pdLayout .prx-fl { display: flex; align-items: center; gap: 32px; padding-right: 40px; }
+#pdLayout .prx-fr { padding-left: 40px; border-left: 1px solid var(--ax-rule); }
+#pdLayout .prx-fr .acx-sh { align-items: baseline; flex-wrap: wrap; margin-bottom: 20px; }
+#pdLayout .prx-ring { position: relative; flex: none; width: 176px; height: 176px; }
+#pdLayout .prx-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+#pdLayout .prx-ring circle { fill: none; stroke-width: 14; cursor: pointer; transition: opacity .14s; } #pdLayout .prx-ring circle:hover { opacity: .8; }
+#pdLayout .prx-ring > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; text-align: center; pointer-events: none; }
+#pdLayout .prx-ring > div span { font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .prx-ring > div b { margin-top: 2px; font-size: 15px; font-weight: 600; }
+#pdLayout .prx-ring > div small { font-size: 9.5px; color: var(--ax-ink2); }
+#pdLayout .prx-ll { flex: 1; min-width: 0; display: grid; gap: 10px; font-size: 11.5px; }
+#pdLayout .prx-ll p { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--ax-rule); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .prx-li { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 0; border: 0; background: none; color: var(--ax-ink); font: inherit; text-align: left; }
+#pdLayout button.prx-li { cursor: pointer; } #pdLayout button.prx-li:hover span { color: var(--pr-coral); }
+#pdLayout .prx-li span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+#pdLayout .prx-li i { width: 10px; height: 10px; flex: none; }
+#pdLayout .prx-li b { font-weight: 600; white-space: nowrap; }
+#pdLayout .prx-rn { font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ax-ink3); white-space: nowrap; } #pdLayout .prx-rn strong { font-weight: 600; color: var(--ax-ink); }
+#pdLayout .prx-bar { display: flex; gap: 2px; height: 14px; margin-bottom: 24px; }
+#pdLayout .prx-bar span { height: 100%; cursor: pointer; transition: opacity .14s; } #pdLayout .prx-bar span:hover { opacity: .8; }
+#pdLayout .prx-st { display: grid; gap: 20px; padding-top: 16px; border-top: 1px solid var(--ax-rule); font-size: 11.5px; }
+#pdLayout .prx-st p { margin: 0; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .prx-st b { display: block; margin-top: 2px; font-weight: 600; }
+/* legends and charts */
+#pdLayout .prx-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 11px; color: var(--ax-ink2); }
+#pdLayout .prx-leg span { display: inline-flex; align-items: center; gap: 6px; }
+#pdLayout .prx-leg i { width: 10px; height: 10px; flex: none; }
+#pdLayout .prx-leg i.dot { border-radius: 50%; } #pdLayout .prx-leg i.dia { width: 9px; height: 9px; transform: rotate(45deg); }
+#pdLayout .prx-leg i.ln { width: 16px; height: 2.5px; } #pdLayout .prx-leg i.dash { width: 16px; height: 0; border-top: 2px dashed; background: none; }
+#pdLayout .prx-ch .lb { font-size: 10.5px; font-weight: 700; }
+#pdLayout .prx-ch .hit { cursor: pointer; } #pdLayout .prx-ch .hit:hover circle, #pdLayout .prx-ch .hit:hover rect:not(.col) { opacity: .8; }
+#pdLayout .prx-ch .hit:hover rect.col { fill: var(--ax-ink); fill-opacity: .035; }
+/* specifications */
+#pdLayout .prx-specs { display: grid; gap: 28px 40px; font-size: 12.5px; }
+#pdLayout .prx-specs > div > p { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--ax-rule); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ax-ink3); }
+#pdLayout .prx-sr { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ax-rule); }
+#pdLayout .prx-sr:last-child { border-bottom: 0; }
+#pdLayout .prx-sr span { color: var(--ax-ink2); } #pdLayout .prx-sr b { font-weight: 600; text-align: right; }
+#pdLayout .prx-sr b small { margin-left: 6px; font-weight: 400; color: var(--ax-ink3); }
+@media (max-width: 960px) {
+  #pdLayout .prx-fund { grid-template-columns: 1fr; }
+  #pdLayout .prx-fl { padding-right: 0; }
+  #pdLayout .prx-fr { padding: 28px 0 0; margin-top: 28px; border-left: 0; border-top: 1px solid var(--ax-rule); }
+}
+@media (max-width: 860px) {
+  #pdLayout .prx-mast { padding: 24px 20px; }
+  #pdLayout .prx-mast .acx-hero { font-size: 30px; }
+  #pdLayout .prx-fl { flex-direction: column; align-items: stretch; }
+  #pdLayout .prx-ring { align-self: center; }
+  #pdLayout .prx-st { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #pdLayout .prx-specs { grid-template-columns: 1fr !important; gap: 24px; }
+  #pdLayout .prx-rn { white-space: normal; }
+}
 </style>
 </head>
 <body>
@@ -5255,12 +5503,308 @@ function propsDonut(d) {
   segs.forEach(x => { if (x.k !== 'Vehicles' && x.k !== 'House') x.attr = 'data-pprop="overview"'; });
   return donutCard('Total Value', 'Property Type', segs, php, 'Properties at market value; vehicles at today’s value converted to pesos.', true);
 }
+// ===== Properties: editorial design (from the Properties mockup). Every tab is built from the workbook:
+// masthead, funding donut + proportional bar, yearly value (stacked area), 12-month payment runway,
+// payment completion including the loan, and a specifications grid. Sections with no data are left out.
+const prxShort = n => { const d = serialDate(n); return d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) + ' ' + String(d.getUTCFullYear()).slice(2); };
+const prxMon = n => serialDate(n).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const prxK = sym => v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return s + sym + (a >= 1e6 ? +(a / 1e6).toFixed(2) + 'M' : a >= 1e3 ? +(a / 1e3).toFixed(a >= 1e5 ? 0 : 2) + 'K' : Math.round(a)); };
+const prxPc = (v, dp = 2) => (v * 100).toFixed(dp) + '%';
+function prxNice(max, n = 7) {
+  if (!(max > 0)) return { top: 1, step: 1 };
+  const m = 10 ** Math.floor(Math.log10(max / n)), step = [1, 2, 2.5, 5, 10].map(x => x * m).find(s => max / s <= n);
+  return { top: Math.ceil(max / step) * step, step };
+}
+const prxFind = (d, re) => { for (const g of d.facts) for (const f of g) if (re.test(f.label)) return f.v; return null; };
+// section with an editorial head: title, optional sub line and legend
+const prxSec = (title, sub, legend, body, cls = '') => `<section class="acx-card prx-sec ${cls}"><div class="acx-sh"><div><h2>${esc(title)}</h2>${sub ? `<p class="prx-sub">${sub}</p>` : ''}</div>${legend ? `<div class="prx-leg">${legend}</div>` : ''}</div>${body}</section>`;
+const prxLeg = (label, c, shape = '') => `<span><i class="${shape}" style="${shape === 'dash' ? `border-color:${c}` : `background:${c}`}"></i>${esc(label)}</span>`;
+
+function prxMast(eb, hero, tag, tagPos, kpis) {
+  return `<section class="acx-card prx-mast"><div><p class="acx-eb">${esc(eb)}</p><div class="prx-hr"><span class="acx-hero">${hero}</span>${tag ? `<span class="prx-tag${tagPos ? ' pos' : ''}">${tag}</span>` : ''}</div></div>
+    <div class="prx-kp">${kpis.filter(Boolean).map(([l, v, n, vc, nc]) => `<div><p>${esc(l)}</p><b class="${vc || ''}">${v}</b>${n ? `<small class="${nc || ''}">${n}</small>` : ''}</div>`).join('')}</div></section>`;
+}
+
+// donut + legend on the left, proportional bar + shares on the right. segs: [{ k, v, c, hi, go }]
+function prxFunding(listTitle, centre, barTitle, barNote, segs, cur, total) {
+  const list = segs.filter(x => x.v > 0.5), tot = total || list.reduce((a, x) => a + x.v, 0);
+  if (!tot || !list.length) return '';
+  const R = 68, C = 2 * Math.PI * R, tip = x => esc(`${x.k}: ${cur(x.v)} (${prxPc(x.v / tot)})`), go = x => (x.go ? ` data-pprop="${x.go}"` : '');
+  let off = 0;
+  const ring = list.map(x => { const dl = x.v / tot * C, h = `<circle cx="90" cy="90" r="${R}" style="stroke:${x.c}" stroke-dasharray="${Math.max(dl - 1.5, .5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${tip(x)}" data-tip-sm${go(x)}/>`; off += dl; return h; }).join('');
+  const rows = list.map(x => `<${x.go ? 'button' : 'div'} class="prx-li"${go(x)}><span><i style="background:${x.c}"></i>${esc(x.k)}</span><b>${cur(x.v)}</b></${x.go ? 'button' : 'div'}>`).join('');
+  const bar = list.map(x => `<span style="width:${(x.v / tot * 100).toFixed(3)}%;background:${x.c}" data-tip="${tip(x)}" data-tip-sm${go(x)}></span>`).join('');
+  const stats = list.slice(0, 4).map(x => `<div><p>${esc(x.short || x.k)}</p><b${x.hi ? ` style="color:${x.c}"` : ''}>${prxPc(x.v / tot)}</b></div>`).join('');
+  return `<section class="acx-card prx-fund">
+    <div class="prx-fl"><div class="prx-ring"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(listTitle)}">${ring}</svg><div><span>${esc(centre[0])}</span><b>${centre[1]}</b><small>100.0%</small></div></div>
+      <div class="prx-ll"><p>${esc(listTitle)}</p>${rows}</div></div>
+    <div class="prx-fr"><div class="acx-sh"><h2>${esc(barTitle)}</h2>${barNote ? `<span class="prx-rn">${barNote}</span>` : ''}</div>
+      <div class="prx-bar">${bar}</div><div class="prx-st" style="grid-template-columns:repeat(${Math.min(list.length, 4)},minmax(0,1fr))">${stats}</div></div>
+  </section>`;
+}
+
+// stacked area by year. layers: [{ name, c, soft, vals[] }] (first layer at the bottom); tips: one line per year
+function prxArea(years, layers, K, tips) {
+  const W = 1280, H = 340, pl = 72, pr = 76, pt = 28, pb = 42, pw = W - pl - pr, ph = H - pt - pb, n = years.length;
+  const sums = years.map((_, i) => layers.reduce((a, l) => a + Math.max(0, l.vals[i] || 0), 0));
+  const { top, step } = prxNice(Math.max(...sums));
+  const x = i => pl + (n > 1 ? i / (n - 1) * pw : pw / 2), y = v => pt + (1 - v / top) * ph;
+  let s = '';
+  for (let v = 0; v <= top + step / 2; v += step) s += `<line class="${v ? 'g' : 'z'}" x1="${pl}" x2="${W - pr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ax" x="${pl - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v ? K(v) : K(0)}</text>`;
+  let lower = years.map(() => 0);
+  layers.forEach((l, li) => {
+    const upper = lower.map((b, i) => b + Math.max(0, l.vals[i] || 0));
+    const up = upper.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`), down = lower.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).reverse();
+    s += `<path d="M${up.join(' L')} L${down.join(' L')} Z" style="fill:${l.soft}"/>`;
+    s += `<polyline points="${up.join(' ')}" fill="none" style="stroke:${l.c}" stroke-width="${li === layers.length - 1 ? 2.2 : 1.6}"/>`;
+    lower = upper;
+  });
+  const every = n > 12 ? 2 : 1, last = layers[layers.length - 1].c;
+  years.forEach((yr, i) => {
+    const cw = n > 1 ? pw / (n - 1) : pw;
+    s += `<g class="hit" data-tip="${esc(tips[i])}" data-tip-sm><rect class="col" x="${(x(i) - cw / 2).toFixed(1)}" y="${pt}" width="${cw.toFixed(1)}" height="${ph}" fill="transparent"/>
+      <circle cx="${x(i).toFixed(1)}" cy="${y(sums[i]).toFixed(1)}" r="${i === 0 || i === n - 1 ? 4.5 : 3}" style="fill:${last}"/></g>`;
+    if (i % every === 0 || i === n - 1) s += `<text class="xl" x="${x(i).toFixed(1)}" y="${H - 15}" text-anchor="middle">${yr}</text>`;
+  });
+  s += `<text class="lb" x="${(x(n - 1) + 10).toFixed(1)}" y="${(y(sums[n - 1]) + 4).toFixed(1)}" style="fill:${last}">${K(sums[n - 1])}</text>`;
+  return `<div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Value by year">${s}</svg></div>`;
+}
+
+// the next twelve payments on one track; a payment well above the usual one is drawn as a coral diamond
+function prxRunway(list, cur, K) {
+  const W = 1280, H = 140, pl = 56, pr = 56, mid = 76, n = list.length, stepX = n > 1 ? (W - pl - pr) / (n - 1) : 0;
+  const sorted = list.map(x => x.amount).sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)] || 0;
+  const lump = x => med > 0 && x.amount > med * 2.5;
+  let s = `<line x1="${pl}" x2="${W - pr}" y1="${mid}" y2="${mid}" style="stroke:var(--ax-rule)" stroke-width="2"/>`;
+  list.forEach((p, i) => {
+    const cx = pl + i * stepX, L = lump(p), tip = esc(`${dayLabel(p.date)} · ${i === 0 ? 'Next payment' : L ? 'Lump sum' : 'Upcoming'}: ${cur(p.amount)}${p.stage ? ' · ' + p.stage : ''}`);
+    if (L) s += `<g class="hit" data-tip="${tip}" data-tip-sm><line x1="${cx}" x2="${cx}" y1="${mid}" y2="${mid - 24}" style="stroke:var(--pr-coral)" stroke-width="1.6"/><rect x="${cx - 8}" y="${mid - 32}" width="16" height="16" transform="rotate(45 ${cx} ${mid - 24})" style="fill:var(--pr-coral)"/></g>
+      <text class="lb" x="${cx}" y="${mid - 46}" text-anchor="middle" style="fill:var(--pr-coral)">${cur(p.amount)}</text>`;
+    else {
+      s += `<g class="hit" data-tip="${tip}" data-tip-sm><circle cx="${cx}" cy="${mid}" r="12" fill="transparent"/><circle cx="${cx}" cy="${mid}" r="5.5" style="fill:var(--pr-steel)"/></g>`;
+      if (i === 0 || i === n - 1 || (i > 0 && Math.abs(p.amount - list[i - 1].amount) > 1)) s += `<text class="ax" x="${cx}" y="${mid - 16}" text-anchor="middle" style="fill:var(--ax-ink2)">${K(p.amount)}</text>`;
+    }
+    s += `<text class="xl" x="${cx}" y="${mid + 30}" text-anchor="middle"${L ? ' style="fill:var(--pr-coral);font-weight:700"' : ''}>${prxShort(p.date)}</text>`;
+  });
+  const lumps = list.filter(lump), regular = list.filter(x => !lump(x));
+  return { svg: `<div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Next twelve payments">${s}</svg></div>`, lumps, regular };
+}
+
+// share of every scheduled payment made over time, loan payments included: paid (solid coral) to today, then projected (dashed)
+function prxCompletion(sched, cur, loanAt, loanName) {
+  const W = 1280, H = 330, pl = 62, pr = 80, pt = 34, pb = 42, pw = W - pl - pr, ph = H - pt - pb;
+  const total = sched.reduce((a, x) => a + x.amount, 0); if (!total) return '';
+  const d0 = sched[0].date, d1 = sched[sched.length - 1].date, span = Math.max(1, d1 - d0);
+  const x = d => pl + (d - d0) / span * pw, y = p => pt + (1 - p / 100) * ph;
+  let cum = 0; const pts = sched.map(p => { cum += p.amount; return { d: p.date, pct: cum / total * 100, cum, paid: p.paid }; });
+  const iPaid = pts.reduce((a, p, i) => (p.paid ? i : a), -1);
+  const P = p => `${x(p.d).toFixed(1)},${y(p.pct).toFixed(1)}`;
+  let s = '';
+  for (const t of [0, 25, 50, 75, 100]) s += `<line class="${t ? 'g' : 'z'}" x1="${pl}" x2="${W - pr}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}"/><text class="ax" x="${pl - 10}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end">${t}%</text>`;
+  // year labels at 1 Jan
+  const y0 = serialDate(d0).getUTCFullYear(), y1 = serialDate(d1).getUTCFullYear(), yrs = y1 - y0 + 1, every = yrs > 12 ? 2 : 1;
+  const jan = yr => (Date.UTC(yr, 0, 1) - Date.UTC(1899, 11, 30)) / 864e5;
+  let lastX = -99;
+  for (let yr = y0; yr <= y1; yr++) { const j = Math.max(jan(yr), d0); if ((yr - y0) % every === 0 && x(j) <= W - pr - 20 && (yr === y0 || x(j) - lastX >= 90) && (lastX = x(j))) s += `<text class="xl" x="${x(j).toFixed(1)}" y="${H - 15}" text-anchor="middle">${yr}</text>`; }
+  if (iPaid >= 0) {
+    const paid = pts.slice(0, iPaid + 1);
+    s += `<path d="M${x(d0).toFixed(1)},${y(0).toFixed(1)} L${paid.map(P).join(' L')} L${x(paid[paid.length - 1].d).toFixed(1)},${y(0).toFixed(1)} Z" style="fill:var(--pr-coral-s)"/>`;
+    s += `<polyline points="${paid.map(P).join(' ')}" fill="none" style="stroke:var(--pr-coral)" stroke-width="2.8"/>`;
+  }
+  if (iPaid < pts.length - 1) s += `<polyline points="${pts.slice(Math.max(iPaid, 0)).map(P).join(' ')}" fill="none" style="stroke:var(--pr-slate)" stroke-width="2" stroke-dasharray="6,5"/>`;
+  if (loanAt > 0 && loanAt < pts.length) {
+    const lx = x(sched[loanAt].date);
+    s += `<line x1="${lx.toFixed(1)}" x2="${lx.toFixed(1)}" y1="${pt}" y2="${y(0).toFixed(1)}" style="stroke:var(--pr-steel)" stroke-width="1" stroke-dasharray="3,3"/><text class="lb" x="${(lx + 6).toFixed(1)}" y="${pt + 26}" style="fill:var(--pr-steel)">${esc(loanName)} starts · ${prxMon(sched[loanAt].date)}</text>`;
+  }
+  const t0 = todaySerial(), tp = iPaid >= 0 ? pts[iPaid].pct : 0;
+  if (t0 >= d0 && t0 <= d1) {
+    const tx = x(t0);
+    s += `<line x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${pt}" y2="${y(0).toFixed(1)}" style="stroke:var(--pr-coral)" stroke-width="1.1" stroke-dasharray="3,3"/><text class="lb" x="${(tx + 6).toFixed(1)}" y="${pt + 10}" style="fill:var(--pr-coral)">TODAY · ${prxMon(t0)} · ${tp.toFixed(2)}%</text>`;
+  }
+  // one dot and hover column per year, at that year's last payment
+  const byYear = new Map(); pts.forEach((p, i) => byYear.set(serialDate(p.d).getUTCFullYear(), i));
+  const idx = [...byYear.values()];
+  idx.forEach((i, k) => {
+    const p = pts[i], a = k ? x(pts[idx[k - 1]].d) : pl, b = x(p.d), isEnd = i === pts.length - 1;
+    const tip = esc(`${serialDate(p.d).getUTCFullYear()}: ${p.pct.toFixed(2)}% · ${cur(p.cum)} of ${cur(total)} · ${p.paid ? 'Paid' : 'Projected'}`);
+    s += `<g class="hit" data-tip="${tip}" data-tip-sm><rect class="col" x="${Math.min(a, b).toFixed(1)}" y="${pt}" width="${Math.max(6, Math.abs(b - a)).toFixed(1)}" height="${ph}" fill="transparent"/><circle cx="${b.toFixed(1)}" cy="${y(p.pct).toFixed(1)}" r="${isEnd ? 5 : 3.5}" style="fill:var(${p.paid ? '--pr-coral' : '--pr-slate'})"/></g>`;
+  });
+  s += `<text class="lb" x="${(x(d1) + 10).toFixed(1)}" y="${(y(100) + 4).toFixed(1)}" style="fill:var(--ax-ink)">100%</text>`;
+  return `<div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Payment completion">${s}</svg></div>`;
+}
+
+const prxSpecs = cols => `<div class="prx-specs" style="grid-template-columns:repeat(${Math.min(cols.length, 3)},minmax(0,1fr))">${cols.map(c => `<div><p>${esc(c.h)}</p>${c.rows.map(([l, v, cls]) => `<div class="prx-sr"><span>${esc(l)}</span><b class="${cls || ''}">${v}</b></div>`).join('')}</div>`).join('')}</div>`;
+
+// the property's own facts, sorted into three columns
+function prxFactCols(d, cur) {
+  const cols = [{ h: 'Unit & price', rows: [] }, { h: 'Cost & value', rows: [] }, { h: 'Loan & key dates', rows: [] }];
+  for (const g of d.facts) for (const f of g) {
+    const L = f.label, col = /loan|balance after|cash on|date|turnover|last month|last payment|period/i.test(L) ? 2 : /contract|other charges|effective|settled|market|growth|cost|^vat$/i.test(L) ? 1 : 0;
+    const v = (/period/i.test(L) && typeof f.v === 'number' ? `${f.v} yrs` : factValue(L, f.v, cur)) + (typeof f.extra === 'number' ? ` <small>${cur(f.extra)}</small>` : '');
+    cols[col].rows.push([L, v, /growth/i.test(L) ? 'pos' : '']);
+  }
+  return cols.filter(c => c.rows.length);
+}
+
+function prxSchedule(s) {
+  const paid = s.filter(x => x.paid), next = s.find(x => !x.paid);
+  const list = P.sched === 'next' ? s.filter(x => !x.paid).slice(0, 12) : P.sched === 'paid' ? paid : s;
+  const st = s.some(y => y.stage);
+  return `<details class="b-card" data-dk="pr-sched"${P.open['pr-sched'] ? ' open' : ''}><summary>Payment schedule</summary>
+    <div class="h-seg seg-pill" style="margin:2px 0 10px">${[['next', 'Next 12'], ['all', `All ${fmtN(s.length)}`], ['paid', `Paid ${fmtN(paid.length)}`]].map(([k, l]) => `<button data-psched="${k}" class="${P.sched === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="b-scroll"><table class="b-t"><thead><tr><th>Date</th><th class="r">Payment</th>${st ? '<th>Stage</th>' : ''}<th>Status</th></tr></thead><tbody>
+    ${list.map(x => `<tr class="${x === next ? 'pd-next' : ''}"><td style="white-space:nowrap">${dayLabel(x.date)}</td><td class="r">${php(x.amount)}</td>${st ? `<td>${esc(x.stage)}</td>` : ''}<td>${x.paid ? '✓ Paid' : x === next ? 'Next' : 'Upcoming'}</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+
+function prxProperty(d, k, title) {
+  const s = [...d.schedule].sort((a, b) => a.date - b.date), paid = s.filter(x => x.paid), next = s.find(x => !x.paid);
+  const cost = factOf(d, 'Effective Total Cost') ?? factOf(d, 'Total Contract Price'), market = factOf(d, 'Estimate Total Market') ?? factOf(d, 'Current Market Price');
+  const size = factOf(d, 'Unit Size'), settled = factOf(d, 'Settled Amount') ?? paid.reduce((a, x) => a + x.amount, 0);
+  const allFacts = d.facts.flat(), loanF = allFacts.find(f => /loan$/i.test(f.label) && typeof f.v === 'number');
+  const loanName = loanF ? (/pag/i.test(loanF.label) ? 'Pag-IBIG loan' : 'Bank loan') : '';
+  const rate = prxFind(d, /loan rate/i), yrs = prxFind(d, /loan period/i), mo = factOf(d, 'Monthly Loan Payment'), cashBal = factOf(d, 'Cash on Balance');
+  const K = prxK('₱'), eb = [d.sub, typeof size === 'number' ? `${money(size, Number.isInteger(size) ? 0 : 2)} sqm` : ''].filter(Boolean).join(' · ') || title;
+  // rental figures for a let property, from the real sheet
+  const rt = P.data.real && P.data.real.props, rc = n => (rt ? rt.head.indexOf(n) : -1), rr = rt ? rt.rows.find(r => String(r[0]).trim() === title) : null;
+  const inc = rr && rc('Income') >= 0 ? +rr[rc('Income')] || 0 : 0, yIdx = rc('Gross Yield');
+  const settledPc = cost ? settled / cost : 0, done = cost && settled >= cost - 1;
+  let h = prxMast(eb, cost != null ? php(cost) : php(market || 0),
+    market != null && cost != null ? `${market >= cost ? 'Est. market value' : 'Market value'} ${php(market)}` : '', market >= cost, [
+      cost != null ? ['Total cost', php(cost)] : null,
+      s.length || settled ? ['Paid so far', php(settled), done ? 'Fully paid' : `${prxPc(settledPc)}${s.length ? ` · ${fmtN(paid.length)} of ${fmtN(s.length)} payments` : ''}`, '', 'cor'] : null,
+      next ? ['Next payment', php(next.amount), dayLabel(next.date), 'cor'] : null,
+      !s.length && factOf(d, 'Full Settlement') ? ['Fully paid', dayLabel(factOf(d, 'Full Settlement'))] : null,
+      inc ? ['Net rent a month', php(inc), yIdx >= 0 && rr[yIdx] ? `${prxPc(+rr[yIdx], 1)} net yield` : ''] : null]);
+  // funding: paid, remaining down payment, cash on balance and the loan; a settled property shows its cost build-up instead
+  if (loanF && cost) {
+    const rem = Math.max(0, cost - settled - (cashBal || 0) - loanF.v);
+    h += prxFunding('Contract funding', ['Contract', K(cost)], 'Proportional funding breakdown',
+      [rate != null ? `${prxPc(rate)}` : '', yrs ? `for ${yrs} yrs` : '', mo ? `· <strong>${php(mo)} / mo</strong>` : ''].filter(Boolean).join(' '),
+      [{ k: 'Paid so far', short: 'Paid share', v: settled, c: 'var(--pr-coral)', hi: 1 }, { k: 'Remaining DP', v: rem, c: 'var(--pr-sand)' },
+       { k: 'Cash on balance', v: cashBal || 0, c: 'var(--pr-slate)' }, { k: loanName, v: loanF.v, c: 'var(--pr-steel)', hi: 1 }], php, cost);
+  } else if (cost) {
+    const ex = n => (d.facts.flat().find(f => f.label === n) || {}).v ?? null;
+    const net = ex('Net Contract Price'), vat = ex('VAT'), oth = ex('Other Charges Amount') ?? ex('Other Charges'), eff = factOf(d, 'Effective Price');
+    if (net && vat != null && oth != null) h += prxFunding('Cost build-up', ['Total cost', K(cost)], 'Price breakdown', eff ? `Effective <strong>${php(eff)} / sqm</strong>` : '',
+      [{ k: 'Net contract price', short: 'Contract', v: net, c: 'var(--pr-steel)', hi: 1 }, { k: 'VAT', v: vat, c: 'var(--pr-slate)' }, { k: 'Other charges', v: oth, c: 'var(--pr-sand)' }], php, cost);
+  }
+  // yearly value
+  const t = d.yearly;
+  if (t && t.rows.length) {
+    const c = n => t.head.indexOf(n), rows = t.rows.filter(r => typeof r[c('Year')] === 'number');
+    const mkt = rows.map(r => +r[c('Est Market Value')] || 0), gain = rows.map(r => +r[c('Paper Gain')] || 0), yrsL = rows.map(r => r[c('Year')]);
+    if (rows.length && mkt.some(v => v > 0)) h += prxSec(`Yearly progress · ${yrsL[0]}–${yrsL[yrsL.length - 1]}`, 'Estimated market value of what has been paid in, split into the amount paid and the paper gain on top. Hover a year for the figures.',
+      prxLeg('Paid in', 'var(--pr-steel)') + prxLeg('Paper gain (stacked)', 'var(--pr-coral)'),
+      prxArea(yrsL, [{ name: 'Paid in', c: 'var(--pr-steel)', soft: 'var(--pr-steel-s)', vals: mkt.map((v, i) => v - gain[i]) }, { name: 'Paper gain', c: 'var(--pr-coral)', soft: 'var(--pr-coral-s)', vals: gain }], K,
+        yrsL.map((yr, i) => `${yr} · Est. market value ${php(mkt[i])} · Paper gain ${php(gain[i])}`)));
+  }
+  // next twelve payments
+  if (next) {
+    const up = s.filter(x => !x.paid).slice(0, 12), rw = prxRunway(up, php, K), reg = rw.regular[0];
+    h += prxSec(`12-month payment runway · ${prxMon(up[0].date)} – ${prxMon(up[up.length - 1].date)}`,
+      [reg ? `Regular payments of ${php(reg.amount)}` : '', ...rw.lumps.map(x => `lump sum of ${php(x.amount)} on ${dayLabel(x.date)}`)].filter(Boolean).join('; '),
+      (reg ? prxLeg(`Regular (${php(reg.amount)})`, 'var(--pr-steel)', 'dot') : '') + (rw.lumps.length ? prxLeg(`Lump sum (${php(rw.lumps[0].amount)})`, 'var(--pr-coral)', 'dia') : ''), rw.svg);
+    // completion including the loan: the schedule already carries the loan payments after turnover
+    const loanAt = mo ? s.findIndex(x => Math.abs(x.amount - mo) < 1) : -1;
+    const tot = s.reduce((a, x) => a + x.amount, 0), paidAmt = paid.reduce((a, x) => a + x.amount, 0);
+    h += prxSec(`Payment completion${loanName ? ` incl. ${loanName.replace(/^Bank/, 'bank')}` : ''} · ${prxMon(s[0].date)} – ${prxMon(s[s.length - 1].date)}`,
+      `Share of all ${fmtN(s.length)} scheduled payments (${php(tot)}${loanName ? `, ${loanName.replace(/^Bank/, 'bank')} payments included` : ''}). <strong style="color:var(--pr-coral)">${prxPc(paidAmt / tot)} paid</strong> so far.`,
+      prxLeg(`Paid (${prxMon(s[0].date)} – ${prxMon(paid.length ? paid[paid.length - 1].date : s[0].date)})`, 'var(--pr-coral)', 'ln') + prxLeg(`Projected to ${prxMon(s[s.length - 1].date)} (100%)`, 'var(--pr-slate)', 'dash'),
+      prxCompletion(s, php, loanAt, loanName));
+  }
+  const cols = prxFactCols(d, php);
+  if (cols.length) h += prxSec('Property specifications', '', `<span class="prx-rn">${esc([title, d.sub].filter(Boolean).join(' · '))}</span>`, prxSpecs(cols));
+  h += propPhotos(k);
+  if (s.length) h += prxSchedule(s);
+  if (d.build) h += invMore('pr-build', 'Price build-up', pdTableHTML(d.build, php));
+  if (d.yearly) h += invMore('pr-year', 'Yearly progress as a table', pdTableHTML(d.yearly, php));
+  if (d.lots) h += invMore('pr-lots', 'Lot price list', pdTableHTML(d.lots, php, { mark: r => d.sub === `Block ${r[1]}, Lot ${r[2]}` && String(r[0]).endsWith('1') }));
+  return h;
+}
+
+function prxOverview(d) {
+  const real = d.real, t = real.props, c = n => t.head.indexOf(n), tot = t.total || [], num = v => (typeof v === 'number' ? v : +String(v || '').replace(/,/g, '') || 0);
+  const IDS = { 'Shore 3': 'shr', 'Uptown Modern': 'upt', Sereneo: 'ser' }, COL = ['var(--pr-steel)', 'var(--pr-coral)', 'var(--pr-slate)', 'var(--pr-sand)', 'var(--pr-sage)'];
+  const car = d.car.vehicles, cv = car.head.indexOf('Current Value (RM)');
+  const carsPhp = (P.data.acct || []).filter(r => /vehicle/i.test(r.Subclass || '')).reduce((a, r) => a + (r['Peso Value'] || 0), 0);
+  const mv = num(tot[c('Total Market Value')]), bought = num(tot[c('Price Bought')]);
+  const rented = t.rows.filter(r => num(r[c('Income')]) > 0), net = num(tot[c('Income')]);
+  const gross = Math.round(rented.reduce((a, r) => a + num(r[c('Income')]) + num(r[c('Monthly Dues')]), 0) / 100) * 100;
+  let h = prxMast(`${fmtN(t.rows.length)} properties${car.rows.length ? ` · ${fmtN(car.rows.length)} vehicles` : ''}`, php(mv),
+    bought ? `${mv >= bought ? '+' : '−'}${php(Math.abs(mv - bought))} vs price bought` : '', mv >= bought, [
+      ['Price bought', php(bought)], ['Settled market value', php(num(tot[c('Settled Market Value')]))],
+      net ? ['Net rent a month', php(net), gross ? `${php(gross)} gross` : ''] : null,
+      car.total ? ['Vehicles', rm(car.total[cv]), carsPhp ? php(carsPhp) : ''] : null]);
+  const segs = t.rows.map((r, i) => ({ k: String(r[0]), short: String(r[0]), v: num(r[c('Total Market Value')]), c: COL[i % COL.length], hi: 1, go: IDS[String(r[0]).trim()] || '' }));
+  if (carsPhp) segs.push({ k: 'Vehicles', v: carsPhp, c: COL[segs.length % COL.length], go: 'car' });
+  h += prxFunding('Market value by asset', ['Total', prxK('₱')(segs.reduce((a, x) => a + x.v, 0))], 'Share of total value', 'Properties at market value; vehicles in pesos', segs, php);
+  // one column per property
+  const cols = t.rows.map(r => ({ h: String(r[0]), rows: [
+    ['Location', esc(String(r[c('Location')] || '—'))], ['Type', esc(String(r[c('Type')] || '—'))],
+    ['Market value', php(num(r[c('Total Market Value')]))], ['Price bought', php(num(r[c('Price Bought')]))],
+    ...(num(r[c('Income')]) ? [['Net rent a month', php(num(r[c('Income')]))]] : [])] }));
+  if (cols.length) h += prxSec('Properties', '', '', prxSpecs(cols));
+  if (real.returns.length) h += prxSec('Pacific Residences returns', '', '', prxSpecs([{ h: 'Returns', rows: real.returns.map(f => [f.label, /return/i.test(f.label) && f.v < 100 ? +(f.v * 100).toFixed(1) + '%' : /years/i.test(f.label) ? f.v : php(f.v)]) }]));
+  const relabel = { Income: 'Net Income', 'Gross Yield': 'Net Yield' };
+  h += invMore('pr-real', 'All properties as a table', pdTableHTML({ ...t, head: t.head.map(x => relabel[x] || x) }, php, { drop: ['Class', 'Parking'] }));
+  h += invMore('pr-tx', 'Transactions', pdTableHTML(real.tx, php, { drop: ['Class', 'Parking', 'Size', 'Location'] }));
+  return h;
+}
+
+function prxCars(d) {
+  const c = d.car, v = c.vehicles, hv = n => v.head.indexOf(n), val = n => (c.loan.find(f => f.label.startsWith(n)) || {}).v;
+  const sc = c.schedule, sh = sc ? sc.head : [], si = n => sh.indexOf(n), paidN = +val('Installments Paid') || 0;
+  const K = prxK('RM '), rm2 = n => rm(n, Math.abs(n) < 1e4 && !Number.isInteger(n) ? 2 : 0);
+  const otr = v.total ? +v.total[hv('OTR Cost (RM)')] : 0, now = v.total ? +v.total[hv('Current Value (RM)')] : 0;
+  const principal = +val('Principal') || 0, left = +val('Principal Left') || 0, inst = +val('Installment (RM)') || 0;
+  const rows = sc ? sc.rows.filter(r => typeof r[si('Due Date')] === 'number') : [], next = rows[paidN];
+  let h = prxMast(`${fmtN(v.rows.length)} vehicle${v.rows.length === 1 ? '' : 's'} · Penang`, rm(now), otr ? `Bought for ${rm(otr)}` : '', false, [
+    ['Loan principal left', rm(left), esc(String(val('Lender') || ''))],
+    next ? ['Next installment', rm2(+next[si('Installment (RM)')]), dayLabel(next[si('Due Date')]), 'cor'] : null,
+    ['Early settlement', rm(+val('Early Settlement') || 0)],
+    ['Installments paid', `${fmtN(paidN)} of ${fmtN(rows.length || +val('Term') || 0)}`]]);
+  if (otr) h += prxFunding('Vehicle funding', ['Bought for', K(otr)], `${val('Vehicle') || 'Car'} loan · ${val('Lender') || ''}`,
+    [val('Flat Rate') != null ? `${prxPc(+val('Flat Rate'))} flat` : '', val('Term') ? `for ${val('Term')} months` : '', inst ? `· <strong>${rm(inst)} / mo</strong>` : ''].filter(Boolean).join(' '),
+    [{ k: 'Paid in cash', short: 'Cash', v: otr - principal, c: 'var(--pr-coral)', hi: 1 }, { k: 'Loan repaid', v: principal - left, c: 'var(--pr-sand)' }, { k: 'Loan principal left', short: 'Loan left', v: left, c: 'var(--pr-steel)', hi: 1 }], rm, otr);
+  // projected value by year: OTR × (1 − first-year drop) × (1 − yearly rate) for each year after, as in the car sheet
+  const vs = v.rows.filter(r => typeof r[hv('Purchase Date')] === 'number' && +r[hv('OTR Cost (RM)')] > 0);
+  if (vs.length) {
+    const y0 = Math.min(...vs.map(r => serialDate(r[hv('Purchase Date')]).getUTCFullYear())), years = Array.from({ length: 8 }, (_, i) => y0 + i);
+    const valueAt = (r, yr) => { const held = Math.max(0, (Date.UTC(yr, 11, 31) - serialDate(r[hv('Purchase Date')]).getTime()) / 864e5 / 365.25);
+      return +r[hv('OTR Cost (RM)')] * (1 - (+r[hv('Year 1 Drop')] || 0)) ** Math.min(held, 1) * (1 - (+r[hv('Annual Rate (Yr 2+)')] || 0)) ** Math.max(held - 1, 0); };
+    const CL = [['var(--pr-steel)', 'var(--pr-steel-s)'], ['var(--pr-coral)', 'var(--pr-coral-s)'], ['var(--pr-slate)', 'rgba(124,135,148,.14)'], ['var(--pr-sand)', 'rgba(196,183,166,.2)']];
+    const layers = vs.map((r, i) => ({ name: String(r[0]), c: CL[i % 4][0], soft: CL[i % 4][1], vals: years.map(yr => valueAt(r, yr)) }));
+    h += prxSec(`Projected value · ${years[0]}–${years[years.length - 1]}`, 'Year-end value of each vehicle, using the car sheet’s first-year drop and yearly depreciation. Hover a year for the figures.',
+      layers.map(l => prxLeg(l.name, l.c)).join(''), prxArea(years, layers, K, years.map((yr, i) => `${yr} · ${layers.map(l => `${l.name} ${rm(l.vals[i])}`).join(' · ')}`)));
+  }
+  if (next) {
+    const sched = rows.map((r, i) => ({ date: r[si('Due Date')], amount: +r[si('Installment (RM)')] || 0, paid: i < paidN }));
+    const up = sched.filter(x => !x.paid).slice(0, 12), rw = prxRunway(up, rm2, K);
+    h += prxSec(`12-month installment runway · ${prxMon(up[0].date)} – ${prxMon(up[up.length - 1].date)}`, `${val('Vehicle') || 'Car'} loan installments of ${rm2(inst)}, due on the ${serialDate(up[0].date).getUTCDate()}th`,
+      prxLeg(`Installment (${rm2(inst)})`, 'var(--pr-steel)', 'dot'), rw.svg);
+    const buy = Math.min(...vs.map(r => r[hv('Purchase Date')])), all = [{ date: buy, amount: otr - principal, paid: true }, ...sched];
+    const tot = all.reduce((a, x) => a + x.amount, 0), paidAmt = all.filter(x => x.paid).reduce((a, x) => a + x.amount, 0);
+    h += prxSec(`Payment completion incl. car loan · ${prxMon(all[0].date)} – ${prxMon(all[all.length - 1].date)}`,
+      `Cash paid at purchase plus every loan installment (${rm(tot)}). <strong style="color:var(--pr-coral)">${prxPc(paidAmt / tot)} paid</strong> so far.`,
+      prxLeg('Paid', 'var(--pr-coral)', 'ln') + prxLeg(`Projected to ${prxMon(all[all.length - 1].date)} (100%)`, 'var(--pr-slate)', 'dash'), prxCompletion(all, rm, 0, 'Car loan'));
+  }
+  const vCols = v.rows.map(r => ({ h: String(r[0]), rows: [['Model year', esc(String(r[hv('Model Year')] ?? '—'))], ['Owner', esc(String(r[hv('Owner')] || '—'))],
+    ['Purchase date', dayLabel(r[hv('Purchase Date')])], ['OTR cost', rm(+r[hv('OTR Cost (RM)')] || 0)], ['Current value', rm(+r[hv('Current Value (RM)')] || 0)],
+    ['Depreciation', `${rm(+r[hv('Total Depreciation (RM)')] || 0)} <small>${prxPc(+r[hv('Depreciation %')] || 0, 1)}</small>`], ['Paid by', esc(String(r[hv('Payment')] || '—'))], ['Plate', esc(String(r[hv('Plate')] || '—'))]] }));
+  const keep = ['Lender', 'Principal', 'Flat Rate', 'Term', 'Drawdown Date', 'Installment (RM)', 'Final Installment', 'Total Interest', 'Total Payable Left'];
+  const loanCol = { h: `${val('Vehicle') || 'Car'} loan`, rows: c.loan.filter(f => keep.some(k => f.label.startsWith(k))).map(f => [f.label.replace(' (RM)', ''), factValue(f.label, f.v, rm)]) };
+  h += prxSec('Vehicle specifications', '', '', prxSpecs([...vCols, loanCol]));
+  h += propPhotos('car');
+  if (sc) h += invMore('pr-loan', 'Loan schedule', pdTableHTML(sc, n => rm(n, 2), { mark: r => r === next }));
+  return h;
+}
+
 function renderProps() {
   const d = P.data, tabs = [['overview', 'Overview'], ['shr', 'Shore 3'], ['upt', 'Uptown Modern'], ['ser', 'Sereneo'], ['car', 'Cars']];
   if (!tabs.some(t => t[0] === P.prop)) P.prop = 'overview';
   const title = (tabs.find(t => t[0] === P.prop) || [])[1];
-  const body = P.prop === 'overview' ? overviewHTML(d) : P.prop === 'car' ? carHTML(d) : propertyHTML(d[P.prop], title);
-  return `<div class="inv-tabs pr-tabs"><div class="h-seg seg-pill" role="tablist" aria-label="Property">${tabs.map(([k, l]) => `<button data-pprop="${k}" class="${P.prop === k ? 'on' : ''}" aria-pressed="${P.prop === k}">${l}</button>`).join('')}</div></div>${body}`;
+  const body = P.prop === 'overview' ? prxOverview(d) : P.prop === 'car' ? prxCars(d) : prxProperty(d[P.prop], P.prop, title);
+  return `<div class="ivx-top prx-top"><div role="tablist" aria-label="Property">${tabs.map(([k, l]) => `<button class="acx-u${P.prop === k ? ' on' : ''}" data-pprop="${k}" aria-pressed="${P.prop === k}">${l}</button>`).join('')}</div></div>${body}`;
 }
 
 // Insurance charts: coverage (face amount) by insured person, and premiums falling due in the next 12 months.
@@ -5313,6 +5857,90 @@ function insCharts(t, c) {
       <div class="nw-legend">${legend}<span class="b-sub">Hover or tap a month for the policies</span></div>
     </div>`;
 }
+// ===== Insurance: editorial design (from the Insurance mockup). Masthead with cover by person, premiums due in the next
+// twelve months, the policy ledger (filter by person), the policy illustration chart, then payments and tables folded.
+const isxName = t => { const m = String(t).match(/^([^(—]+?)\s*(?:\(([^)]+)\))?\s*—\s*(\S+)/); return m ? `${m[1]} · ${m[2] || m[3]}` : String(t).split('—')[0].trim(); };
+const ISX_COL = ['--is-blue', '--is-coral', '--is-emerald', '--is-slate', '--is-sand'];
+
+function isxRunway(t, c, num, colOf) {
+  const now = serialDate(todaySerial()), y0 = now.getUTCFullYear(), m0 = now.getUTCMonth();
+  const months = Array.from({ length: 12 }, (_, k) => ({ y: y0 + Math.floor((m0 + k) / 12), m: (m0 + k) % 12, items: [] }));
+  for (const r of t.rows) {
+    const nx = r[c('Next Payment')]; if (typeof nx !== 'number') continue;
+    for (let k = 0; k < 2; k++) {
+      const d = serialDate(nx), dy = d.getUTCFullYear() + k, idx = (dy - y0) * 12 + d.getUTCMonth() - m0;
+      if (idx >= 0 && idx < 12) months[idx].items.push({ r, date: nx + Math.round(k * 365.25), amt: num(r[c('Yearly Premium')]) });
+    }
+  }
+  const total = months.reduce((a, mo) => a + mo.items.reduce((b, x) => b + x.amt, 0), 0);
+  const W = 1280, H = 132, pl = 48, pr = 48, mid = 80, step = (W - pl - pr) / 11;
+  let s = `<line x1="${pl}" x2="${W - pr}" y1="${mid}" y2="${mid}" style="stroke:var(--ax-rule)" stroke-width="2"/>`;
+  months.forEach((mo, i) => {
+    const cx = pl + i * step, amt = mo.items.reduce((a, x) => a + x.amt, 0), lab = `${MON[mo.m]} '${String(mo.y).slice(2)}`;
+    if (amt) {
+      const tip = `${dayLabel(mo.items[0].date)} · ${php(amt)} due\n` + mo.items.map(x => `${x.r[c('Insured')]} · ${x.r[c('Povider')] || ''} (No. ${x.r[c('Policy No.')]}): ${php(x.amt)}`).join('\n');
+      s += `<g class="hit" data-tip="${esc(tip)}" data-tip-sm><line x1="${cx}" x2="${cx}" y1="${mid}" y2="${mid - 24}" style="stroke:var(--is-coral)" stroke-width="1.8"/><rect x="${cx - 8.5}" y="${mid - 32.5}" width="17" height="17" transform="rotate(45 ${cx} ${mid - 24})" style="fill:var(--is-coral)"/></g>
+        <text class="lb" x="${cx}" y="${mid - 45}" text-anchor="middle" style="fill:var(--is-coral);font-size:11px">${php(amt)}</text>`;
+    } else s += `<g class="hit" data-tip="${esc(`${MON[mo.m]} ${mo.y}: no premiums due`)}" data-tip-sm><circle cx="${cx}" cy="${mid}" r="10" fill="transparent"/><circle cx="${cx}" cy="${mid}" r="4" style="fill:var(--ax-card);stroke:var(--ax-ink3)" stroke-width="1.4"/></g>`;
+    s += `<text class="xl" x="${cx}" y="${mid + 28}" text-anchor="middle" style="${amt ? 'fill:var(--is-coral);font-weight:700' : ''}">${lab}</text>`;
+  });
+  const due = months.filter(mo => mo.items.length);
+  const span = `${MON[months[0].m]} '${String(months[0].y).slice(2)} – ${MON[months[11].m]} '${String(months[11].y).slice(2)}`;
+  return prxSec('Premiums due · next 12 months',
+    total ? `<strong style="color:var(--is-coral)">${php(total)} total upcoming</strong> · ${span}` : `No premiums due · ${span}`,
+    `<span><i class="dot hollow"></i>Nothing due</span>${due.map(mo => `<span><i class="dia" style="background:var(--is-coral)"></i>${dayLabel(mo.items[0].date)} (${php(mo.items.reduce((a, x) => a + x.amt, 0))})</span>`).join('')}`.replace(/^/, '').replace(/<span><i class="dot hollow"><\/i>/, '<span><i class="dot hollow"></i>'),
+    `<div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Premiums due in the next twelve months">${s}</svg></div>`);
+}
+
+// a policy illustration: cash value against the benefit, by age, with the paid-up year and today marked
+function isxIll(ills, pays, t, c) {
+  if (!ills.length) return '';
+  const ill = ills[P.ill] || ills[0], h = ill.table.head, col = res => { for (const re of res) { const i = h.findIndex(x => re.test(String(x))); if (i >= 0) return i; } return -1; };
+  const iY = col([/^policy year/i]), iA = col([/age/i]), iV = col([/cash surrender/i, /total living/i, /guaranteed cash/i]), iB = col([/life insurance benefit/i, /total death/i, /death benefit/i]);
+  const iP = col([/annual premium/i, /premium/i]), cumP = iP >= 0 && /cumulative/i.test(String(h[iP]));
+  const rows = ill.table.rows.filter(r => typeof r[iY] === 'number' && typeof r[iV] === 'number');
+  if (iV < 0 || rows.length < 2) return '';
+  const X = r => (iA >= 0 && typeof r[iA] === 'number' ? r[iA] : r[iY]), xl = iA >= 0 ? 'Age' : 'Year';
+  const prem = rows.map((r, k) => (iP < 0 ? 0 : cumP ? (+r[iP] || 0) - (k ? +rows[k - 1][iP] || 0 : 0) : +r[iP] || 0));
+  const lastPay = prem.reduce((m, v, k) => (v > 0 ? k : m), -1);
+  const who = ill.title.split(/[—(]/)[0].trim(), polNo = (t.rows.find(r => String(r[c('Insured')]) === who && ill.title.includes(String(r[c('Povider')] || '').split(' ')[0])) || [])[c('Policy No.')];
+  const paidYrs = polNo ? pays.rows.filter(p => String(p[1]) === String(polNo)).length : 0;
+  const W = 1280, H = 355, L = 70, R = 72, T = 36, B = 40, pw = W - L - R, ph = H - T - B;
+  const xs = rows.map(X), x0 = Math.min(...xs), x1 = Math.max(...xs), vals = rows.map(r => +r[iV]), bens = iB >= 0 ? rows.map(r => +r[iB] || 0) : [];
+  const { top, step } = prxNice(Math.max(...vals, ...bens), 5);
+  const x = v => L + (v - x0) / (x1 - x0 || 1) * pw, y = v => T + (1 - v / top) * ph;
+  let s = '';
+  for (let v = 0; v <= top + step / 2; v += step) s += `<line class="${v ? 'g' : 'z'}" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ax" x="${L - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v ? phpM(v) : '₱0'}</text>`;
+  if (bens.length) {
+    const flat = bens.every(v => v === bens[0]);
+    s += `<polyline points="${rows.map((r, k) => `${x(X(r)).toFixed(1)},${y(bens[k]).toFixed(1)}`).join(' ')}" fill="none" style="stroke:var(--is-blue)" stroke-width="1.6" stroke-dasharray="6,4"/>`;
+    if (flat) s += `<text class="lb" x="${W - R}" y="${(y(bens[0]) - 8).toFixed(1)}" text-anchor="end" style="fill:var(--is-blue)">${esc(String(h[iB]))} · ${php(bens[0])}</text>`;
+  }
+  if (lastPay >= 0 && lastPay < rows.length - 1) {
+    const px = x(X(rows[lastPay]));
+    s += `<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="${T}" y2="${y(0)}" style="stroke:var(--is-coral)" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <text class="lb" x="${(px + 8).toFixed(1)}" y="${T + 14}" style="fill:var(--is-coral)">Paid-up · no premiums after</text>
+      <text class="ax" x="${(px + 8).toFixed(1)}" y="${T + 27}">Year ${rows[lastPay][iY]}${iA >= 0 ? ` / Age ${rows[lastPay][iA]}` : ''} (${php(vals[lastPay])} value)</text>`;
+  }
+  const pts = rows.map((r, k) => `${x(X(r)).toFixed(1)},${y(vals[k]).toFixed(1)}`).join(' ');
+  s += `<polygon points="${x(x0).toFixed(1)},${y(0)} ${pts} ${x(x1).toFixed(1)},${y(0)}" style="fill:var(--is-emerald-s)"/><polyline points="${pts}" fill="none" style="stroke:var(--is-emerald)" stroke-width="2.3"/>`;
+  const nowK = paidYrs ? rows.findIndex(r => r[iY] === paidYrs) : -1;
+  const lblEvery = Math.max(1, Math.ceil(rows.length / 12));
+  rows.forEach((r, k) => {
+    const cx = x(X(r)), key = k === 0 || k === lastPay || k === rows.length - 1 || k === nowK;
+    const tip = `Policy year ${r[iY]}${iA >= 0 ? ` · Age ${r[iA]}` : ''}${k === nowK ? ' (now)' : ''}\n${iP >= 0 ? `${cumP ? 'Premiums paid to date' : 'Premium'} ${php(+r[iP] || 0)} · ` : ''}${h[iV]} ${php(vals[k])}${iB >= 0 ? `\n${h[iB]} ${php(bens[k])}` : ''}`;
+    s += `<g class="hit" data-tip="${esc(tip)}" data-tip-sm><circle cx="${cx.toFixed(1)}" cy="${y(vals[k]).toFixed(1)}" r="10" fill="transparent"/><circle cx="${cx.toFixed(1)}" cy="${y(vals[k]).toFixed(1)}" r="${key ? 4.5 : 2.8}" style="fill:var(${k === lastPay || k === nowK ? '--is-coral' : '--is-emerald'})"/></g>`;
+    if (k % lblEvery === 0 || k === lastPay || k === rows.length - 1) {
+      const near = rows.some((q, j) => j !== k && (j === lastPay || j === rows.length - 1) && Math.abs(x(X(q)) - cx) < 40 && k !== lastPay && k !== rows.length - 1);
+      if (!near) s += `<text class="xl" x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" style="${k === lastPay ? 'fill:var(--is-coral);font-weight:700' : ''}">${xl} ${X(r)}</text>`;
+    }
+  });
+  const tabs = ills.length > 1 ? `<div class="nx-tabs" role="tablist" aria-label="Illustration">${ills.map((q, k) => `<button class="acx-u${q === ill ? ' on' : ''}" data-pill="${k}" aria-pressed="${q === ill}">${esc(isxName(q.title))}</button>`).join('')}</div>` : '';
+  return prxSec(`Policy illustration · ${who}${polNo ? ` (No. ${polNo})` : ''}`,
+    `${esc(String(h[iV]))}${iB >= 0 ? ` vs ${esc(String(h[iB]).toLowerCase())}` : ''} · ${xl} ${x0} → ${x1}`, tabs,
+    `<div class="prx-leg nx-leg">${prxLeg(String(h[iV]), 'var(--is-emerald)', 'ln')}${iB >= 0 ? prxLeg(String(h[iB]), 'var(--is-blue)', 'dash') : ''}</div><div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ill.title)}">${s}</svg></div>`);
+}
+
 function renderIns() {
   const t = P.data.ins.policies, c = n => t.head.findIndex(h => h.startsWith(n)), q = P.q.toLowerCase();
   const people = new Set(t.rows.map(r => r[c('Insured')]));
@@ -5321,8 +5949,6 @@ function renderIns() {
   const soon = [...t.rows].filter(r => typeof r[c('Next Payment')] === 'number').sort((a, b) => a[c('Next Payment')] - b[c('Next Payment')]);
   const nextDate = soon.length ? soon[0][c('Next Payment')] : null, nextDue = soon.filter(r => r[c('Next Payment')] === nextDate);
   const pays = P.data.ins.payments, ills = P.data.ins.ills, ill = ills[P.ill] || ills[0];
-  // Special paid-up bonus: from the policy's illustration (its "Special Paid-up Bonus" column), the latest amount
-  // up to the policy years paid so far, so the actual figures typed in from Sun Life's notices show here.
   const bonusOf = r => {
     const who = String(r[c('Insured')]), prov = String(r[c('Povider')] || '');
     const x = ills.find(s => s.title.startsWith(who) && s.title.includes(prov));
@@ -5338,91 +5964,168 @@ function renderIns() {
   const addB = (a, v) => showB && iB > 0 ? [...a.slice(0, iB), v, ...a.slice(iB)] : a;
   const polTable = { head: addB(t.head.map(h => h.replace('Povider', 'Provider')), 'Special Paid-Up Bonus'), rows: list.map(r => addB(r, bon[t.rows.indexOf(r)])),
     total: q || P.insWho || !t.total ? null : addB(t.total, bon.reduce((a, v) => a + (+v || 0), 0)) };
-  // v2: one card per policy (as in the mockup), people as pills, charts side by side, history folded
   const num = v => (typeof v === 'number' ? v : +String(v ?? '').replace(/,/g, '') || 0);
   const today = todaySerial(), who = r => String(r[c('Insured')]);
-  const byFace = [...people].sort((x, y) => t.rows.filter(r => r[c('Insured')] === y).reduce((a, r) => a + num(r[c('Face Amount')]), 0) - t.rows.filter(r => r[c('Insured')] === x).reduce((a, r) => a + num(r[c('Face Amount')]), 0) || String(x).localeCompare(String(y)));
-  const colOf = k => `var(--viz${(byFace.indexOf(k) % 6) + 1})`;
-  // shortest prefix that tells the people apart (Elmer, Ellie, Evan → Elm, Ell, Ev)
-  const tag = k => { const n = String(k), o = [...people].map(String).filter(x => x !== n); for (let L = 1; L <= n.length; L++) if (!o.some(x => x.slice(0, L).toLowerCase() === n.slice(0, L).toLowerCase())) return n.slice(0, L); return n.slice(0, 3); };
+  const faceOf = k => t.rows.filter(r => r[c('Insured')] === k).reduce((a, r) => a + num(r[c('Face Amount')]), 0);
+  const byFace = [...people].sort((x, y) => faceOf(y) - faceOf(x) || String(x).localeCompare(String(y)));
+  const colOf = k => `var(${ISX_COL[byFace.indexOf(k) % ISX_COL.length]})`;
   const paysOf = r => pays.rows.filter(p => String(p[1]) === String(r[c('Policy No.')]));
-  const status = r => {
+  const chip = r => {
     const nx = r[c('Next Payment')];
     if (typeof nx !== 'number') return '';
     const d = nx - today;
-    return d < 0 ? `<span class="h-pill bad">Overdue ${fmtN(-d)} day${d === -1 ? '' : 's'}</span>` : d <= 30 ? `<span class="h-pill warn">Due in ${fmtN(d)} day${d === 1 ? '' : 's'}</span>` : '<span class="h-pill good">✓ Paid</span>';
+    return d < 0 ? `<span class="is-chip dn">Overdue ${fmtN(-d)} day${d === -1 ? '' : 's'}</span>` : d <= 30 ? `<span class="is-chip due">Due in ${fmtN(d)} day${d === 1 ? '' : 's'}</span>` : '<span class="is-chip up">✓ Paid</span>';
   };
-  const cards = list.map(r => {
+  const tot = t.total || [], cover = num(tot[c('Face Amount')]) || t.rows.reduce((a, r) => a + num(r[c('Face Amount')]), 0);
+  const cash = num(tot[c('Cash Surrender Value')]) || t.rows.reduce((a, r) => a + num(r[c('Cash Surrender Value')]), 0);
+  const prem = num(tot[c('Yearly Premium')]) || t.rows.reduce((a, r) => a + num(r[c('Yearly Premium')]), 0);
+  const paidAll = pays.total ? num(pays.total[2]) : pays.rows.reduce((a, p) => a + num(p[2]), 0);
+  const polsOf = k => t.rows.filter(r => r[c('Insured')] === k).length;
+  const pc = v => +(v / (cover || 1) * 100).toFixed(1) + '%';
+  const sel = k => (P.insWho && P.insWho !== k ? ' dim' : '');
+  // masthead: cover by person as a thin bar and a donut, both click to filter
+  const bar = byFace.map(k => `<span class="is-seg${sel(k)}" style="width:${(faceOf(k) / (cover || 1) * 100).toFixed(3)}%;background:${colOf(k)}" data-pins="${esc(String(k))}" data-tip="${esc(`${k} · ${pc(faceOf(k))} (${php(faceOf(k))})\nClick to show only ${k}'s ${polsOf(k) === 1 ? 'policy' : 'policies'}`)}" data-tip-sm></span>`).join('');
+  const leg = byFace.map(k => `<button class="is-lg${sel(k)}" data-pins="${esc(String(k))}"><i style="background:${colOf(k)}"></i>${esc(String(k))} ${pc(faceOf(k))} (${php(faceOf(k))})</button>`).join('');
+  const R = 68, C = 2 * Math.PI * R;
+  let off = 0;
+  const ring = byFace.map(k => { const dl = faceOf(k) / (cover || 1) * C, h = `<circle class="${sel(k).trim()}" cx="90" cy="90" r="${R}" style="stroke:${colOf(k)};stroke-width:${P.insWho === k ? 18 : 15}px" stroke-dasharray="${Math.max(dl - 1.8, 1).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-pins="${esc(String(k))}" data-tip="${esc(`${k} · ${pc(faceOf(k))}\n${php(faceOf(k))} (click to filter)`)}" data-tip-sm/>`; off += dl; return h; }).join('');
+  const centre = P.insWho ? [phpM(faceOf(P.insWho)), `${P.insWho} (${pc(faceOf(P.insWho))})`] : [phpM(cover), 'Click to filter'];
+  const nextAmt = nextDue.reduce((a, r) => a + num(r[c('Yearly Premium')]), 0);
+  let h = `<section class="acx-card is-mast"><div class="is-ml">
+      <p class="acx-eb">Total cover · ${fmtN(t.rows.length)} ${t.rows.length === 1 ? 'policy' : 'policies'} · ${fmtN(people.size)} ${people.size === 1 ? 'person' : 'people'}</p>
+      <span class="acx-hero">${php(cover)}</span>
+      ${people.size > 1 ? `<div class="is-bar">${bar}</div><div class="is-lgs">${leg}</div>` : ''}
+      <div class="is-kp">
+        <div><p>Yearly premiums</p><b>${php(prem)}</b><small>${php(prem / 12)}/mo avg</small></div>
+        <div><p>Paid so far</p><b>${php(paidAll)}</b>${cash ? `<small style="color:var(--is-emerald)">Cash value ${php(cash)}</small>` : ''}</div>
+        ${nextDate ? `<div><p>Next due</p><b style="color:var(--is-coral)">${dayLabel(nextDate)}</b><small>${php(nextAmt)} for ${nextDue.map(r => esc(String(r[c('Insured')]))).join(' & ')}</small></div>` : ''}
+      </div></div>
+    <div class="is-mr"><div class="prx-ring is-ring"><svg viewBox="0 0 180 180" role="img" aria-label="Cover by person">${ring}</svg><div><span>Total cover</span><b>${centre[0]}</b><small>${esc(centre[1])}</small></div></div>
+      <div class="prx-ll"><p>Coverage allocation</p>${byFace.map(k => `<button class="prx-li${sel(k)}" data-pins="${esc(String(k))}"><span><i style="background:${colOf(k)}"></i>${esc(String(k))}</span><b>${phpM(faceOf(k))} · ${Math.round(faceOf(k) / (cover || 1) * 100)}%</b></button>`).join('')}</div></div>
+  </section>`;
+  h += isxRunway(t, c, num, colOf);
+  // policy ledger
+  const fact = (l, v, st) => `<div><p>${l}</p><b${st ? ` style="${st}"` : ''}>${v}</b></div>`;
+  const rows = list.map(r => {
     const i = t.rows.indexOf(r), yrs = num(r[c('Years to Pay')]), pl = paysOf(r), done = Math.min(yrs || pl.length, pl.length);
-    const paidAmt = pl.reduce((a, p) => a + num(p[2]), 0) || num(r[c('Paid')]);
-    const fact = (l, v) => `<div><small>${l}</small><b>${v}</b></div>`;
-    return `<div class="b-card ins-pol">
-      <div class="ins-top"><span class="ins-av" style="background:${colOf(r[c('Insured')])}">${esc(tag(r[c('Insured')]))}</span><div class="ins-nm"><b>${esc(who(r))} · ${esc(String(r[c('Povider')] || ''))}</b><small>${esc(String(r[c('Type')] || ''))} · No. ${esc(String(r[c('Policy No.')] || ''))}</small></div>${status(r)}</div>
-      <div class="ins-facts">
+    const paidAmt = pl.reduce((a, p) => a + num(p[2]), 0) || num(r[c('Paid')]), cv = num(r[c('Cash Surrender Value')]), nx = r[c('Next Payment')];
+    const soonDue = typeof nx === 'number' && nx === nextDate;
+    return `<div class="is-pol"><div class="is-pn"><div><i style="background:${colOf(r[c('Insured')])}"></i><b>${esc(who(r))} · ${esc(String(r[c('Povider')] || ''))}</b>${chip(r)}</div>
+        <small>${esc(String(r[c('Type')] || ''))} · No. ${esc(String(r[c('Policy No.')] || ''))}</small></div>
+      <div><div class="is-pf">
         ${fact('Cover', php(num(r[c('Face Amount')])))}
         ${fact('Yearly premium', php(num(r[c('Yearly Premium')])))}
-        ${fact('Next due', typeof r[c('Next Payment')] === 'number' ? dayLabel(r[c('Next Payment')]) : '—')}
-        ${fact('Cash value', php(num(r[c('Cash Surrender Value')])))}
-        ${showB ? fact('Paid-up bonus', bon[i] ? php(+bon[i]) : '—') : ''}
         ${fact('Paid so far', php(paidAmt))}
+        ${fact('Cash value', php(cv), cv > 0 ? 'color:var(--is-emerald)' : '')}
+        ${showB ? fact('Paid-up bonus', bon[i] ? php(+bon[i]) : '—') : ''}
+        ${fact('Next due', typeof nx === 'number' ? dayLabel(nx) : '—', soonDue ? 'color:var(--is-coral)' : '')}
       </div>
-      ${yrs ? `<div><div class="ins-yrs"><span>Premium years paid</span><span>${fmtN(done)} of ${fmtN(yrs)}</span></div>
-        <div class="ins-dots" style="grid-template-columns:repeat(${yrs},1fr)">${Array.from({ length: yrs }, (_, k) => `<i class="${k < done ? 'p' : ''}"></i>`).join('')}</div></div>` : ''}
-    </div>`;
+      ${yrs ? `<div class="is-pr"><div><i style="width:${(done / yrs * 100).toFixed(1)}%;background:${colOf(r[c('Insured')])}"></i></div><span>${fmtN(done)} of ${fmtN(yrs)} years paid (${Math.round(done / yrs * 100)}%)</span></div>` : ''}</div></div>`;
   }).join('');
-  const tot = t.total || [], cash = num(tot[c('Cash Surrender Value')]) || t.rows.reduce((a, r) => a + num(r[c('Cash Surrender Value')]), 0);
-  const prem = num(tot[c('Yearly Premium')]);
-  return `
-    <div class="b-kpis">
-      ${kpi('Total cover', php(num(tot[c('Face Amount')])), `${fmtN(t.rows.length)} policies, ${fmtN(people.size)} ${people.size === 1 ? 'person' : 'people'}`)}
-      ${kpi('Yearly premiums', php(prem), `${php(prem / 12)} a month on average`)}
-      ${kpi('Paid so far', php(pays.total ? num(pays.total[2]) : 0), cash ? `Cash value ${php(cash)}` : '')}
-      ${nextDate ? kpi('Next due', dayLabel(nextDate), `${php(nextDue.reduce((a, r) => a + num(r[c('Yearly Premium')]), 0))} for ${nextDue.map(r => esc(r[0])).join(' and ')}`) : ''}
-    </div>
-    ${people.size > 1 ? `<div class="h-seg seg-pill ins-who" role="group" aria-label="Insured"><button data-pins="" class="${P.insWho ? '' : 'on'}">Everyone</button>${byFace.map(k => `<button data-pins="${esc(String(k))}" class="${P.insWho === k ? 'on' : ''}">${esc(String(k))}</button>`).join('')}</div>` : ''}
-    <div class="ins-grid">${cards}</div>
-    <div class="bx-2 ins-charts">${insCharts(t, c)}</div>
-    ${invMore('i-pay', `Payments made (${fmtN(pays.rows.length)})`, pdTableHTML(pays, php))}
-    ${invMore('i-pol', 'All policies as a table', pdTableHTML(polTable, php))}
-    ${ill ? `<details class="b-card"${P.illOpen ? ' open' : ''}><summary>Policy illustrations (projections)</summary>
-      <div class="h-seg seg-pill" style="margin-bottom:12px">${ills.map((x, i) => `<button data-pill="${i}" class="${x === ill ? 'on' : ''}">${esc(x.title.split('—')[0].trim())}</button>`).join('')}</div>${pdTableHTML(ill.table, php)}</details>` : ''}`;
+  const tabs = people.size > 1 ? `<div class="nx-tabs" role="tablist" aria-label="Insured"><button class="acx-u${P.insWho ? '' : ' on'}" data-pins="">All (${fmtN(t.rows.length)})</button>${byFace.map(k => `<button class="acx-u${P.insWho === k ? ' on' : ''}" data-pins="${esc(String(k))}">${esc(String(k))} (${fmtN(polsOf(k))})</button>`).join('')}</div>` : '';
+  h += prxSec('Policy portfolio', `${fmtN(list.length)} ${list.length === 1 ? 'policy' : 'policies'}${P.insWho ? ` for ${esc(P.insWho)}` : ''}`, tabs, `<div class="is-pols">${rows}</div>`);
+  h += isxIll(ills, pays, t, c);
+  h += invMore('i-pay', `Payments made (${fmtN(pays.rows.length)}) · Total ${php(paidAll)}`, pdTableHTML(pays, php));
+  h += invMore('i-pol', 'All policies as a table', pdTableHTML(polTable, php));
+  if (ill) h += invMore('i-ill', `Illustration table · ${isxName(ill.title)}`, pdTableHTML(ill.table, php));
+  return h;
+}
+
+// ===== Rewards: editorial design (from the Rewards mockup). Masthead with value by category (bar and donut, click to
+// filter), a treemap of every program with a balance (click a tile to jump to its row), then the programs ledger by category.
+const RWX_COL = { Miles: '--rw-coral', CC: '--rw-slate', Rewards: '--rw-sage', Hotel: '--rw-sand' };
+const RWX_NAME = { Miles: 'Airline Miles', Hotel: 'Hotel Points', Rewards: 'Rewards Points', CC: 'Credit Card Points' };
+const RWX_TAB = { Miles: 'Miles', Hotel: 'Hotels', Rewards: 'Rewards', CC: 'Credit Cards' };
+const rwxCol = x => `var(${RWX_COL[x] || '--rw-sand'})`;
+
+// treemap: split the sorted list where it passes ~44% of the value, along the longer side, as in the mockup
+function rwxTree(items, W, H, tipOf, labelOf) {
+  const out = [], gap = 2;
+  const lay = (list, x, y, w, h) => {
+    if (!list.length) return;
+    if (list.length === 1) { out.push({ it: list[0], x, y, w: Math.max(w - gap, 2), h: Math.max(h - gap, 2) }); return; }
+    const tot = list.reduce((a, d) => a + d.v, 0);
+    let acc = 0, k = 1;
+    for (let i = 0; i < list.length - 1; i++) { acc += list[i].v; if (acc >= tot * .44) { k = i + 1; break; } }
+    const a = list.slice(0, k), b = list.slice(k), r = a.reduce((s, d) => s + d.v, 0) / tot;
+    if (w >= h) { lay(a, x, y, w * r, h); lay(b, x + w * r, y, w * (1 - r), h); } else { lay(a, x, y, w, h * r); lay(b, x, y + h * r, w, h * (1 - r)); }
+  };
+  lay(items, 0, 0, W, H);
+  return out.map(({ it, x, y, w, h }) => {
+    const big = w > 220, lab = w > 78 && h > 42, [nm, short, val, meta] = labelOf(it);
+    return `<g class="hit rwx-t" data-rwjump="${esc(it.key)}" data-tip="${esc(tipOf(it))}" data-tip-sm><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="fill:${rwxCol(it.type)}" opacity="${it.v >= 6000 ? .94 : it.v >= 1000 ? .84 : .72}"/>
+      ${lab ? `<text x="${(x + 12).toFixed(1)}" y="${(y + 24).toFixed(1)}" style="font-size:${big ? 14 : w > 130 ? 11.5 : 10}px;font-weight:700;fill:#fff">${esc(nm.length > 20 && w < 165 ? short : nm)}</text>
+        <text x="${(x + 12).toFixed(1)}" y="${(y + (big ? 44 : 40)).toFixed(1)}" style="font-size:${big ? 12.5 : 10}px;fill:rgba(255,255,255,.92)">${esc(val)}</text>
+        ${big && h > 86 ? `<text x="${(x + 12).toFixed(1)}" y="${(y + 63).toFixed(1)}" style="font-size:10.5px;fill:rgba(255,255,255,.8)">${esc(meta)}</text>` : ''}` : ''}</g>`;
+  }).join('');
 }
 
 function renderRwd() {
   const t = P.data.rwd, c = n => t.head.indexOf(n), q = P.q.toLowerCase();
-  const has = r => (+r[c('Points/Miles')] || 0) > 0 || (+r[c('Cash Holdings')] || 0) > 0 || (+r[c('Peso Value')] || 0) > 0;
-  const avail = t.rows.filter(has), types = [...new Set(t.rows.map(r => r[c('Type')]).filter(Boolean))];
-  const list = (P.rall ? t.rows : avail).filter(r => (!P.rtype || r[c('Type')] === P.rtype) && (!q || [r[c('Company')], r[c('Type')], r[c('Membership ID')], r[c('Others')]].join(' ').toLowerCase().includes(q)))
-    .sort((a, b) => (+b[c('Peso Value')] || 0) - (+a[c('Peso Value')] || 0));
-  const totalAll = avail.reduce((a, r) => a + (+r[c('Peso Value')] || 0), 0);
-  const top = [...avail].sort((a, b) => (+b[c('Peso Value')] || 0) - (+a[c('Peso Value')] || 0))[0];
-  const catName = { Miles: 'Airline Miles', Hotel: 'Hotel Points', Rewards: 'Rewards Points', CC: 'Credit Card Points' };
-  const rSegs = types.map((x, i) => ({ k: catName[x] || x, v: avail.filter(r => r[c('Type')] === x).reduce((a, r) => a + (+r[c('Peso Value')] || 0), 0), c: `var(--viz${(i % 6) + 1})`, attr: `data-prtype="${esc(x)}"` }));
-  // v2: totals, donut beside the biggest balances, then programs grouped by type (as on Accounts)
-  const val = r => +r[c('Peso Value')] || 0, slot = x => (types.indexOf(x) % 6) + 1, label = x => catName[x] || x;
+  const val = r => +r[c('Peso Value')] || 0;
+  const has = r => (+r[c('Points/Miles')] || 0) > 0 || (+r[c('Cash Holdings')] || 0) > 0 || val(r) > 0;
+  const avail = t.rows.filter(has), order = ['Miles', 'CC', 'Rewards', 'Hotel'];
+  const types = [...new Set(t.rows.map(r => r[c('Type')]).filter(Boolean))].sort((a, b) => (order.indexOf(a) + 1 || 9) - (order.indexOf(b) + 1 || 9));
+  if (P.rtype && !types.includes(P.rtype)) P.rtype = '';
+  const name = r => bankName(String(r[c('Company')] || '')), idOf = r => String(r[c('Membership ID')] ?? '').trim();
+  const code = r => name(r).replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·';
+  const keyOf = r => 'rw' + t.rows.indexOf(r);
   const pts = r => { const v = +r[c('Points/Miles')] || 0; return v ? `${money(v, Number.isInteger(v) ? 0 : 2)} ${r[c('Type')] === 'Miles' ? 'miles' : 'points'}` : ''; };
-  const ranked = [...avail].sort((x, y) => val(y) - val(x)).slice(0, 6), maxV = ranked.length ? val(ranked[0]) : 1;
-  const groups = types.map(x => ({ x, rows: list.filter(r => r[c('Type')] === x) })).filter(g => g.rows.length)
-    .map(g => ({ ...g, tot: g.rows.reduce((a, r) => a + val(r), 0) })).sort((p, q) => q.tot - p.tot);
+  const ptsShort = r => { const v = +r[c('Points/Miles')] || 0; return v ? `${money(v, Number.isInteger(v) ? 0 : 2)} ${r[c('Type')] === 'Miles' ? 'mi' : 'pts'}` : ''; };
+  const total = avail.reduce((a, r) => a + val(r), 0) || 1, pc = v => (v / total * 100).toFixed(2) + '%';
+  const cats = types.map(x => { const rows = avail.filter(r => r[c('Type')] === x); return { x, rows, v: rows.reduce((a, r) => a + val(r), 0) }; }).filter(k => k.rows.length);
+  const top = [...avail].sort((a, b) => val(b) - val(a))[0], topCat = [...cats].sort((a, b) => b.v - a.v)[0];
+  const sel = x => (P.rtype && P.rtype !== x ? ' dim' : '');
+  const cnt = n => `${fmtN(n)} program${n === 1 ? '' : 's'}`;
+  // masthead
+  const bar = cats.map(k => `<span class="is-seg${sel(k.x)}" style="width:${(k.v / total * 100).toFixed(3)}%;min-width:4px;background:${rwxCol(k.x)}" data-prtype="${esc(k.x)}" data-tip="${esc(`${RWX_NAME[k.x] || k.x} · ${pc(k.v)}\n${php(k.v)} (${cnt(k.rows.length)})`)}" data-tip-sm></span>`).join('');
+  const leg = cats.map(k => `<button class="is-lg${sel(k.x)}" data-prtype="${esc(k.x)}"><i style="background:${rwxCol(k.x)}"></i>${esc(RWX_NAME[k.x] || k.x)} ${pc(k.v)}</button>`).join('');
+  const R = 68, C = 2 * Math.PI * R;
+  let off = 0;
+  const ring = cats.map(k => { const dl = Math.max(k.v / total * C, 4), h = `<circle class="${sel(k.x).trim()}" cx="90" cy="90" r="${R}" style="stroke:${rwxCol(k.x)};stroke-width:${P.rtype === k.x ? 18 : 15}px" stroke-dasharray="${Math.max(dl - 1.5, 2).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-prtype="${esc(k.x)}" data-tip="${esc(`${RWX_NAME[k.x] || k.x} · ${pc(k.v)}\n${php(k.v)} (${cnt(k.rows.length)})`)}" data-tip-sm/>`; off += dl; return h; }).join('');
+  const sc = cats.find(k => k.x === P.rtype), centre = sc ? [php(sc.v), `${pc(sc.v)} share`] : [php(total), 'Click to filter'];
+  const asOf = P.saved ? new Date(P.saved).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  let h = `<section class="acx-card is-mast rw-mast"><div class="is-ml">
+      <p class="acx-eb">Total value${asOf ? ` <span class="rw-asof">· Updated ${asOf}</span>` : ''}</p>
+      <span class="acx-hero">${php(total)}</span>
+      ${cats.length > 1 ? `<div class="is-bar rw-bar">${bar}</div><div class="is-lgs">${leg}</div>` : ''}
+      <div class="is-kp">
+        <div><p>Active programs</p><b>${fmtN(avail.length)} of ${fmtN(t.rows.length)}</b><small>memberships with a balance</small></div>
+        ${top ? `<div><p>Largest balance</p><b style="color:var(--rw-coral)">${php(val(top))}</b><small>${esc(name(top))}${ptsShort(top) ? ' · ' + ptsShort(top) : ''}</small></div>` : ''}
+        ${topCat ? `<div><p>${esc(RWX_NAME[topCat.x] || topCat.x)}</p><b>${php(topCat.v)}</b><small>${pc(topCat.v)} across ${cnt(topCat.rows.length)}</small></div>` : ''}
+      </div></div>
+    <div class="is-mr"><div class="prx-ring is-ring"><svg viewBox="0 0 180 180" role="img" aria-label="Value by category">${ring}</svg><div><span>Total value</span><b>${centre[0]}</b><small>${esc(centre[1])}</small></div></div>
+      <div class="prx-ll"><p>By category</p>${cats.map(k => `<button class="prx-li${sel(k.x)}" data-prtype="${esc(k.x)}"><span><i style="background:${rwxCol(k.x)}"></i>${esc(RWX_TAB[k.x] || k.x)}</span><b>${php(k.v)}</b></button>`).join('')}</div></div>
+  </section>`;
+  // treemap of every program with a balance
+  const items = avail.filter(r => val(r) > 0).map(r => ({ key: keyOf(r), r, v: val(r), type: r[c('Type')] })).sort((a, b) => b.v - a.v);
+  if (items.length) {
+    const top3 = items.slice(0, 3), t3 = top3.reduce((a, x) => a + x.v, 0);
+    h += prxSec(`Proportional treemap · all ${fmtN(items.length)} programs with a balance`, 'Tiles sized by peso value · Click a tile to jump to its row below',
+      items.length > 3 ? `<span class="prx-rn">Top 3 (${top3.map(x => esc(name(x.r))).join(', ')}) = <strong style="color:var(--rw-coral)">${php(t3)} (${(t3 / total * 100).toFixed(1)}%)</strong></span>` : '',
+      `<div class="ivx-ch ivx-chs prx-ch rw-tm"><svg viewBox="0 0 1280 380" role="img" aria-label="Programs by value">${rwxTree(items, 1280, 380,
+        x => `${name(x.r)} · ${RWX_NAME[x.type] || x.type}\nValue ${php(x.v)} (${pc(x.v)} of total)\n${[pts(x.r), idOf(x.r) ? 'ID ' + idOf(x.r) : ''].filter(Boolean).join(' · ')}`,
+        x => [name(x.r), code(x.r), `${php(x.v)} · ${pc(x.v)}`, [pts(x.r), idOf(x.r) ? 'ID ' + idOf(x.r) : ''].filter(Boolean).join(' · ')])}</svg></div>
+      <div class="rw-tf"><div class="prx-leg">${cats.map(k => prxLeg(`${RWX_NAME[k.x] || k.x} (${fmtN(k.rows.length)} · ${php(k.v)})`, rwxCol(k.x))).join('')}</div><span class="prx-rn">${fmtN(items.length)} tiles · Total ${php(total)}</span></div>`);
+  }
+  // programs ledger, grouped by category
+  const list = (P.rall ? t.rows : avail).filter(r => (!P.rtype || r[c('Type')] === P.rtype) && (!q || [r[c('Company')], r[c('Type')], r[c('Membership ID')], r[c('Others')]].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => val(b) - val(a));
   P.rwShut = P.rwShut || new Set();
-  const row = r => { const nm = bankName(String(r[c('Company')] || '')), id = String(r[c('Membership ID')] ?? '').trim();
-    return `<div class="ac-row"><i class="ac-ini" style="--c:var(--viz${slot(r[c('Type')])})">${esc(nm.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·')}</i>
-      <span class="ac-n"><b>${esc(nm)}</b><small>${[r[c('Type')] === 'CC' ? 'Credit card' : r[c('Type')], id ? 'ID ' + id : ''].filter(Boolean).map(esc).join(' · ')}</small></span>
-      <span class="ac-v"><b>${php(val(r))}</b>${pts(r) ? `<small>${pts(r)}</small>` : ''}</span></div>`; };
-  return `
-    <div class="b-kpis rw-kpis">
-      ${kpi('Total value', php(totalAll))}
-      ${kpi('Programs with a balance', fmtN(avail.length), `of ${fmtN(t.rows.length)} memberships`)}
-      ${top ? kpi('Largest balance', esc(bankName(top[c('Company')])), php(top[c('Peso Value')])) : ''}
-    </div>
-    <div class="bx-2 pr-2">${donutCard('Total Value', 'Category', rSegs, php, 'Peso value of balances. Tap a category to show only its programs.')}
-      ${ranked.length ? `<div class="b-card"><h3>Biggest Balances</h3><div class="ac-rank">${ranked.map(r => `<div><div class="t"><span>${esc(bankName(String(r[c('Company')] || '')))}</span><b>${php(val(r))}</b></div><div class="b"><i style="width:${(val(r) / maxV * 100).toFixed(1)}%;background:var(--viz${slot(r[c('Type')])})"></i></div></div>`).join('')}</div></div>` : ''}</div>
-    <div class="ac-head"><h3>Programs</h3>
-      <div class="h-seg seg-pill" role="group" aria-label="Type"><button data-prtype="" class="${P.rtype ? '' : 'on'}">All</button>${types.map(x => `<button data-prtype="${esc(x)}" class="${P.rtype === x ? 'on' : ''}">${esc(x === 'CC' ? 'Credit cards' : x)}</button>`).join('')}</div>
-      <div class="b-filters"><label><input type="checkbox" id="pRall"${P.rall ? ' checked' : ''}> Include zero balances</label><span class="sum">${fmtN(list.length)} shown · ${php(list.reduce((a, r) => a + val(r), 0))}</span></div></div>
-    ${groups.map(g => { const shut = P.rwShut.has(g.x); return `<section class="b-card ac-grp${shut ? ' shut' : ''}">
-      <button class="ac-gh" data-rwgrp="${esc(g.x)}" aria-expanded="${!shut}"><i class="dot" style="background:var(--viz${slot(g.x)})"></i><b>${esc(label(g.x))}</b><small>${fmtN(g.rows.length)} program${g.rows.length === 1 ? '' : 's'}</small><span class="ac-gt">${php(g.tot)}</span><span class="ac-car">▾</span></button>
-      ${shut ? '' : `<div class="ac-rows">${g.rows.map(row).join('')}</div>`}</section>`; }).join('')}`;
+  const groups = types.map(x => ({ x, rows: list.filter(r => r[c('Type')] === x) })).filter(g => g.rows.length).map(g => ({ ...g, tot: g.rows.reduce((a, r) => a + val(r), 0) }));
+  const maxShare = Math.max(...avail.map(val), 1);
+  const row = r => { const id = idOf(r), k = keyOf(r);
+    return `<div class="rw-row${P.rwHi === k ? ' hl' : ''}" id="${k}"><div class="rw-n"><i>${esc(code(r))}</i><b>${esc(name(r))}</b></div>
+      <div class="rw-id">${id ? `<code>${esc(id)}</code><button class="rw-cp" data-rwcopy="${esc(id)}">Copy</button>` : ''}</div>
+      <div class="rw-raw">${pts(r)}</div>
+      <div class="rw-v"><span class="rw-tr"><i style="width:${Math.max(val(r) / maxShare * 100, val(r) > 0 ? 2 : 0).toFixed(1)}%;background:${rwxCol(r[c('Type')])}"></i></span><b>${php(val(r))}</b><small>${pc(val(r))}</small></div></div>`; };
+  const tabs = `<div class="nx-tabs" role="tablist" aria-label="Category"><button class="acx-u${P.rtype ? '' : ' on'}" data-prtype="">All (${fmtN(avail.length)})</button>${cats.map(k => `<button class="acx-u${P.rtype === k.x ? ' on' : ''}" data-prtype="${esc(k.x)}">${esc(RWX_TAB[k.x] || k.x)} (${fmtN(k.rows.length)})</button>`).join('')}</div>`;
+  const shown = list.reduce((a, r) => a + val(r), 0);
+  h += `<section class="acx-card prx-sec rw-led"><div class="acx-sh">${tabs}<label class="rw-zero"><input type="checkbox" id="pRall"${P.rall ? ' checked' : ''}> Include zero balances</label></div>
+    ${groups.map(g => { const shut = P.rwShut.has(g.x); return `<div class="rw-grp"><button class="rw-gh" data-rwgrp="${esc(g.x)}" aria-expanded="${!shut}"><span><i style="background:${rwxCol(g.x)}"></i>${esc(RWX_NAME[g.x] || g.x)} <small>(${fmtN(g.rows.length)})</small></span><span>${php(g.tot)}<em>▾</em></span></button>
+      ${shut ? '' : `<div class="rw-rows">${g.rows.map(row).join('')}</div>`}</div>`; }).join('') || '<p class="prx-sub">Nothing matches.</p>'}
+    <div class="rw-foot"><div><b>Reconciled total</b><span>${cnt(list.length)} shown</span></div><div><span>${(shown / total * 100).toFixed(2)}% of total</span><b>${php(shown)}</b></div></div></section>`;
+  return h;
 }
 
 const usdFmt = (n, dp = 0) => (n < 0 ? '−$' : '$') + money(Math.abs(n), dp);
@@ -6556,6 +7259,191 @@ function nwMonthly(all) {
     <div class="nm-bar"><div class="nm-pills" role="tablist" aria-label="Range">${pills}</div><span class="nm-ret ${ret >= 0 ? 'up' : 'dn'}">${sgn(ret)}${(Math.abs(ret) * 100).toFixed(2)}%</span></div>
     <div class="b-scroll"><svg class="nm-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly net worth, ${MON[pts[0].m]} ${pts[0].y} to ${MON[last.m]} ${last.y}">${svg}</svg></div></div>`;
 }
+// ===== Net Worth: editorial design (from the Net Worth mockup). Masthead, monthly performance and return trend,
+// year to date vs target, projected net worth by phase (stacked by asset type, in pesos, today's pesos or USD),
+// then the year-by-year ledger and the assets and liabilities matrix, folded.
+const nxSg = v => (v >= 0 ? '+' : '−');
+const nxPc = (v, dp = 2) => nxSg(v) + (Math.abs(v) * 100).toFixed(dp) + '%';
+const nxM = v => phpM(Math.abs(v)).replace('–', '₱0');
+
+// the monthly series with its accumulated return (the table's column, or chained from each month's return)
+function nxAcc(all) {
+  const acc = [];
+  all.forEach((p, j) => {
+    const pv = j ? all[j - 1].v : null, r = p.pct != null ? p.pct : pv ? (p.v - pv - (p.cash || 0)) / (pv + (p.cash || 0)) : 0;
+    acc.push(p.acc != null ? p.acc : j ? (1 + acc[j - 1]) * (1 + r) - 1 : 0);
+  });
+  return acc;
+}
+
+function nxPerf(all) {
+  const last = all[all.length - 1];
+  const ranges = [['6M', 7], ['YTD', 0], ['1Y', 13], ['All', all.length]];
+  const startOf = k => k === 'YTD' ? Math.max(0, all.findIndex(p => p.y === last.y) - 1) : Math.max(0, all.length - ranges.find(r => r[0] === k)[1]);
+  const usable = ranges.filter(([k]) => all.length - startOf(k) >= 2);
+  const key = usable.some(r => r[0] === P.nwRange) ? P.nwRange : (usable.find(r => r[0] === '1Y') || usable[usable.length - 1])[0];
+  const s0 = startOf(key), pts = all.slice(s0), n = pts.length, base = pts[0].v, accAll = nxAcc(all), acc = accAll.slice(s0);
+  const W = 1280, H = 372, L = 70, R = 86, T = 22, PB = 196, G0 = 232, G1 = 290, B0 = 306, B1 = 340;
+  const vals = pts.map(p => p.v), lo0 = Math.min(...vals, base), hi0 = Math.max(...vals, base), pad = (hi0 - lo0) * .12 || hi0 * .02;
+  const span = hi0 - lo0 + 2 * pad, step = [1, 2, 2.5, 5, 10].map(m => m * 10 ** Math.floor(Math.log10(span / 4))).find(s => span / s <= 5);
+  const lo = Math.floor((lo0 - pad) / step) * step, hi = Math.ceil((hi0 + pad) / step) * step;
+  const x = i => L + (W - L - R) * (n === 1 ? .5 : i / (n - 1)), y = v => T + (PB - T) * (hi - v) / (hi - lo), yb = y(base);
+  const fmtAx = v => '₱' + (v / 1e6).toFixed(step < 1e6 ? 1 : 0) + 'M';
+  let s = `<defs><clipPath id="nxUp"><rect x="0" y="0" width="${W}" height="${yb}"/></clipPath><clipPath id="nxDn"><rect x="0" y="${yb}" width="${W}" height="${H}"/></clipPath></defs>`;
+  for (let v = lo; v <= hi + step / 2; v += step) s += `<line class="g" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ax" x="${L - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmtAx(v)}</text>`;
+  const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p.v).toFixed(1)}`);
+  const area = `M${x(0)},${yb} L${line.join(' L')} L${x(n - 1)},${yb}Z`;
+  s += `<path d="${area}" style="fill:var(--nx-sage-s)" clip-path="url(#nxUp)"/><path d="${area}" style="fill:var(--nx-rose-s)" clip-path="url(#nxDn)"/>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${yb}" y2="${yb}" style="stroke:var(--ax-strong)" stroke-width="1" stroke-dasharray="4,3"/>`;
+  s += `<polyline points="${line.join(' ')}" fill="none" style="stroke:var(--nx-sage)" stroke-width="2.2" clip-path="url(#nxUp)"/><polyline points="${line.join(' ')}" fill="none" style="stroke:var(--nx-rose)" stroke-width="2.2" clip-path="url(#nxDn)"/>`;
+  // accumulated return
+  const gLo0 = Math.min(...acc), gHi0 = Math.max(...acc), gPad = (gHi0 - gLo0) * .15 || .01, gLo = gLo0 - gPad, gHi = gHi0 + gPad;
+  const y2 = v => G0 + (G1 - G0) * (gHi - v) / (gHi - gLo), accFrom = `${MON[all[0].m]} ${all[0].y}`;
+  s += `<text class="ax" x="${L}" y="${G0 - 10}" style="font-weight:600;letter-spacing:.08em">ACCUMULATED RETURN SINCE ${accFrom.toUpperCase()}</text>`;
+  if (gLo < 0 && gHi > 0) s += `<line class="g" x1="${L}" x2="${W - R}" y1="${y2(0)}" y2="${y2(0)}" stroke-dasharray="3,3"/>`;
+  s += `<polyline points="${acc.map((v, i) => `${x(i).toFixed(1)},${y2(v).toFixed(1)}`).join(' ')}" fill="none" style="stroke:var(--nx-steel)" stroke-width="1.6" stroke-dasharray="3,2"/>`;
+  s += `<text class="lb" x="${x(n - 1) + 10}" y="${y2(acc[n - 1]) + 4}" style="fill:var(--nx-steel)">${nxPc(acc[n - 1])}</text>`;
+  // month-on-month change bars
+  const chg = pts.map((p, i) => { const j = s0 + i; return j ? p.v - all[j - 1].v : 0; });
+  const cmax = Math.max(...chg.map(Math.abs)) || 1, bw = Math.max(4, Math.min(28, (W - L - R) / n * .45)), mid = (B0 + B1) / 2;
+  s += `<line class="g" x1="${L}" x2="${W - R}" y1="${mid}" y2="${mid}"/>`;
+  chg.forEach((c, i) => { const h = Math.max(2, (B1 - B0) / 2 * Math.abs(c) / cmax); s += `<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${(c >= 0 ? mid - h : mid).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" style="fill:var(${c >= 0 ? '--nx-sage' : '--nx-rose'})" opacity=".72"/>`; });
+  // month labels, the year on January and on the first month
+  const every = n > 14 ? 2 : 1;
+  pts.forEach((p, i) => { if (i % every === 0 || i === n - 1) s += `<text class="xl" x="${x(i).toFixed(1)}" y="${H - 14}" text-anchor="middle">${MON[p.m]}${i === 0 || p.m === 0 ? ' ' + String(p.y).slice(2) : ''}</text>`; });
+  // dots, hover columns
+  pts.forEach((p, i) => {
+    const x0 = i ? (x(i - 1) + x(i)) / 2 : L - 10, x1 = i < n - 1 ? (x(i) + x(i + 1)) / 2 : W - R + 10;
+    const tip = `${MON[p.m]} ${p.y}${p === last ? ' (to date)' : ''} · Net worth ${phpM(p.v)}\nMonth change ${nxSg(chg[i])}${nxM(chg[i])}${p.cash ? ` (cash in ${phpM(p.cash)})` : ''} · Acc. return ${nxPc(acc[i])}`;
+    s += `<g class="hit" data-tip="${esc(tip)}" data-tip-sm><rect class="col" x="${x0.toFixed(1)}" y="${T}" width="${(x1 - x0).toFixed(1)}" height="${B1 - T}" fill="transparent"/><circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${i === n - 1 ? 5 : 3.5}" style="fill:var(${p.v >= base ? '--nx-sage' : '--nx-rose'})"/></g>`;
+  });
+  s += `<text class="lb" x="${x(n - 1) + 10}" y="${y(last.v) + 4}" style="fill:var(${last.v >= base ? '--nx-sage' : '--nx-rose'});font-size:11px">${phpM(last.v)}</text>`;
+  const tabs = usable.map(([k]) => `<button class="acx-u${k === key ? ' on' : ''}" data-nwr="${k}" aria-pressed="${k === key}">${k}</button>`).join('');
+  const ret = last.v / base - 1;
+  return prxSec(`${key === 'YTD' ? last.y + ' ' : ''}Performance & return trend`,
+    `Starting value ${phpM(base)} (${MON[pts[0].m]} ${pts[0].y}) · ${nxPc(ret)} in value over the range · Accumulated return since ${accFrom}: <strong style="color:var(--nx-steel)">${nxPc(accAll[accAll.length - 1])}</strong>`,
+    `<div class="nx-tabs" role="tablist" aria-label="Range">${tabs}</div>`,
+    `<div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly net worth, ${MON[pts[0].m]} ${pts[0].y} to ${MON[last.m]} ${last.y}">${s}</svg></div>`);
+}
+
+function nxYtd(yd) {
+  if (!yd || !yd.items.length) return '';
+  const V = p => { const x = yd.items.find(x => x.label.toLowerCase().startsWith(p)); return x ? x.v : null; };
+  const full = V('full-year'), days = V('days'), tgt = V('target return'), act = V('actual return'), gap0 = V('ahead'), pct = V('% vs');
+  if (typeof tgt !== 'number' || typeof act !== 'number') return '';
+  const yr = (yd.title.match(/\d{4}/) || [])[0], gap = typeof gap0 === 'number' ? gap0 : act - tgt, ahead = gap >= 0;
+  const inYear = yr && +yr % 4 === 0 ? 366 : 365, top = Math.max(full || 0, tgt, act) || 1, w = v => Math.max(0, Math.min(100, v / top * 100)).toFixed(2) + '%';
+  const bar = (l, v, c, strong) => `<div class="nx-yb"><span${strong ? ' class="on"' : ''}>${l}</span><div class="nx-yt"><i style="width:${w(v)};background:${c}"></i>${typeof full === 'number' ? `<b style="left:${w(full)}" data-tip="Full-year target: ${esc(phpM(full))}" data-tip-sm></b>` : ''}</div><span class="r"${strong ? ` style="color:${c}"` : ''}>${phpM(v)}</span></div>`;
+  const tone = ahead ? 'var(--nx-sage)' : 'var(--nx-rose)';
+  return prxSec(`${yr ? yr + ' year to date vs target' : yd.title}`, '',
+    `<span class="nx-chip ${ahead ? 'up' : 'dn'}">${esc(V('status') || (ahead ? 'Ahead of target' : 'Behind target'))}</span>${typeof full === 'number' ? `<span class="prx-rn">The vertical line marks the full-year target (${phpM(full)})</span>` : ''}`,
+    `<div class="nx-kp">
+      <div><p>Actual return to date</p><b>${phpM(act)}</b><small>Excluding deposits</small></div>
+      <div><p>Target to date</p><b>${phpM(tgt)}</b><small>${typeof days === 'number' ? `Day ${days} of ${inYear}` : ''}</small></div>
+      <div><p>${ahead ? 'Ahead of target' : 'Behind target'}</p><b style="color:${tone}">${nxSg(gap)}${nxM(gap)}</b><small style="color:${tone}">${typeof pct === 'number' ? nxPc(pct, 1) + ' vs target to date' : ''}</small></div>
+      ${typeof full === 'number' ? `<div><p>Full-year target${yr ? ' ' + yr : ''}</p><b>${phpM(full)}</b><small>${Math.round(act / full * 100)}% reached so far</small></div>` : ''}
+    </div>
+    <div class="nx-bars">${bar('Target', tgt, 'var(--nx-slate)')}${bar('Actual', act, tone, true)}</div>`);
+}
+
+function nxProj(d, S) {
+  const tr = d.tracker, pre = tr ? tr.years.filter(y => y < d.years[0]) : [], k = pre.length, pad = a => [...pre.map(() => null), ...a];
+  const Y = [...pre, ...d.years], n = Y.length, phases = [...pre.map(() => 'Actual'), ...d.phases];
+  const parts = [['Financial assets', '--nx-steel'], ['Real estate', '--nx-coral'], ['Vehicles & other', '--nx-sage']].map(([key, c]) => ({ key, c, v: pad(d.series[key] || []) }));
+  parts.forEach(p => Y.forEach((yr, i) => { const cp = i < k && d.chartPre && d.chartPre.year === yr ? d.chartPre.parts : null; if (cp && cp[p.key] != null) p.v[i] = cp[p.key]; }));
+  const byYear = arr => Y.map(yr => { const j = tr ? tr.years.indexOf(yr) : -1; return j >= 0 ? arr[j] : null; });
+  const nw = pad(S('NET WORTH') || d.series['Net worth'] || []), plan = tr ? byYear(tr.plan) : [], actual = tr ? byYear(tr.actual) : pad(S('Actual year-end') || []);
+  const live = k < n && actual[k] == null && nw[k] != null; if (live) actual[k] = nw[k];
+  const tot = nw.map((v, i) => (v == null ? actual[i] : v));
+  // units: nominal pesos, today's pesos (the sheet's real row over its net worth), or USD (its USD row)
+  const realS = pad(S("Net worth in today's") || []), usdS = pad(S('Net worth (USD)') || []);
+  const firstUsd = usdS.findIndex((v, i) => v != null && nw[i]), usdRate = firstUsd >= 0 ? usdS[firstUsd] / nw[firstUsd] : null;
+  const units = [['nominal', 'Nominal PHP'], ['real', "Today's pesos"], ...(usdRate ? [['usd', 'USD']] : [])];
+  const u = units.some(x => x[0] === P.nwUnit) ? P.nwUnit : 'nominal';
+  const f = i => u === 'real' ? (realS[i] != null && nw[i] ? realS[i] / nw[i] : 1) : u === 'usd' ? (usdS[i] != null && nw[i] ? usdS[i] / nw[i] : usdRate) : 1;
+  const fmt = v => (u === 'usd' ? (v < 0 ? '−$' : '$') + (Math.abs(v) / 1e6).toFixed(2) + 'M' : phpM(v));
+  const W = 1280, H = 380, L = 72, R = 84, T = 40, B = 36, pw = W - L - R, ph = H - T - B;
+  const stackTop = i => parts.reduce((a, p) => a + Math.max(0, p.v[i] || 0), 0) * f(i);
+  const top0 = Math.max(...Y.map((_, i) => Math.max(stackTop(i), (tot[i] || 0) * f(i), u === 'nominal' ? plan[i] || 0 : 0)));
+  const { top, step } = prxNice(top0, 5);
+  const x = i => L + (n > 1 ? i / (n - 1) * pw : pw / 2), y = v => T + (1 - v / top) * ph;
+  let s = '';
+  // phases shaded across the top
+  const PH = ['--nx-ph-a', '--nx-ph-b', '--nx-ph-c', '--nx-ph-d'];
+  let pi = -1;
+  for (let i = 0, j; i < n; i = j) {
+    for (j = i + 1; j < n && phases[j] === phases[i]; j++);
+    if (!/^(actual|current)$/i.test(phases[i]) || pi < 0) pi++;
+    const a = i ? (x(i - 1) + x(i)) / 2 : L, b = j < n ? (x(j - 1) + x(j)) / 2 : W - R;
+    s += `<rect x="${a.toFixed(1)}" y="${T}" width="${(b - a).toFixed(1)}" height="${ph}" style="fill:var(${PH[Math.min(pi, 3)]})"/>`;
+    if (i) s += `<line x1="${a.toFixed(1)}" x2="${a.toFixed(1)}" y1="${T}" y2="${H - B}" style="stroke:var(--ax-rule)" stroke-dasharray="3,3"/>`;
+    s += `<text class="ax" x="${((a + b) / 2).toFixed(1)}" y="${T - 12}" text-anchor="middle" style="font-weight:600">${esc(phases[i] || '')}</text>`;
+  }
+  for (let v = 0; v <= top + step / 2; v += step) s += `<line class="${v ? 'g' : 'z'}" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ax" x="${L - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${(u === 'usd' ? '$' : '₱') + +(v / 1e6).toFixed(2) + (v ? 'M' : '')}</text>`;
+  // stacked areas, where the sheet splits the year into parts
+  const has = i => parts.some(p => p.v[i] != null);
+  const idx = Y.map((_, i) => i).filter(has);
+  if (idx.length > 1) {
+    let lower = Y.map(() => 0);
+    for (const p of parts) {
+      const upper = lower.map((b, i) => b + Math.max(0, p.v[i] || 0) * f(i));
+      const up = idx.map(i => `${x(i).toFixed(1)},${y(upper[i]).toFixed(1)}`), dn = idx.map(i => `${x(i).toFixed(1)},${y(lower[i]).toFixed(1)}`).reverse();
+      s += `<path d="M${up.join(' L')} L${dn.join(' L')} Z" style="fill:var(${p.c})" opacity=".24"/>`;
+      lower = upper;
+    }
+  }
+  const pl = (arr, scale) => arr.map((v, i) => (v == null ? null : `${x(i).toFixed(1)},${y(v * (scale ? f(i) : 1)).toFixed(1)}`)).filter(Boolean).join(' ');
+  if (u === 'nominal' && plan.some(v => v != null)) s += `<polyline points="${pl(plan)}" fill="none" style="stroke:var(--nx-slate)" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+  s += `<polyline points="${pl(tot, 1)}" fill="none" style="stroke:var(--ax-ink)" stroke-width="2.2"/>`;
+  // today's point, with its gap to the plan
+  if (live) {
+    const nx = x(k), ny = y(tot[k] * f(k)), g = plan[k] != null ? actual[k] - plan[k] : null;
+    const txt = `Now ${fmt(tot[k] * f(k))}${u === 'nominal' && g != null ? ` | ${nxSg(g)}₱${(Math.abs(g) / 1e6).toFixed(1)}M vs plan` : ''}`;
+    s += `<line x1="${nx}" x2="${nx}" y1="${ny - 6}" y2="${ny - 54}" style="stroke:var(--nx-coral)" stroke-width="1"/><text class="lb" x="${nx}" y="${ny - 60}" text-anchor="${k < 2 ? 'start' : 'middle'}" style="fill:var(--ax-ink)">${esc(txt)}</text>`;
+  }
+  const every = n > 12 ? 2 : 1;
+  Y.forEach((yr, i) => {
+    if (tot[i] == null) return;
+    const cx = x(i), cy = y(tot[i] * f(i)), cw = n > 1 ? pw / (n - 1) : pw;
+    const bits = [`Net worth ${phpM(tot[i])}`, realS[i] != null ? `Today's ${phpM(realS[i])}` : '', usdS[i] != null ? `$${(usdS[i] / 1e6).toFixed(2)}M` : ''].filter(Boolean).join(' · ');
+    const pb = parts.filter(p => p.v[i] != null).map(p => `${p.key} ${phpM(p.v[i])}`).join(' · ');
+    const tip = `${yr}${phases[i] ? ' · ' + phases[i] : ''}${i === k && live ? ' (now)' : ''}\n${bits}${plan[i] != null ? ` · Plan ${phpM(plan[i])}` : ''}${pb ? '\n' + pb : ''}`;
+    const big = i === k || i === n - 1 || (d.phases && phases[i] !== phases[i + 1]);
+    s += `<g class="hit" data-tip="${esc(tip)}" data-tip-sm><rect class="col" x="${(cx - cw / 2).toFixed(1)}" y="${T}" width="${cw.toFixed(1)}" height="${ph}" fill="transparent"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${big ? 4.5 : 3}" style="fill:var(${i === k && live ? '--nx-coral' : '--ax-ink'})"/></g>`;
+  });
+  Y.forEach((yr, i) => { if ((i - k) % every === 0 || i === n - 1 || i < k) s += `<text class="xl" x="${x(i).toFixed(1)}" y="${H - 12}" text-anchor="middle">${yr}</text>`; });
+  s += `<text class="lb" x="${x(n - 1) + 10}" y="${y(tot[n - 1] * f(n - 1)) + 4}" style="fill:var(--ax-ink)">${fmt(tot[n - 1] * f(n - 1))}</text>`;
+  const g = live && plan[k] != null ? actual[k] - plan[k] : null;
+  const legend = parts.map(p => prxLeg(p.key, `var(${p.c})`)).join('') + (plan.some(v => v != null) && u === 'nominal' ? prxLeg('Plan baseline', 'var(--nx-slate)', 'dash') : '') + prxLeg('Actual / updated projection', 'var(--ax-ink)', 'ln');
+  return prxSec(`Projected net worth · ${Y[0]} – ${Y[n - 1]}`,
+    `By phase${live ? ` · <strong style="color:var(--nx-coral)">Now ${phpM(actual[k])}${g != null ? ` | ${nxSg(g)}₱${(Math.abs(g) / 1e6).toFixed(1)}M vs plan` : ''}</strong>` : ''}`,
+    `<div class="nx-tabs" role="tablist" aria-label="Unit">${units.map(([key, l]) => `<button class="acx-u${key === u ? ' on' : ''}" data-nwu="${key}" aria-pressed="${key === u}">${l}</button>`).join('')}</div>`,
+    `<div class="prx-leg nx-leg">${legend}</div><div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Projected net worth by year, ${Y[0]} to ${Y[n - 1]}">${s}</svg></div>`);
+}
+
+function nxMast(d, S, all) {
+  const one = p => (S(p) || [])[0], n = d.years.length;
+  const nw = S('NET WORTH') || [], real = S("Net worth in today's") || [], usd = S('Net worth (USD)') || [];
+  const lastWork = (d.assumptions.flatMap(a => a.items).find(x => x.label.startsWith('Last working year')) || {}).v;
+  const iW = d.years.indexOf(lastWork), cagr = one('Net worth CAGR'), target = one('Target CAGR'), gap = one('Gap vs target');
+  const pc = v => +(v * 100).toFixed(1) + '%';
+  const last = all && all.length ? all[all.length - 1] : null, prev = all && all.length > 1 ? all[all.length - 2] : null;
+  const now = last ? last.v : nw[0], rate = usd[0] != null && nw[0] ? usd[0] / nw[0] : null;
+  const dm = last && prev ? last.v - prev.v : null, acc = all && all.length > 1 ? nxAcc(all) : null;
+  const tone = v => `var(${v >= 0 ? '--nx-sage' : '--nx-rose'})`;
+  const row = (l, sub, v, c) => `<div class="nx-mr"><div><p>${esc(l)}</p><small${c ? ` style="color:${c}"` : ''}>${sub}</small></div><b${c ? ` style="color:${c}"` : ''}>${v}</b></div>`;
+  return `<section class="acx-card nx-mast"><div class="nx-ml">
+      <p class="acx-eb">Total net worth</p>
+      <div class="prx-hr"><span class="acx-hero">${phpM(now)}</span>${rate ? `<span class="ivx-alt">${usdFmt(now * rate)}</span>` : ''}</div>
+      ${dm != null ? `<div class="nx-ch"><b style="color:${tone(dm)}">${nxSg(dm)}${nxM(dm)} (${nxPc(dm / prev.v)})</b><span>${MON[last.m]} ${last.y} to date, vs end of ${MON[prev.m]}</span>${acc ? `<i></i><b style="color:${tone(acc[acc.length - 1])}">${nxPc(acc[acc.length - 1])} since ${MON[all[0].m]} ${all[0].y}</b>` : ''}</div>` : ''}
+      <p class="nx-note">Month-end values from the accounts sheet${P.saved ? ` · Updated ${new Date(P.saved).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</p>
+    </div><div class="nx-mrs">
+      ${iW >= 0 ? row(`At retirement (${lastWork})`, real[iW] != null ? `${phpM(real[iW])} in today's pesos` : '', phpM(nw[iW])) : ''}
+      ${row(`In ${d.years[n - 1]}`, real[n - 1] != null ? `${phpM(real[n - 1])} in today's pesos` : '', phpM(nw[n - 1]))}
+      ${cagr != null ? row('Yearly growth', target != null ? `Target ${pc(target)}${Math.abs(gap) >= 0.0005 ? `, ${gap > 0 ? 'above' : 'below'} by ${pc(Math.abs(gap))}` : ', on target'}` : '', pc(cagr), gap != null && gap < 0 ? 'var(--nx-rose)' : 'var(--nx-sage)') : ''}
+    </div></section>`;
+}
+
 function renderNwp() {
   const d = P.data.nwp;
   if (!d || !d.years.length) return pdEmpty("Couldn't read the nwp sheet.");
@@ -6575,19 +7463,14 @@ function renderNwp() {
       ${past.map(r => `<tr class="nw-act"><td>${r.y}</td><td class="b-hide-m">Actual</td><td class="r">${phpM(r.v)}</td><td></td><td class="b-hide-m"></td><td></td><td class="b-hide-m"></td></tr>`).join('')}
       ${d.years.map((y, i) => `<tr class="${i === iW ? 'pd-next' : ''}"><td>${y}</td><td class="b-hide-m">${esc(d.phases[i] || '')}</td><td class="r">${phpM(nw[i])}</td><td class="r">${(i ? chg[i] : chg0) == null ? '' : ((i ? chg[i] : chg0) > 0 ? '+' : '') + phpM(i ? chg[i] : chg0)}</td><td class="r b-hide-m">${(i ? gr[i] : gr0) == null ? '' : pc(i ? gr[i] : gr0)}</td><td class="r">${phpM(real[i])}</td><td class="r b-hide-m">${usd[i] == null ? '' : '$' + (usd[i] / 1e6).toFixed(2) + 'M'}</td></tr>`).join('')}
     </tbody></table></div>`;
+  const navm = OWNER ? P.data.navm : null;
   return `
-    ${OWNER ? nwMonthly(P.data.navm) : ''}
-    <div class="b-kpis">
-      ${kpi('Net worth now', phpM(nw[0]), usd[0] != null ? usdFmt(usd[0]) : '')}
-      ${iW >= 0 ? kpi(`At retirement (${lastWork})`, phpM(nw[iW]), real[iW] != null ? `${phpM(real[iW])} in today's pesos` : '') : ''}
-      ${kpi(`In ${d.years[n - 1]}`, phpM(nw[n - 1]), real[n - 1] != null ? `${phpM(real[n - 1])} in today's pesos` : '')}
-      ${cagr != null ? kpi('Yearly growth', pc(cagr), target != null ? `Target ${pc(target)}${Math.abs(gap) >= 0.0005 ? `, ${gap > 0 ? 'above' : 'below'} by ${pc(Math.abs(gap))}` : ', on target'}` : '') : ''}
-    </div>
-    ${nwYtd(d.ytd)}
-    <div class="b-card"><h3>Projected net worth</h3>${nwChart(d, S)}</div>
-    <div class="b-card nw-tabs"><div class="bx-h"><h3>${nwT === 'plan' ? 'Actual vs Plan' : 'Year by Year'}</h3>${tr ? `<div class="h-seg" role="tablist" aria-label="Table">${[['years', 'Year by year'], ['plan', 'Actual vs plan']].map(([k, l]) => `<button data-nwtab="${k}" class="${nwT === k ? 'on' : ''}" aria-pressed="${nwT === k}">${l}</button>`).join('')}</div>` : ''}</div>
-      ${nwT === 'plan' ? nwTracker(tr, { y: d.years[0], v: nw[0] }, true) : yearsTbl}</div>
-    ${invMore('n-assets', 'Assets and liabilities by year', nwWide(d, [...group('ASSETS'), ...(cut >= 0 ? liab.slice(0, cut + 1) : liab)]))}
+    ${nxMast(d, S, navm)}
+    ${navm && navm.length > 1 ? nxPerf(navm) : ''}
+    ${nxYtd(d.ytd)}
+    ${nxProj(d, S)}
+    ${invMore('n-years', nwT === 'plan' ? 'Actual vs plan' : `Year-by-year ledger · ${past.length ? past[0].y : d.years[0]} – ${d.years[n - 1]}`, `${tr ? `<div class="h-seg" role="tablist" aria-label="Table" style="margin:4px 0 12px">${[['years', 'Year by year'], ['plan', 'Actual vs plan']].map(([k, l]) => `<button data-nwtab="${k}" class="${nwT === k ? 'on' : ''}" aria-pressed="${nwT === k}">${l}</button>`).join('')}</div>` : ''}${nwT === 'plan' ? nwTracker(tr, { y: d.years[0], v: nw[0] }, true) : yearsTbl}`)}
+    ${invMore('n-assets', `Assets and liabilities by year · ${d.years[0]} – ${d.years[n - 1]}`, nwWide(d, [...group('ASSETS'), ...(cut >= 0 ? liab.slice(0, cut + 1) : liab)]))}
     ${invMore('n-cash', 'Cash flows by year', nwWide(d, group('CASH FLOWS')))}
     ${invMore('n-asm', 'Assumptions', `<div class="pd-facts" style="margin:10px 0 0">${d.assumptions.filter(a => a.items.length).map(a => `<div class="b-card">${a.title ? `<h3 class="nw-h">${esc(a.title)}</h3>` : ''}${a.items.map(nwFact(a)).join('')}</div>`).join('')}</div>`)}`;
 }
@@ -6617,7 +7500,7 @@ function bindPDUI() {
       else { setTab('files'); F.folder = ph.dataset.pphotos; F.q = ''; F.type = ''; renderFiles(); scrollTo(0, 0); }
       return;
     }
-    const a = e.target.closest('[data-pprop],[data-psched],[data-pill],[data-prtype],[data-pinv],[data-phold],[data-pstk],[data-pfnd],[data-acclass],[data-acsort],[data-acowner],[data-acbrk],[data-acgrp],[data-snview],[data-pins],[data-psk],[data-nwtab],[data-nwr],[data-rwgrp]'); if (!a) return;
+    const a = e.target.closest('[data-pprop],[data-psched],[data-pill],[data-prtype],[data-pinv],[data-phold],[data-pstk],[data-pfnd],[data-acclass],[data-acsort],[data-acowner],[data-acbrk],[data-acgrp],[data-snview],[data-pins],[data-psk],[data-nwtab],[data-nwr],[data-nwu],[data-rwjump],[data-rwcopy],[data-rwgrp]'); if (!a) return;
     const y = scrollY;
     if (a.dataset.psk) { P.sk = a.dataset.psk; renderPD(); return scrollTo(0, 0); }
     if (a.dataset.pinv) { P.inv = a.dataset.pinv; P.hold = ''; renderPD(); return scrollTo(0, 0); }
@@ -6632,10 +7515,18 @@ function bindPDUI() {
     if (a.dataset.pprop !== undefined) { if (!a.dataset.pprop) return; P.prop = a.dataset.pprop; P.sched = 'next'; renderPD(); return scrollTo(0, 0); }
     if (a.dataset.psched) P.sched = a.dataset.psched;
     if (a.dataset.pill !== undefined) { P.ill = +a.dataset.pill; P.illOpen = true; }
-    if (a.dataset.prtype !== undefined) P.rtype = a.dataset.prtype;
+    if (a.dataset.rwcopy) { const id = a.dataset.rwcopy; (navigator.clipboard ? navigator.clipboard.writeText(id) : Promise.reject()).catch(() => {}); a.textContent = 'Copied'; setTimeout(() => { a.textContent = 'Copy'; }, 1500); return; }
+    if (a.dataset.rwjump) {
+      const k = a.dataset.rwjump; P.rtype = ''; P.rwShut = new Set(); P.rwHi = k; renderPD();
+      const el = document.getElementById(k); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      clearTimeout(P.rwT); P.rwT = setTimeout(() => { P.rwHi = null; const x = document.getElementById(k); if (x) x.classList.remove('hl'); }, 2600);
+      return;
+    }
+    if (a.dataset.prtype !== undefined) P.rtype = a.dataset.prtype && P.rtype === a.dataset.prtype ? '' : a.dataset.prtype;
     if (a.dataset.snview) P.snView = a.dataset.snview;
     if (a.dataset.nwtab) P.nwTab = a.dataset.nwtab;
     if (a.dataset.nwr) P.nwRange = a.dataset.nwr;
+    if (a.dataset.nwu) P.nwUnit = a.dataset.nwu;
     if (a.dataset.rwgrp !== undefined) { P.rwShut = P.rwShut || new Set(); P.rwShut.has(a.dataset.rwgrp) ? P.rwShut.delete(a.dataset.rwgrp) : P.rwShut.add(a.dataset.rwgrp); }
     if (a.dataset.pins !== undefined) P.insWho = P.insWho === a.dataset.pins ? '' : a.dataset.pins;
     renderPD(); scrollTo(0, y);
