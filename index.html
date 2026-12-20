@@ -15,7 +15,7 @@
 <script>try { const t = JSON.parse(localStorage.getItem('fp.theme')); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
 :root {
-  --bg: #f4f1ec; --panel: #ffffff; --ink: #1d1b18; --muted: #736d64; --line: #e7e2da;
+  --bg: #eef0f3; --panel: #ffffff; --ink: #1d1b18; --muted: #736d64; --line: #e1e4e8;
   --chip: #f0ece5; --accent: #b24d24; --accent-soft: #f7e6dc; --accent-ink: #ffffff;
   --tile-bg: #e8e3da; --shadow: 0 1px 2px rgba(30,20,10,.06), 0 4px 16px rgba(30,20,10,.06);
   --tile: 180px; --radius: 10px;
@@ -1110,7 +1110,7 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 }
 
 /* v3: one centred card like the mockup, cool grey page */
-:root:not([data-theme="dark"]) { --bg: #dde1e6; }
+:root:not([data-theme="dark"]) { --bg: var(--lm-bg); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121314; } }
 @media (min-width: 861px) {
   .rail { max-width: 1240px; margin: 28px auto 0; border-radius: 8px 8px 0 0; box-shadow: 0 18px 50px rgba(40,46,56,.10); }
@@ -1123,7 +1123,7 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
   --v3-coral: #f2916e; --v3-coral-ink: #c8623f;
   --p-sky: #e6e9ed; --p-sage: #d5d9de; --p-sage2: #c4c9d0; --p-sage3: #b3b9c1; --p-clay: #f8d6c9; --p-sand: #eceef1; --p-lilac: #eceef1; --p-ink: #6b717a;
   --i-sage: #5f656e; --i-sky: #5f656e; --i-clay: #c8623f; --i-sand: #5f656e; --i-lilac: #5f656e; }
-:root:not([data-theme="dark"]) { --bg: #dde1e6; }
+:root:not([data-theme="dark"]) { --bg: var(--lm-bg); }
 :root[data-theme="dark"] { --v3-char: #2b2f35; --v3-char2: #383d44; --v3-band: #1f2226; --v3-mid: #454b53; --v3-card: #2a2d32; --v3-coral: #ee8a66; --v3-coral-ink: #f2a184;
   --p-sky: #30353c; --p-sage: #3a4048; --p-sage2: #444a53; --p-sage3: #4e555e; --p-clay: #5a3d33; --p-sand: #34383f; --p-lilac: #34383f; --p-ink: #9aa1ab;
   --i-sage: #c3c8cf; --i-sky: #c3c8cf; --i-clay: #f2a184; --i-sand: #c3c8cf; --i-lilac: #c3c8cf; --bg: #121314; }
@@ -1158,9 +1158,13 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 .v3-jmp-a { color: var(--v3-char-mut); font-size: 18px; line-height: 1; }
 .v3-jmp:hover .h-pin-t, .v3-jmp:hover .v3-jmp-a { color: var(--v3-coral); }
 
+/* ===== Light mode surface tokens (cool mist grey). Dark mode maps each token back to the grey it replaced, so dark is unchanged. ===== */
+:root { --lm-bg: #eef0f3; --lm-top: #f2f3f5; --lm-bottom: #e9edf1; --lm-card: #ffffff; --lm-surface: #f5f6f7; --lm-line: #e1e4e8; }
+:root[data-theme="dark"] { --lm-bg: #e8ebef; --lm-surface: #eceef2; --lm-line: #e6e9ee; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lm-bg: #e8ebef; --lm-surface: #eceef2; --lm-line: #e6e9ee; } }
 /* ===== v3 shortcuts cards ===== */
-.v3-jump { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: #e6e9ee; --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
-  position: relative; background: #e8ebef; padding: 64px 40px 56px; font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); overflow: hidden; }
+.v3-jump { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: var(--lm-line); --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
+  position: relative; background: var(--lm-bg); padding: 64px 40px 56px; font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); overflow: hidden; }
 .v3-jump::before { content: ""; position: absolute; inset: 0; background: var(--vj-decor) right center / cover no-repeat; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
 .vj-top { position: relative; margin: 0 0 34px; }
 .vj-eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--vj-ink); opacity: .82; }
@@ -1218,8 +1222,8 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 @media (min-width: 861px) and (max-width: 1180px) { .rail .rbrand .js-title { font-size: 22px; } }
 
 /* ===== v3 warm sections (same look as Explore) ===== */
-.v3-warm { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: #e6e9ee; --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
-  background: #e8ebef; padding: 0 40px 56px; font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); }
+.v3-warm { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: var(--lm-line); --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
+  background: var(--lm-bg); padding: 0 40px 56px; font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); }
 :root[data-theme="dark"] .v3-warm { --vj-ink: #eceae7; --vj-mut: #a3a6ab; --vj-line: #383b40; --vj-card: #26292d; background: #1c1e21; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v3-warm { --vj-ink: #eceae7; --vj-mut: #a3a6ab; --vj-line: #383b40; --vj-card: #26292d; background: #1c1e21; } }
 :root[data-theme="dark"] .v3-warm .vj-row i, :root[data-theme="dark"] .v3-warm .vj-row em { color: #d6d4d1; }
@@ -1231,7 +1235,7 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 .vp-card { padding: 22px 24px 24px; }
 .vp .h-tabs { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 4px 16px; font-size: 14px; font-weight: 300; color: var(--vj-mut); }
 .vp .h-seg { gap: 6px; }
-.vp .h-seg button { font-family: inherit; font-size: 14px; font-weight: 400; padding: 7px 16px; border-radius: 99px; color: var(--vj-ink); background: #eceef2; }
+.vp .h-seg button { font-family: inherit; font-size: 14px; font-weight: 400; padding: 7px 16px; border-radius: 99px; color: var(--vj-ink); background: var(--lm-surface); }
 .vp .h-seg button.on { background: linear-gradient(145deg, var(--vj-peach1), var(--vj-peach2)); color: #ffffff; box-shadow: 0 4px 12px rgba(28,36,48,.25); }
 .vp .h-link { font-family: inherit; color: var(--vj-mut); } .vp .h-link:hover { color: #c8623f; }
 #homeLayout .vp .h-coll, #homeLayout .vp .h-otd { gap: 14px; padding-bottom: 6px; }
@@ -1243,6 +1247,13 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vp .h-seg button:not(.on) { background: #33363b; } }
 @media (max-width: 860px) { .vp-card { padding: 16px 12px 16px; } .vp .h-tabs { flex-wrap: wrap; }
   #homeLayout .vp .tile.coll.sm { flex-basis: 170px; height: 112px; } #homeLayout .vp .h-otd .tile { flex-basis: 140px; height: 112px; } .vp .h-seg button { padding: 6px 11px; font-size: 13px; } }
+/* Home: Reminders card above the Explore cards */
+.vr-card { position: relative; margin: 0 0 22px; padding: 20px 22px 14px; }
+.vr-card .vj-head { margin-bottom: 8px; }
+.vr-card .vh-row { padding: 9px 10px 9px 8px; gap: 16px; }
+.vr-card .vh-row small em { font-style: normal; font-size: inherit; color: inherit; }
+.vr-card .vh-row small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 861px) { .vr-card .vj-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; } }
 /* Home: Coming up / Latest updates / Status, in the Explore card style */
 .vu { padding-top: 8px; }
 .vu .vj-top { margin-bottom: 26px; }
@@ -1290,7 +1301,7 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 .vh-row span b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vh-row small.soon { color: #c8623f; font-weight: 400; }
 .vh-row strong { font-weight: 500; font-size: 15.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.vh-d { display: grid !important; place-items: center; width: 48px; height: 50px; border-radius: 12px; background: #eceef2; gap: 0 !important; line-height: 1.05; }
+.vh-d { display: grid !important; place-items: center; width: 48px; height: 50px; border-radius: 12px; background: var(--lm-surface); gap: 0 !important; line-height: 1.05; }
 .vh-d b { font-size: 19px; font-weight: 500; } .vh-d small { font-size: 10.5px !important; letter-spacing: .12em; text-transform: uppercase; color: var(--vj-mut); }
 .vh-d.soon { background: linear-gradient(145deg, var(--vj-peach1), var(--vj-peach2)); } .vh-d.soon small { color: #fff; }
 :root[data-theme="dark"] .vh-d { background: #33363b; }
@@ -1307,9 +1318,9 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 @media (max-width: 860px) { .v3-warm { padding: 0 16px 32px; } .vh-pic { min-height: 220px; } .vh-row { gap: 12px; padding-left: 6px; } }
 
 /* ===== Photos tab, in the Explore card style ===== */
-#photosLayout { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: #e6e9ee; --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
-  background: #e8ebef; font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); }
-#app:has(#photosLayout:not([hidden])) .topbar { background: #e8ebef; }
+#photosLayout { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: var(--lm-line); --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
+  background: var(--lm-bg); font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); }
+#app:has(#photosLayout:not([hidden])) .topbar { background: var(--lm-bg); }
 #app:has(#photosLayout:not([hidden])) .search input { font-family: Outfit, Inter, system-ui, sans-serif; font-size: 15px; font-weight: 300; border-color: #dde2e8; background: #fff; box-shadow: 0 6px 18px rgba(28,36,48,.06); padding: 11px 16px 11px 40px; }
 #photosLayout main { padding: 26px 40px 64px; }
 #photosLayout .summary { margin: 0 0 26px; align-items: flex-end; }
@@ -1347,11 +1358,11 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 #photosLayout .timeline { gap: 5px; height: 130px; }
 #photosLayout .bar i { background: linear-gradient(180deg, #b3bac4, #969fab); border-radius: 6px 6px 2px 2px; }
 #photosLayout .bar:hover i, #photosLayout .bar.on i { background: linear-gradient(180deg, #f4a07c, #e98560); }
-#photosLayout .bar.zero i { background: #e6e9ee; }
+#photosLayout .bar.zero i { background: var(--lm-line); }
 #photosLayout .bar span { font-family: inherit; font-size: 11px; font-weight: 300; color: var(--vj-mut); }
 #photosLayout .bar.on span { color: #c8623f; font-weight: 500; }
 #photosLayout .grid { gap: 8px; }
-#photosLayout .group-h { background: #e8ebef; font: 500 20px/1.3 Outfit, Inter, system-ui, sans-serif; letter-spacing: -.01em; color: var(--vj-ink); padding: 14px 2px 10px; }
+#photosLayout .group-h { background: var(--lm-bg); font: 500 20px/1.3 Outfit, Inter, system-ui, sans-serif; letter-spacing: -.01em; color: var(--vj-ink); padding: 14px 2px 10px; }
 :root[data-theme="dark"] #photosLayout .group-h { background: #1c1e21; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #photosLayout .group-h { background: #1c1e21; } }
 #photosLayout .grid .tile { border-radius: 12px; }
@@ -1380,8 +1391,8 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
   #photosLayout .seg button { padding: 5px 10px; font-size: 13px; } #photosLayout .summary .btn { padding: 6px 12px; font-size: 13px; } }
 
 /* ===== Files tab, in the Explore card style ===== */
-#filesLayout { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: #e6e9ee; --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
-  background: #e8ebef; font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); min-height: calc(100vh - 110px); }
+#filesLayout { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: var(--lm-line); --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
+  background: var(--lm-bg); font-family: Outfit, Inter, system-ui, sans-serif; color: var(--vj-ink); min-height: calc(100vh - 110px); }
 #filesLayout main { padding: 34px 40px 64px; }
 #filesLayout .summary { margin: 0 0 26px; align-items: flex-end; flex-wrap: nowrap; }
 #filesLayout .ph-title { flex: 1 1 0; min-width: 0; } #filesLayout .summary .spacer { display: none; } #filesLayout .summary > :not(.ph-title) { flex: none; }
@@ -1422,7 +1433,7 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
 #fPanel .actions .btn:hover { border-color: #f2a27d; color: #c8623f; }
 #fPanel #fpMeta { font-size: 14px; font-weight: 300; }
 #fPanel #fpMeta .linklike { font-family: inherit; color: #c8623f; }
-#fPanel .pv { border-radius: 16px; background: #e8ebef; }
+#fPanel .pv { border-radius: 16px; background: var(--lm-bg); }
 #fPanel .pv p { font-weight: 300; color: #6f7277; }
 :root[data-theme="dark"] #fPanel .actions .btn:not(:first-child) { background: #2a2d31; border-color: #3d4045; color: #eceae7; }
 :root[data-theme="dark"] #fPanel .pv { background: #1c1e21; }
@@ -1445,9 +1456,9 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
   #filesLayout .seg button { padding: 5px 10px; font-size: 13px; } #filesLayout .summary .btn { padding: 6px 12px !important; font-size: 13px !important; } }
 
 /* ===== Money, Properties, Family screens (#pdLayout, #budgetLayout), in the Explore card style ===== */
-#app :is(#pdLayout, #budgetLayout) { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: #e6e9ee; --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
-  --ink: #26282c; --muted: #6f7277; --line: #e6e9ee; --panel: #fff; --chip: #eceef2; --accent: #e07a5f; --accent-soft: #fcefe6;
-  max-width: none; margin: 0; padding: 34px 40px 64px; background: #e8ebef; font-family: Outfit, Inter, system-ui, sans-serif; color: var(--ink); min-height: calc(100vh - 110px); }
+#app :is(#pdLayout, #budgetLayout) { --vj-ink: #26282c; --vj-mut: #6f7277; --vj-line: var(--lm-line); --vj-card: #fff; --vj-peach1: #f5a487; --vj-peach2: #ef8a68;
+  --ink: #26282c; --muted: #6f7277; --line: var(--lm-line); --panel: #fff; --chip: var(--lm-surface); --accent: #e07a5f; --accent-soft: #fcefe6;
+  max-width: none; margin: 0; padding: 34px 40px 64px; background: var(--lm-bg); font-family: Outfit, Inter, system-ui, sans-serif; color: var(--ink); min-height: calc(100vh - 110px); }
 #app :is(#pdLayout, #budgetLayout) .b-head { margin: 0 0 26px; }
 #app :is(#pdLayout, #budgetLayout) .b-head::before { display: block; width: max-content; font-size: 13px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--vj-ink); opacity: .82;
   padding-bottom: 8px; margin-bottom: 14px; background: linear-gradient(90deg, #f2a27d, rgba(242,162,125,0)) left bottom / 46px 2px no-repeat; content: "Money"; }
@@ -1485,7 +1496,7 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
 #app :is(#pdLayout, #budgetLayout) .pd-card b, #app :is(#pdLayout, #budgetLayout) .pd-card h3, #app :is(#pdLayout, #budgetLayout) .pd-card h4 { font-family: inherit; font-size: 18px; font-weight: 500; }
 #app :is(#pdLayout, #budgetLayout) .pd-card:hover { box-shadow: 0 20px 44px rgba(28,36,48,.12), 0 0 0 1px #c3cad3 !important; }
 #app :is(#pdLayout, #budgetLayout) .pd-cards { gap: 18px; }
-#app :is(#pdLayout, #budgetLayout) .inv-tabs { background: #e8ebef; }
+#app :is(#pdLayout, #budgetLayout) .inv-tabs { background: var(--lm-bg); }
 :root[data-theme="dark"] #app :is(#pdLayout, #budgetLayout) .inv-tabs { background: #1c1e21; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #app :is(#pdLayout, #budgetLayout) .inv-tabs { background: #1c1e21; } :root:not([data-theme="light"]) #app :is(#pdLayout, #budgetLayout) .b-months button:not(.on) { background: #2a2d31; border-color: #3d4045; } }
 #app :is(#pdLayout, #budgetLayout) .b-months button { font-family: inherit; font-size: 14px; font-weight: 400; padding: 7px 16px; border-radius: 99px; border: 1px solid #dde2e8; background: #fff; color: var(--vj-ink); box-shadow: 0 2px 8px rgba(0,0,0,.04); }
@@ -4712,10 +4723,10 @@ function bindBudgetUI() {
    in this page or on GitHub). Read-only: it shows the values Excel last saved. Sections are found by their
    labels, so added rows don't break anything. Downloaded only when the file has changed.
    ===================================================================== */
-const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 22;   // bump PD_V when parsePD changes, so saved copies are re-read
+const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 24;   // bump PD_V when parsePD changes, so saved copies are re-read
 const P = { data: null, eTag: '', saved: '', checked: 0, root: null, busy: false, prop: 'overview', sched: 'next', q: '', rtype: '', rall: false, ill: 0, inv: 'usd', hold: '', pstk: '', pfnd: '', acOwner: '', acClass: '', acZero: false, acSort: { k: 'Peso Value', d: -1 }, open: {} };
 // Always owner only, whatever config.js says; family members never receive these sheets
-const OWNER_TABS = ['nwp'];
+const OWNER_TABS = ['nwp', 'exp'];
 const pdAllowed = tab => { const c = CFG.personalFile; return !!c && (OWNER || !(c.ownerOnly || OWNER_TABS.includes(tab) || (c.ownerOnlyTabs || []).includes(tab))) && filesAllowed(); };
 const pdSheets = () => ['real', 'shr', 'upt', 'ser', 'car', 'ins', 'rwd', 'usd', 'php', 'sgd', 'accounts', 'sndk', 'pagibig', 'KeyDates', ...(OWNER ? OWNER_TABS : [])];
 const dayLabel = n => (typeof n === 'number' ? serialDate(n).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -4954,6 +4965,33 @@ function parseKeyDates(wb) {
     .map(r => ({ date: r[c('Date')], what: String(r[c('What')]), who: String(r[c('Who')] || ''), type: String(r[c('Type')] || ''), src: String(r[c('Source file')] || '') }));
 }
 
+// exp sheet, TbleCCs: the card's expiry month is its membership anniversary, when the annual fee posts (names and dates only, no card numbers)
+function parseCards(wb) {
+  const g = pdGrid(wb, 'exp'), at = g.findIndex(r => r && clean(r[0]) === 'Card' && r.some(v => clean(v) === 'Expiration'));
+  if (at < 0) return [];
+  const h = g[at].map(clean), c = n => h.indexOf(n), out = [];
+  for (let i = at + 1; i < g.length; i++) {
+    const r = g[i] || [], name = clean(r[0]);
+    if (typeof name !== 'string' || !name || name === 'Total') break;
+    if (typeof r[c('Expiration')] === 'number') out.push({ card: name, exp: r[c('Expiration')], day: +r[c('Statement Date')] || 1, waived: r[c('Fee Waived')] === true });
+  }
+  return out;
+}
+
+// exp sheet, RunningPayments: yearly subscriptions with a Next Due date (property and insurance rows show elsewhere)
+function parseSubs(wb) {
+  const g = pdGrid(wb, 'exp'), at = g.findIndex(r => r && clean(r[0]) === 'Payment / Commitment');
+  if (at < 0) return [];
+  const h = g[at].map(clean), c = n => h.indexOf(n), out = [];
+  for (let i = at + 1; i < g.length; i++) {
+    const r = g[i] || [], name = clean(r[0]);
+    if (typeof name !== 'string' || !name || name === 'Total') break;
+    if (clean(r[c('Frequency')]) !== 'Yearly' || clean(r[c('Status')]) !== 'Active' || /^(Property|Insurance)$/.test(clean(r[c('Category')]) || '')) continue;
+    if (typeof r[c('Next Due')] === 'number') out.push({ name, due: r[c('Next Due')], ccy: String(r[c('Currency')] || 'PHP'), amt: +r[c('Amount')] || 0, via: String(clean(r[c('Payment Method')]) || '') });
+  }
+  return out;
+}
+
 function parsePD(wb) {
   const real = pdGrid(wb, 'real');
   const iP = rowOf(real, 0, 'Name'), iT = rowOf(real, 0, 'Name', iP + 1), iR = rowOf(real, 0, 'Pacific Residences Returns');
@@ -4975,7 +5013,7 @@ function parsePD(wb) {
     car: { vehicles: pdTable(car, iV, 0, 13), loan, schedule: iNo >= 0 ? pdTable(car, iL, iNo, 7) : null },
     ins: { policies: pdTable(ins, iPol, 0, 11), payments: pdTable(ins, iPay, 0, 4), ills },
     rwd: pdTable(rw, iW, 0, 12), inv: parseInv(wb), acct: parseAccounts(wb),
-    sndk: pdTry(parseSndk, wb), pagibig: pdTry(parsePagIbig, wb), keyd: pdTry(parseKeyDates, wb), ...(OWNER ? { nwp: pdTry(parseNwp, wb), navm: pdTry(parseNavMonthly, wb) } : {}) };
+    sndk: pdTry(parseSndk, wb), pagibig: pdTry(parsePagIbig, wb), keyd: pdTry(parseKeyDates, wb), ...(OWNER ? { nwp: pdTry(parseNwp, wb), navm: pdTry(parseNavMonthly, wb), cards: pdTry(parseCards, wb), subs: pdTry(parseSubs, wb) } : {}) };
 }
 
 async function loadPD(force = false) {
@@ -7199,7 +7237,20 @@ function homeEvents() {
         const n = y - o.getUTCFullYear(), th = n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
         sub = /anniv/i.test(x.type) ? `${n}${th} anniversary` : `Turns ${n}`;
       } else if (date < t0 - 60) return;           // long-past expiries are old records
-      due.push({ date, k: 'key', title: yearly && /birthday/i.test(x.type) ? `${x.who}'s birthday` : x.what, sub: yearly ? sub : `${x.who} · ${x.type}`, amt: '', win, go: 'files' });
+      const rem = yearly ? 7 : /miles|points/i.test(x.type + ' ' + x.what) || /lease/i.test(x.type) ? 60 : /expir/i.test(x.type) ? 30 : 7;
+      due.push({ date, k: 'key', title: yearly && /birthday/i.test(x.type) ? `${x.who}'s birthday` : x.what, sub: yearly ? sub : `${x.who} · ${x.type}`, amt: '', win: /miles|points/i.test(x.type + ' ' + x.what) ? 90 : win, rem, go: 'files' });
+    });
+    (d.cards || []).forEach(x => {               // card anniversaries repeat yearly in the expiry month, on the statement day
+      const o = serialDate(x.exp), ty = serialDate(t0).getUTCFullYear(), m = o.getUTCMonth();
+      const at = y => Math.floor(Date.UTC(y, m, Math.min(x.day, new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / 864e5) + 25569;
+      let date = at(ty); if (date < t0) date = at(ty + 1);
+      due.push({ date, k: 'key', title: `${x.card} anniversary`, sub: x.waived ? 'Annual fee waived' : 'Annual fee · ask for a waiver', amt: '', win: 60, rem: x.waived ? 0 : 30, go: 'acct' });
+    });
+    (d.subs || []).forEach(x => {                // yearly subscriptions: roll the Next Due forward a year at a time once it has passed
+      const o = serialDate(x.due); let y = o.getUTCFullYear(), date = x.due;
+      while (date < t0) { y++; date = Math.floor(Date.UTC(y, o.getUTCMonth(), o.getUTCDate()) / 864e5) + 25569; }
+      const sym = { PHP: '₱', USD: 'US$', MYR: 'RM ', SGD: 'S$' }[x.ccy] || x.ccy + ' ';
+      due.push({ date, k: 'key', title: `${x.name} renewal`, sub: `Yearly subscription${x.via && x.via !== '—' ? ' · ' + x.via : ''}`, amt: x.amt ? sym + x.amt.toLocaleString('en-US', { maximumFractionDigits: x.amt % 1 ? 2 : 0 }) : '', win: 45, rem: 14, go: 'budget' });
     });
     if (pr) feed.push({ date: pr['Pay Date'], k: 'pay', title: 'Sandisk pay', sub: String(pr['Pay Period'] || 'Payslip'), amt: rm(pr['Net Pay'], 2), inflow: true, go: 'sndk' });
   }
@@ -7373,7 +7424,15 @@ function homeJump() {
       ${heroOK ? `<button class="vj-hero" ${go(...h.go)} style="background-image:url(${JMP_IMG[h.img]})"><span><b>${esc(h.t)}<i>${JMP_ARROW}</i></b><small>${esc(h.s)}</small></span></button>` : ''}
       <div class="vj-rows">${rows}</div></article>`;
   }).join('');
-  return html ? `<section class="v3-jump" style="--vj-decor:url(${JMP_IMG.decor})"><div class="vj-top"><div class="vj-eyebrow">Explore</div><p>Quick access to what matters most.</p></div><div class="vj-cards">${html}</div></section>` : '';
+  return html ? `<section class="v3-jump" style="--vj-decor:url(${JMP_IMG.decor})"><div class="vj-top"><div class="vj-eyebrow">Explore</div><p>Quick access to what matters most.</p></div>${(pdAllowed('ins') || budgetAllowed()) ? homeReminders() : ''}<div class="vj-cards">${html}</div></section>` : '';
+}
+function homeReminders() {               // key dates inside their lead time: card anniversaries, renewals, expiring miles, family dates
+  const t0 = todaySerial(), list = homeEvents().due.filter(x => x.rem && x.date >= t0 && x.date - t0 <= x.rem).slice(0, 6);
+  if (!list.length) return '';
+  const mon = d => d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+  return `<article class="vj-card vu-card vr-card"><div class="vj-head"><span class="vj-ic">${jic('cal', 1.7)}</span><span class="vj-ht"><b>Reminders</b><small>${list.length} date${list.length === 1 ? '' : 's'} to act on</small></span></div>
+    <div class="vj-rows">${list.map(x => { const d = serialDate(x.date), k = x.date - t0;
+      return `<button class="vj-row vh-row" data-go="${x.go}"${x.pp ? ` data-pp="${x.pp}"` : ''}><span class="vh-d${k <= 7 ? ' soon' : ''}"><b>${d.getUTCDate()}</b><small>${mon(d)}</small></span><span><b>${esc(x.title)}</b><small><em>${esc(hIn(x.date))}</em>${x.sub ? ' · ' + esc(x.sub) : ''}</small></span><strong>${esc(x.amt || '')}</strong></button>`; }).join('')}</div></article>`;
 }
 function homeFiles() {
   if (!filesAllowed()) return '';
