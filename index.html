@@ -972,6 +972,15 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 .pr-photos .bx-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .pr-photos .bx-h h3 { margin: 0; }
 .pr-photos .bx-h .linklike { font-size: 12.5px; white-space: nowrap; }
+.pr-photos .pr-hb { display: flex; align-items: center; gap: 14px; }
+.pr-3d::before { content: ''; display: inline-block; width: 12px; height: 12px; margin: 0 5px -1px 0; border: 1.5px solid currentColor; border-radius: 2px; transform: rotate(45deg) scale(.8); }
+.pr3d-ov { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: #14181d; color: #e8eaed; }
+.pr3d-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.pr3d-bar span { color: #9aa3ad; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr3d-x { background: rgba(255,255,255,.08); color: inherit; border: 0; border-radius: 8px; width: 34px; height: 34px; font-size: 16px; cursor: pointer; }
+.pr3d-x:hover { background: rgba(255,255,255,.16); }
+.pr3d-f { flex: 1; width: 100%; border: 0; background: #14181d; }
+.pr3d-load { flex: 1; display: grid; place-items: center; color: #9aa3ad; }
 .pr-tabs { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
 .pr-tabs::-webkit-scrollbar { display: none; }
 .pr-tabs .h-seg button .n { font-weight: 500; opacity: .7; margin-left: 4px; }
@@ -5397,14 +5406,26 @@ function pdTableHTML(t, cur, opt = {}) {
 // Each sub-folder becomes a labelled section ("01 Living and dining" -> "Living and dining"); file names are the captions.
 // Folders starting with "_" are skipped. Uptown Modern points at Unit 43M (switch from 21X approved Dec 2026).
 const PROP_PHOTOS = { shr: 'owned/shore 3', upt: 'owned/uptown modern/unit 43m', ser: 'owned/sereneo', car: 'vehicles' };
+// extra image folders (relative to the property folder, not inside Photos) shown as their own sections, and an interactive 3D model
+const PROP_EXTRA = { upt: [['unit_m_render/02_renders_photoreal', 'Photoreal renders'], ['unit_m_render/02_renders', 'Design renders']] };
+const PROP_3D = { upt: 'unit_m_render/3d/unitm_3d.html' };
+const prDir = it => (it.dir.toLowerCase() + '/');
+function prop3D(k) {
+  if (!F.loaded || !PROP_3D[k]) return null;
+  const full = 'property documents/' + PROP_PHOTOS[k] + '/' + PROP_3D[k], cut = full.lastIndexOf('/'), dir = full.slice(0, cut + 1), name = full.slice(cut + 1);
+  return F.items.find(it => it.name.toLowerCase() === name && prDir(it).endsWith(dir)) || null;
+}
 const PR = { sel: {}, secs: [], k: '' };
-const prLabel = t => t.replace(/^\d+[\s._-]+/, '').trim();
+const prLabel = t => { const v = /^view\d+_/i.test(t); t = t.replace(/^\d+[\s._-]+/, '').replace(/^view\d+_/i, '').replace(/_pr(_v\d+)?$/i, '').trim();
+  return v ? t.split('_').map((w, i) => w === 'TB' ? 'T&B' : i ? w.toLowerCase() : w).join(' ') : t; };
 const PR_CAMERA = /^(img|pxl|dsc|signal|screenshot|\d{8}[_-]\d{6})/i;
 function propPhotoList(k) {
   if (!F.loaded || !PROP_PHOTOS[k]) return [];
   const base = 'property documents/' + PROP_PHOTOS[k] + '/';
-  return F.items.filter(it => it.type === 'image' && /(^|\/)photos(\/|$)/i.test(it.dir) && !/\/_/.test(it.dir) && (it.dir.toLowerCase() + '/').includes(base))
-    .sort((a, b) => a.dir.localeCompare(b.dir, undefined, { numeric: true }) || a.name.localeCompare(b.name, undefined, { numeric: true }));
+  const extra = (PROP_EXTRA[k] || []).map(([d]) => base + d + '/');
+  const rank = it => { const i = extra.findIndex(e => prDir(it).endsWith(e)); return i < 0 ? -1 : i; };
+  return F.items.filter(it => it.type === 'image' && (rank(it) >= 0 || (/(^|\/)photos(\/|$)/i.test(it.dir) && !/\/_/.test(it.dir) && prDir(it).includes(base))))
+    .sort((a, b) => rank(a) - rank(b) || a.dir.localeCompare(b.dir, undefined, { numeric: true }) || a.name.localeCompare(b.name, undefined, { numeric: true }));
 }
 function prStrip(i) {
   const s = PR.secs[i]; if (!s) return '';
@@ -5419,15 +5440,37 @@ function propPhotos(k) {
   const by = new Map();
   for (const it of list) { if (!by.has(it.dir)) by.set(it.dir, []); by.get(it.dir).push(it); }
   PR.k = k;
+  const xl = d => { const e = (PROP_EXTRA[k] || []).find(([p]) => (d.toLowerCase() + '/').endsWith(base + p + '/')); return e && e[1]; };
   PR.secs = [...by].map(([dir, items]) => ({ dir, items,
-    label: (dir + '/').slice((dir.toLowerCase() + '/').indexOf(base) + base.length).split('/').filter(x => x && !/^photos$/i.test(x)).map(prLabel).join(' · ') || 'Photos' }));
+    label: xl(dir) || (dir + '/').slice((dir.toLowerCase() + '/').indexOf(base) + base.length).split('/').filter(x => x && !/^photos$/i.test(x)).map(prLabel).join(' · ') || 'Photos' }));
   const i = Math.min(PR.sel[k] || 0, PR.secs.length - 1);
   const parts = PR.secs.map(s => s.dir.split('/'));
   let common = parts[0]; for (const q of parts) { let j = 0; while (j < common.length && common[j] === q[j]) j++; common = common.slice(0, j); }
   const pills = PR.secs.length > 1 ? `<div class="pr-tabs"><div class="h-seg" role="tablist" aria-label="Photo sections">${PR.secs.map((s, j) =>
     `<button data-prsec="${j}" class="${j === i ? 'on' : ''}" aria-pressed="${j === i}">${esc(s.label)}<span class="n">${s.items.length}</span></button>`).join('')}</div></div>` : '';
-  return `<div class="b-card pr-photos"><div class="bx-h"><h3>Photos</h3><button class="linklike" data-pphotos="${esc(common.join('/'))}">All ${fmtN(list.length)} →</button></div>
+  const m3 = prop3D(k);
+  return `<div class="b-card pr-photos"><div class="bx-h"><h3>Photos</h3><span class="pr-hb">${m3 ? `<button class="linklike pr-3d" data-pr3d="${esc(m3.id)}">3D walkthrough</button>` : ''}<button class="linklike" data-pphotos="${esc(common.join('/'))}">All ${fmtN(list.length)} →</button></span></div>
     ${pills}<div class="pr-ph" id="prStrip">${prStrip(i)}</div></div>`;
+}
+// the 3D model is a self-contained page (three.js from a CDN): fetched from OneDrive and shown full screen in a sandboxed frame
+async function open3D(it) {
+  if (!it) return;
+  const ov = document.createElement('div'); ov.className = 'pr3d-ov';
+  ov.innerHTML = `<div class="pr3d-bar"><b>3D walkthrough</b><span>Drag to look around · scroll to zoom</span><button type="button" class="pr3d-x" aria-label="Close">✕</button></div><div class="pr3d-load">Loading the 3D model…</div>`;
+  document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden';
+  const close = () => { ov.dispatchEvent(new Event('pr3d-close')); ov.remove(); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', esc3); };
+  const esc3 = e => { if (e.key === 'Escape') close(); };
+  ov.querySelector('.pr3d-x').onclick = close; document.addEventListener('keydown', esc3);
+  try {
+    const res = await fetch(DEMO ? 'demo-3d.html' : (await details(it))['@microsoft.graph.downloadUrl']);   // demo: a local copy, never uploaded
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    const fr = document.createElement('iframe'); fr.className = 'pr3d-f'; fr.title = '3D model';
+    fr.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    ov.querySelector('.pr3d-load').replaceWith(fr); fr.src = url;
+    ov.addEventListener('pr3d-close', () => URL.revokeObjectURL(url));
+  } catch (err) { const l = ov.querySelector('.pr3d-load'); if (l) l.textContent = "Couldn't open the 3D model: " + err.message; }
 }
 function prPick(j) {
   PR.sel[PR.k] = j;
@@ -7686,6 +7729,7 @@ function bindPDUI() {
   }, true);
   $('#pdBody').addEventListener('click', e => {
     const ps = e.target.closest('[data-prsec]'); if (ps) { prPick(+ps.dataset.prsec); return; }
+    const m3 = e.target.closest('[data-pr3d]'); if (m3) { open3D(F.byId.get(m3.dataset.pr3d)); return; }
     const ph = e.target.closest('[data-file],[data-pphotos]');
     if (ph) {
       if (ph.dataset.file && !ph.dataset.pphotos) { const it = F.byId.get(ph.dataset.file); if (it) openFile(it); }
