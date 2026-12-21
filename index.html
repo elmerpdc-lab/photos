@@ -5408,7 +5408,7 @@ function pdTableHTML(t, cur, opt = {}) {
 const PROP_PHOTOS = { shr: 'owned/shore 3', upt: 'owned/uptown modern/unit 43m', ser: 'owned/sereneo', car: 'vehicles' };
 // extra image folders (relative to the property folder, not inside Photos) shown as their own sections, and an interactive 3D model
 const PROP_EXTRA = { upt: [['unit_m_render/02_renders_photoreal', 'Photoreal renders'], ['unit_m_render/02_renders', 'Design renders']] };
-const PROP_3D = { upt: 'unit_m_render/3d/unitm_3d.html' };
+const PROP_3D = { upt: 'unit_m_render/3d/unitm_walk.html' };
 const prDir = it => (it.dir.toLowerCase() + '/');
 function prop3D(k) {
   if (!F.loaded || !PROP_3D[k]) return null;
@@ -5452,11 +5452,12 @@ function propPhotos(k) {
   return `<div class="b-card pr-photos"><div class="bx-h"><h3>Photos</h3><span class="pr-hb">${m3 ? `<button class="linklike pr-3d" data-pr3d="${esc(m3.id)}">3D walkthrough</button>` : ''}<button class="linklike" data-pphotos="${esc(common.join('/'))}">All ${fmtN(list.length)} →</button></span></div>
     ${pills}<div class="pr-ph" id="prStrip">${prStrip(i)}</div></div>`;
 }
-// the 3D model is a self-contained page (three.js from a CDN): fetched from OneDrive and shown full screen in a sandboxed frame
+// the 3D model is a page (three.js from a CDN): fetched from OneDrive and shown full screen in a sandboxed frame.
+// Scripts it loads from beside it (e.g. walk/model_data.js) are fetched from OneDrive too and inlined, since the frame has no folder.
 async function open3D(it) {
   if (!it) return;
   const ov = document.createElement('div'); ov.className = 'pr3d-ov';
-  ov.innerHTML = `<div class="pr3d-bar"><b>3D walkthrough</b><span>Drag to look around · scroll to zoom</span><button type="button" class="pr3d-x" aria-label="Close">✕</button></div><div class="pr3d-load">Loading the 3D model…</div>`;
+  ov.innerHTML = `<div class="pr3d-bar"><b>3D walkthrough</b><span>Drag to look around · scroll to move · W A S D to walk</span><button type="button" class="pr3d-x" aria-label="Close">✕</button></div><div class="pr3d-load">Loading the 3D model…</div>`;
   document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden';
   const close = () => { ov.dispatchEvent(new Event('pr3d-close')); ov.remove(); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', esc3); };
   const esc3 = e => { if (e.key === 'Escape') close(); };
@@ -5464,10 +5465,22 @@ async function open3D(it) {
   try {
     const res = await fetch(DEMO ? 'demo-3d.html' : (await details(it))['@microsoft.graph.downloadUrl']);   // demo: a local copy, never uploaded
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const html = await res.text();
+    let html = await res.text();
+    const SRC = /<script\s+src="(?![a-z]+:|\/\/)([^"]+)"\s*><\/script>/gi, inl = {};
+    for (const [, src] of html.matchAll(SRC)) {
+      if (src in inl) continue;
+      const want = prDir(it) + src.replace(/^\.\//, '').toLowerCase();
+      const f = F.items.find(x => prDir(x) + x.name.toLowerCase() === want);
+      if (!f && !DEMO) throw new Error(`${src} not found next to the model`);
+      const r = await fetch(DEMO ? src : (await details(f))['@microsoft.graph.downloadUrl']);   // demo: a local copy, never uploaded
+      if (!r.ok) throw new Error(`${src}: HTTP ${r.status}`);
+      inl[src] = (await r.text()).replace(/<\/script/gi, '<\\/script');
+    }
+    html = html.replace(SRC, (m, src) => `<script>${inl[src]}<\/script>`);
     const fr = document.createElement('iframe'); fr.className = 'pr3d-f'; fr.title = '3D model';
     fr.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    fr.onload = () => fr.focus();   // so W A S D reach the model without a first click
     ov.querySelector('.pr3d-load').replaceWith(fr); fr.src = url;
     ov.addEventListener('pr3d-close', () => URL.revokeObjectURL(url));
   } catch (err) { const l = ov.querySelector('.pr3d-load'); if (l) l.textContent = "Couldn't open the 3D model: " + err.message; }
