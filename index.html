@@ -5395,8 +5395,8 @@ function pdTableHTML(t, cur, opt = {}) {
 // Property photos: pictures kept in a "Photos" folder inside the property's documents folder
 // (e.g. 01_Documents/Property Documents/Owned/Shore 3/Photos). Read from the Files list, so nothing extra is fetched.
 // Each sub-folder becomes a labelled section ("01 Living and dining" -> "Living and dining"); file names are the captions.
-// Folders starting with "_" are skipped. Uptown Modern points at Unit 21X until the 43M switch is approved.
-const PROP_PHOTOS = { shr: 'owned/shore 3', upt: 'owned/uptown modern/unit 21x', ser: 'owned/sereneo', car: 'vehicles' };
+// Folders starting with "_" are skipped. Uptown Modern points at Unit 43M (switch from 21X approved Dec 2026).
+const PROP_PHOTOS = { shr: 'owned/shore 3', upt: 'owned/uptown modern/unit 43m', ser: 'owned/sereneo', car: 'vehicles' };
 const PR = { sel: {}, secs: [], k: '' };
 const prLabel = t => t.replace(/^\d+[\s._-]+/, '').trim();
 const PR_CAMERA = /^(img|pxl|dsc|signal|screenshot|\d{8}[_-]\d{6})/i;
@@ -5621,6 +5621,12 @@ function prxArea(years, layers, K, tips, mark) {
 }
 
 // the next twelve payments on one track; a payment well above the usual one is drawn as a coral diamond
+// the most common amount among payments (ties go to the later one), so a one-off at the start doesn't set the "regular" label
+function prxMode(list) {
+  const n = new Map(); let best = null, bc = 0;
+  list.forEach(x => { const k = Math.round(x.amount * 100), c = (n.get(k) || 0) + 1; n.set(k, c); if (c >= bc) { bc = c; best = x; } });
+  return best;
+}
 function prxRunway(list, cur, K) {
   const W = 1280, H = 140, pl = 56, pr = 56, mid = 76, n = list.length, stepX = n > 1 ? (W - pl - pr) / (n - 1) : 0;
   const sorted = list.map(x => x.amount).sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)] || 0;
@@ -5756,12 +5762,14 @@ function prxProperty(d, k, title) {
   }
   // next twelve payments
   if (next) {
-    const up = s.filter(x => !x.paid).slice(0, 12), rw = prxRunway(up, php, K), reg = rw.regular[0];
+    const up = s.filter(x => !x.paid).slice(0, 12), rw = prxRunway(up, php, K), reg = prxMode(rw.regular);
     h += prxSec(`12-month payment runway · ${prxMon(up[0].date)} – ${prxMon(up[up.length - 1].date)}`,
       [reg ? `Regular payments of ${php(reg.amount)}` : '', ...rw.lumps.map(x => `lump sum of ${php(x.amount)} on ${dayLabel(x.date)}`)].filter(Boolean).join('; '),
       (reg ? prxLeg(`Regular (${php(reg.amount)})`, 'var(--pr-steel)', 'dot') : '') + (rw.lumps.length ? prxLeg(`Lump sum (${php(rw.lumps[0].amount)})`, 'var(--pr-coral)', 'dia') : ''), rw.svg);
     // completion including the loan: the schedule already carries the loan payments after turnover
-    const loanAt = mo ? s.findIndex(x => Math.abs(x.amount - mo) < 1) : -1;
+    // loan starts with the first payment after turnover that carries the loan amortisation (it may include DP instalments too)
+    const tov = factOf(d, 'Turnover Date');
+    const loanAt = mo ? s.findIndex(x => typeof tov === 'number' ? x.date > tov && x.amount >= mo - 1 : Math.abs(x.amount - mo) < 1) : -1;
     const tot = s.reduce((a, x) => a + x.amount, 0), paidAmt = paid.reduce((a, x) => a + x.amount, 0);
     h += prxSec(`Payment completion${loanName ? ` incl. ${loanName.replace(/^Bank/, 'bank')}` : ''} · ${prxMon(s[0].date)} – ${prxMon(s[s.length - 1].date)}`,
       `Share of all ${fmtN(s.length)} scheduled payments (${php(tot)}${loanName ? `, ${loanName.replace(/^Bank/, 'bank')} payments included` : ''}). <strong style="color:var(--pr-coral)">${prxPc(paidAmt / tot)} paid</strong> so far.`,
