@@ -5027,7 +5027,7 @@ const P = { data: null, eTag: '', saved: '', checked: 0, root: null, busy: false
 // Always owner only, whatever config.js says; family members never receive these sheets
 const OWNER_TABS = ['nwp', 'exp'];
 const pdAllowed = tab => { const c = CFG.personalFile; return !!c && (OWNER || !(c.ownerOnly || OWNER_TABS.includes(tab) || (c.ownerOnlyTabs || []).includes(tab))) && filesAllowed(); };
-const pdSheets = () => ['real', 'shr', 'upt', 'ser', 'car', 'ins', 'rwd', 'usd', 'php', 'sgd', 'accounts', 'sndk', 'pagibig', 'KeyDates', ...(OWNER ? OWNER_TABS : [])];
+const pdSheets = () => ['real', 'shr', 'upt', 'ser', 'car', 'ins', 'rwd', 'usd', 'php', 'sgd', 'accounts', 'sndk', 'mp2', 'MP2', 'Mp2', 'pagibig', 'KeyDates', ...(OWNER ? OWNER_TABS : [])];
 const dayLabel = n => (typeof n === 'number' ? serialDate(n).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
 const php = (n, dp = 0) => '₱' + money(n, dp);
 const rm = (n, dp = 0) => 'RM ' + money(n, dp);
@@ -5121,7 +5121,7 @@ function parseInv(wb) {
   const h = pdGrid(wb, 'php'), iR = rowOf(h, 0, 'Return Metrics');
   const iD = rowOf(h, 3, 'Account');
   const php = { accounts: pdSection(h, '', 'Account Alias'), metrics: iR >= 0 ? pdMetrics(h, iR, rowOf(h, 0, 'STOCKS')) : [],
-    strategy: iD >= 0 ? pdObjs(pdTable(h, iD, 3, 12)) : null, stocks: pdSection(h, 'STOCKS', 'Ticker', 26), funds: pdSection(h, 'FUNDS', 'Account', 17), perf: pdSection(h, 'PERFORMANCE', 'Date', 12),
+    strategy: iD >= 0 ? pdObjs(pdTable(h, iD, 3, 12)) : null, stocks: pdSection(h, 'STOCKS', 'Ticker', 26), funds: pdSection(h, 'FUNDS', 'Account', 18), perf: pdSection(h, 'PERFORMANCE', 'Date', 12),
     stockTrades: pdSection(h, 'STOCK TRADES', 'Account', 26), fundTrades: pdSection(h, 'FUND TRADES', 'Account', 21), dividends: pdSection(h, 'DIVIDENDS', 'Account', 16), deposits: pdSection(h, 'DEPOSITS', 'Account', 4) };
   const g = pdGrid(wb, 'sgd'), iS = rowOf(g, 0, 'Return Metrics');
   const sgd = { accounts: pdSection(g, '', 'Account Alias'), metrics: iS >= 0 ? pdMetrics(g, iS, rowOf(g, 0, 'Symbol')) : [], holds: pdSection(g, '', 'Symbol', 16), perf: pdSection(g, 'PERFORMANCE', 'Date', 8), trades: pdSection(g, 'TRADES', 'Symbol', 9) };
@@ -6296,11 +6296,11 @@ function phFunds() {
   const isMp2 = r => /\bMP2\b/i.test(r.Institution || ''), isRet = r => !isMp2(r) && /^(Pag[- ]?ibig|SSS)\b/i.test(r.Institution || '') && /retire|mandatory|regular/i.test(r['Account Type'] || '');
   return { mp2: A.filter(isMp2).filter(r => Math.abs(r['Current Amount']) >= 0.5), ret: A.filter(isRet).filter(r => Math.abs(r['Current Amount']) >= 0.5) };
 }
-// pagibig sheet, PagIbig table: contributions and dividends per Pag-IBIG account, from the Virtual Pag-IBIG app.
+// MP2 sheet (named pagibig before Dec 2026), PagIbig table: contributions and dividends per Pag-IBIG account, from the Virtual Pag-IBIG app.
 // Family members get only the dashboard owner's rows, as with the Accounts sheet.
 function parsePagIbig(wb) {
-  if (!wb.Sheets.pagibig) return null;
-  const t = pdLoose(pdGrid(wb, 'pagibig'), null, 'Account Owner'), mine = CFG.personalFile.accountsOwner;
+  const sh = wb.SheetNames.find(n => /^(mp2|pagibig)$/i.test(n.trim())); if (!sh) return null;
+  const t = pdLoose(pdGrid(wb, sh), null, 'Account Owner'), mine = CFG.personalFile.accountsOwner;
   const keep = ['Account Owner', 'Program', 'Status', 'Initial Remittance', 'Last Remittance', 'No. of Contributions', 'Employee Share', 'Employer Share', 'Total Contributions', 'Total Dividends', 'Total Savings', 'As Of'];
   const rows = t.rows.filter(r => OWNER || r['Account Owner'] === mine).map(r => Object.fromEntries(keep.map(k => [k, r[k]])));
   return rows.length ? { rows } : null;
@@ -6323,7 +6323,7 @@ function phPagIbig() {
     </div>
     ${invTable({ rows, total: { Program: 'Total', 'No. of Contributions': sum('No. of Contributions'), 'Total Contributions': c, 'Total Dividends': dv, 'Total Savings': sum('Total Savings'), Earned: c ? dv / c : null } },
       [['Program', 'text', { label: 'Account' }], ...(many ? [['Account Owner', 'text', { label: 'Owner' }]] : []), ['Initial Remittance', 'date', { label: 'Since', hide: 1 }], ['Last Remittance', 'date', { label: 'Last Paid', hide: 1 }], ['No. of Contributions', 'qty', { label: 'Payments', hide: 1 }], ['Total Contributions', 'money', { label: 'Contributed' }], ['Total Dividends', 'money', { label: 'Dividends' }], ['Earned', 'pct', { label: 'Dividends / Contributed', hide: 1 }], ['Total Savings', 'money', { label: 'Savings' }]], phpFmt)}
-    <div class="nw-yn">From the Virtual Pag-IBIG app, entered in the pagibig sheet. Regular Savings counts your share and your employer's.</div>`;
+    <div class="nw-yn">From the Virtual Pag-IBIG app, entered in the MP2 sheet. Regular Savings counts your share and your employer's.</div>`;
 }
 function phRetire() {
   const mine = CFG.personalFile.accountsOwner, { mp2, ret } = phFunds();
@@ -6657,10 +6657,11 @@ function ivxTree() {
       const tw = ci === row.length - 1 ? W - x : h.val / rs * W, r = (h.retPct || 0) * 100;
       const t = r <= -40 ? 1 : r <= -18 ? 2 : r < 0 ? 3 : r < 18 ? 4 : 5, big2 = tw > 110;
       const cut = (str, px) => { const m = Math.max(0, Math.floor((tw - 16) / px)); return str.length > m ? (m > 2 ? str.slice(0, m - 1) + '…' : '') : str; };
-      const tip = `${h.sym}${h.name && h.name !== h.sym ? ' · ' + h.name : ''} (${h.acct})\n${h.sh != null ? `Units: ${money(h.sh, Number.isInteger(h.sh) ? 0 : 2)} · ` : ''}${h.price != null ? `Price: ${money(h.price, Math.abs(h.price) < 10 ? 4 : 2)}` : ''}${h.avg ? ` · Avg: ${money(h.avg, Math.abs(h.avg) < 10 ? 4 : 2)}` : ''}\nValue: ${fm.f(h.val)} · Return: ${fm.sg(h.ret || 0)} (${ivxPct(h.retPct || 0)})`;
+      const tip = `${h.sym}${h.name && h.name !== h.sym ? ' · ' + h.name : ''} (${h.acct})\n${h.sh != null ? `Units: ${money(h.sh, Number.isInteger(h.sh) ? 0 : 2)} · ` : ''}${h.price != null ? `Price: ${money(h.price, Math.abs(h.price) < 10 ? 4 : 2)}` : ''}${h.avg ? ` · Avg: ${money(h.avg, Math.abs(h.avg) < 10 ? 4 : 2)}` : ''}${h.day != null ? ` · 1-day: ${ivxPct(h.day)}${h.dayAmt != null ? ` (${fm.sg(h.dayAmt)})` : ''}` : ''}\nValue: ${fm.f(h.val)} · Return: ${fm.sg(h.ret || 0)} (${ivxPct(h.retPct || 0)})`;
       s += `<g class="ivx-hit" data-tip="${esc(tip)}" data-tip-sm><rect class="t${t}" x="${(x + pad).toFixed(1)}" y="${(y + pad).toFixed(1)}" width="${Math.max(tw - pad * 2, 1).toFixed(1)}" height="${Math.max(rh - pad * 2, 1).toFixed(1)}"/>`;
       if (tw > 46 && rh > 30) s += `<text x="${(x + 9).toFixed(1)}" y="${(y + 20).toFixed(1)}" class="s${big2 ? '' : ' sm'}">${esc(cut(h.sym, big2 ? 8.4 : 6.6))}</text>`;
       if (tw > 66 && rh > 48) s += `<text x="${(x + 9).toFixed(1)}" y="${(y + 35).toFixed(1)}" class="m">${esc(cut(`${fm.c(h.val)} · ${h.acct}`, 6))}</text>`;
+      if (h.day != null && tw > 66 && rh > 64) s += `<text x="${(x + 9).toFixed(1)}" y="${(y + 50).toFixed(1)}" class="m">${esc(cut(`1D ${ivxPct(h.day)}`, 6))}</text>`;
       s += '</g>';
       x += tw;
     });
@@ -6731,8 +6732,9 @@ function ivxUSD(d, b, fm) {
 function ivxPHP(d, b, fm) {
   const t = d.accounts.total || {}, sumA = l => l.reduce((x, r) => x + (r['Current Amount'] || 0), 0), brok = t['Net Liquidity'] || 0, mp2 = sumA(b.pf.mp2), ret = sumA(b.pf.ret);
   const nm = r => String(r['Fund Name'] || r.Code || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+Feeder Fund|\s+Fund$/i, '').trim();
-  const items = [...d.stocks.rows.map(r => ({ sym: String(r.Ticker || '').trim(), name: typeof r.Company === 'string' && !/^#/.test(r.Company) ? r.Company : '', acct: r.Account || '', val: +r.Value || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Holdings, price: +r.Price, avg: +r['Ave Price'] })),
-    ...d.funds.rows.map(r => ({ sym: nm(r), name: '', acct: r.Account || '', val: +r.Value || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Holdings, price: +r.Price, avg: +r['Average Price'] }))]
+  const day = (r, k) => (typeof r[k] === 'number' && r[k] ? r[k] : null);   // 1-day % (fraction) or ₱ change; funds without a daily feed carry 0
+  const items = [...d.stocks.rows.map(r => ({ sym: String(r.Ticker || '').trim(), name: typeof r.Company === 'string' && !/^#/.test(r.Company) ? r.Company : '', acct: r.Account || '', val: +r.Value || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Holdings, price: +r.Price, avg: +r['Ave Price'], day: day(r, 'Change'), dayAmt: day(r, 'Day Change') })),
+    ...d.funds.rows.map(r => ({ sym: nm(r), name: '', acct: r.Account || '', val: +r.Value || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Holdings, price: +r.Price, avg: +r['Average Price'], day: day(r, 'Change %'), dayAmt: day(r, 'Change') }))]
     .filter(h => h.val > 0.5).sort((x, y) => y.val - x.val);
   const tgtS = r => (typeof r['Target ₱'] === 'number' ? r['Target ₱'] : typeof r['Buy/(Sell) ₱'] === 'number' ? (+r.Value || 0) + r['Buy/(Sell) ₱'] : 0);
   const bl = [...d.stocks.rows.map(r => ({ sym: String(r.Ticker || '').trim(), sub: `Stock · ${r.Account || ''}`, tv: tgtS(r), cv: +r.Value || 0 })),
@@ -6812,7 +6814,7 @@ function ivxAll(d, b, D) {
   const sumK = k => ['usd', 'php', 'sgd'].reduce((a, c) => a + cv(IVX_LOC[c], T[c][k] || 0), 0);
   const total = b.segs.reduce((a, s) => a + cv('PHP', s.v), 0), own = c => ivxMoney(IVX_LOC[c], IVX_LOC[c], fx);
   const views = { usd: ivxUSD(d.usd, b, own('usd')), php: ivxPHP(d.php, b, own('php')), sgd: ivxSGD(d.sgd, b, own('sgd')) };
-  const items = Object.entries(views).flatMap(([c, w]) => w.holds.items.map(h => ({ ...h, sym: h.sym, acct: IVX_NAME[c], val: cv(IVX_LOC[c], h.val), ret: cv(IVX_LOC[c], h.ret) }))).sort((x, y) => y.val - x.val);
+  const items = Object.entries(views).flatMap(([c, w]) => w.holds.items.map(h => ({ ...h, sym: h.sym, acct: IVX_NAME[c], val: cv(IVX_LOC[c], h.val), ret: cv(IVX_LOC[c], h.ret), dayAmt: h.dayAmt != null ? cv(IVX_LOC[c], h.dayAmt) : null }))).sort((x, y) => y.val - x.val);
   const rows = b.segs.map(s => { const t = T[s.k] || {}, L = IVX_LOC[s.k];
     return { Country: IVX_NAME[s.k], Local: own(s.k).f(s.loc), 'Net Liquidity': cv('PHP', s.v), Capital: s.k === 'my' ? null : cv(L, t.Capital || 0), Unrealized: s.k === 'my' ? null : cv(L, t.Unrealized || 0),
       Realized: s.k === 'my' ? null : cv(L, t.Realized || 0), Cash: s.k === 'my' ? null : cv(L, t.Cash || 0), Share: total ? cv('PHP', s.v) / total : 0 }; });
