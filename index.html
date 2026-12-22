@@ -7227,6 +7227,21 @@ function renderSndk() {
         ${kp('Net pay', m(net), `Last payslip ${m(n0(last['Net Pay']), 2)}`, '--wk-sage')}
         ${kp('Total EPF', m(epfE + epfR), `You ${m(epfE)}, employer ${m(epfR)}`)}
         ${kp('Income tax (PCB)', m(tax), `${pc(tax)} effective rate YTD`)}
+        ${(() => {   // ESPP: payroll contributions; shares once bought, else the cash still waiting for the purchase
+          const all = n0(T['ESPP Deduction']), lots = d.lots.rows.filter(r => /ESPP/i.test(String(r.Plan || '')) && n0(r['Shares Held']) > 0);
+          if (!all && !lots.length) return '';
+          const sh = lots.reduce((a, r) => a + n0(r['Shares Held']), 0), mv = lots.reduce((a, r) => a + n0(r['Market Value']), 0), wait = n0(val(d.cash, 'Unused ESPP'));
+          const sub = [sh ? `${money(sh, sh % 1 ? 3 : 0)} shares, ${f(mv)}` : '', wait >= 0.005 ? `${f(wait, 2)} waiting for the ${sh ? 'next' : 'first'} purchase` : ''].filter(Boolean).join(' · ');
+          return kp('ESPP contributions', m(all), sub, '--wk-sand');
+        })()}
+        ${(() => {   // vested RSU: shares still held from RSU vest lots
+          const rsuG = G.filter(g => !/ESPP/i.test(String(g.Plan || ''))); if (!rsuG.length) return '';
+          const lots = d.lots.rows.filter(r => /RSU/i.test(String(r.Plan || '')) && n0(r['Shares Held']) > 0);
+          const sh = lots.reduce((a, r) => a + n0(r['Shares Held']), 0), mv = lots.reduce((a, r) => a + n0(r['Market Value']), 0);
+          const nx = rsuG.map(r => r['Next Vest Date']).filter(v => typeof v === 'number').sort((a, b) => a - b)[0];
+          const sub = sh ? `${money(sh, sh % 1 ? 3 : 0)} shares${price ? ' @ ' + f(price, 2) : ''}` : nx ? `First vest ${dayLabel(nx)}` : '';
+          return kp('Vested RSU', f(sh ? mv : 0), sub);
+        })()}
         ${unvV ? kp(`Unvested equity${d.market.find(x => x.label === 'Ticker') ? ' (' + esc(val(d.market, 'Ticker')) + ')' : ''}`, f(unvV), `${money(unvQ)} shares${price ? ' @ ' + f(price, 2) : ''}`, '--wk-coral') : ''}
       </div></section>`;
     const sc = wkSalChart(raw, m);
