@@ -7769,8 +7769,16 @@ function bindPDUI() {
     }
     const a = e.target.closest('[data-pprop],[data-psched],[data-pill],[data-prtype],[data-pinv],[data-phold],[data-pstk],[data-pfnd],[data-acclass],[data-acsort],[data-acowner],[data-acbrk],[data-acgrp],[data-snview],[data-pins],[data-psk],[data-nwtab],[data-nwr],[data-nwu],[data-rwjump],[data-rwcopy],[data-rwgrp]'); if (!a) return;
     const y = scrollY;
-    if (a.dataset.psk) { P.sk = a.dataset.psk; renderPD(); return scrollTo(0, 0); }
-    if (a.dataset.pinv) { P.inv = a.dataset.pinv; P.hold = ''; renderPD(); return scrollTo(0, 0); }
+    // page tabs (Investments portfolio, Property): keep the tab bar where it was on screen instead of jumping to the top;
+    // links from elsewhere on the page (property cards, donut) still open the new view at the top
+    const stay = () => {
+      const tl = a.closest('[role="tablist"]'); if (!tl) { renderPD(); return scrollTo(0, 0); }
+      const lab = tl.getAttribute('aria-label'), top = tl.getBoundingClientRect().top; renderPD();
+      const n = [...$('#pdBody').querySelectorAll('[role="tablist"]')].find(x => x.getAttribute('aria-label') === lab);
+      scrollTo(0, n ? scrollY + n.getBoundingClientRect().top - top : y);
+    };
+    if (a.dataset.psk) { P.sk = a.dataset.psk; return stay(); }
+    if (a.dataset.pinv) { P.inv = a.dataset.pinv; P.hold = ''; return stay(); }
     if (a.dataset.phold !== undefined) P.hold = a.dataset.phold;
     if (a.dataset.acowner !== undefined) { P.acOwner = a.dataset.acowner; P.acClass = ''; }
     if (a.dataset.acbrk) P.acBrk = a.dataset.acbrk;
@@ -7779,7 +7787,7 @@ function bindPDUI() {
     if (a.dataset.acsort) { const k = a.dataset.acsort; P.acSort = P.acSort.k === k ? { k, d: -P.acSort.d } : { k, d: /Value|Amount/.test(k) ? -1 : 1 }; }
     if (a.dataset.pstk !== undefined) P.pstk = a.dataset.pstk;
     if (a.dataset.pfnd !== undefined) P.pfnd = a.dataset.pfnd;
-    if (a.dataset.pprop !== undefined) { if (!a.dataset.pprop) return; P.prop = a.dataset.pprop; P.sched = 'next'; renderPD(); return scrollTo(0, 0); }
+    if (a.dataset.pprop !== undefined) { if (!a.dataset.pprop) return; P.prop = a.dataset.pprop; P.sched = 'next'; return stay(); }
     if (a.dataset.psched) P.sched = a.dataset.psched;
     if (a.dataset.pill !== undefined) { P.ill = +a.dataset.pill; P.illOpen = true; }
     if (a.dataset.rwcopy) { const id = a.dataset.rwcopy; (navigator.clipboard ? navigator.clipboard.writeText(id) : Promise.reject()).catch(() => {}); a.textContent = 'Copied'; setTimeout(() => { a.textContent = 'Copy'; }, 1500); return; }
