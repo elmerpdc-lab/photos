@@ -6980,6 +6980,7 @@ function sndkHold(d) {
   const byType = [
     { k: 'Employee Stock Purchase Plan', c: 'var(--viz4)', q: sum(G.filter(isEspp), 'Unvested') + sum(Lt.filter(isEspp), 'Shares Held'), v: sum(G.filter(isEspp), 'Unvested Value') + sum(Lt.filter(isEspp), 'Market Value'), always: 1 },
     { k: 'Restricted Stock', c: 'var(--viz1)', q: sum(G.filter(r => !isEspp(r)), 'Unvested') + sum(Lt.filter(r => !isEspp(r)), 'Shares Held'), v: sum(G.filter(r => !isEspp(r)), 'Unvested Value') + sum(Lt.filter(r => !isEspp(r)), 'Market Value'), always: 1 },
+    { k: 'Cash', c: 'var(--viz3)', q: null, v: cash },   // ESPP payroll money not yet used for a purchase, sale proceeds, dividends
   ];
   const byStatus = [
     { k: 'Vested', c: 'var(--viz3)', q: heldQ, v: heldV },
