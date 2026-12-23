@@ -1073,6 +1073,14 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
   .v3-lists { grid-template-columns: 1fr; padding: 30px 18px; gap: 24px; }
 }
 
+/* "View as family" (owner only): an icon beside light / dark, coral while it is on */
+.fam-btn[hidden] { display: none !important; }
+.iconbtn.fam-btn[aria-pressed="true"] { background: var(--v3-coral); border-color: var(--v3-coral); color: #fff; }
+#btnFam2 { display: none; }
+@media (max-width: 860px) { #btnFam { display: none; } #btnFam2 { display: grid; margin-left: 8px; } }
+@media (min-width: 861px) { .rail #btnFam { margin-right: -20px; } }
+@media (min-width: 861px) and (max-width: 1180px) { #app .rail:has(#btnFam:not([hidden])) { gap: 15px; } .rail #btnFam { margin-right: -9px; } }
+
 /* ===== v3 shell: menu across the top (desktop), no side panel ===== */
 @media (min-width: 861px) {
   #app { padding-left: 0; }
@@ -2387,7 +2395,9 @@ aside.filters .chip.on { background: linear-gradient(145deg, #f5a487, #ef8a68); 
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Search places, events, names, years…" autocomplete="off" aria-label="Search">
     </label>
+    <button class="iconbtn fam-btn" id="btnFam2" title="View as family" aria-label="View as family" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.8 3.5 2.7 3.5 5.4"/></svg></button>
     <button class="iconbtn th-btn" id="btnTheme2" title="Dark mode" aria-label="Switch to dark mode"><svg class="th-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="th-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
+    <button class="iconbtn fam-btn" id="btnFam" title="View as family" aria-label="View as family" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.8 3.5 2.7 3.5 5.4"/></svg></button>
     <button class="iconbtn th-btn" id="btnTheme" title="Dark mode" aria-label="Switch to dark mode"><svg class="th-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="th-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></button>
     <button class="iconbtn" id="btnRefresh" title="Check for new photos" aria-label="Check for updates">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
@@ -2978,6 +2988,12 @@ let INBOX_RAW = [], INBOX_WHEN = 0;                       // owner: phone upload
 const INBOX = 'Phone uploads';
 let TAGS = new Map();                                     // item id -> ['Beach', 'Evan', ...]
 let OWNER = false, PRIVROOT = null, KEPT = new Set();     // owner-only state
+// "View as family" (the owner's icon beside light / dark): the page starts as it does for a family member, so OWNER stays false everywhere.
+// Off by default and remembered per account in this browser. What it saves (folders, tags) is kept apart from the owner's.
+let IS_OWNER = false, FAMVIEW = false;
+const famKey = () => 'famView:' + (DEMO ? 'demo' : account.homeAccountId || account.username);
+const famSfx = () => (FAMVIEW ? ':fam' : '');
+const tagsKey = () => 'tags:' + ROOT.id + famSfx();
 let COPIED = new Set();                                   // phone uploads already copied into Photos / Photos-Priv (by phone item id)
 const PRIV = (CFG.privatePath || 'Photos-Priv').split('/').pop();
 const isPrivDir = dir => dir === PRIV || dir.startsWith(PRIV + '/');
@@ -4101,7 +4117,8 @@ async function detectOwner() {
     owner = me.id.toLowerCase() === ROOT.driveId.toLowerCase();
     privRoot = owner ? priv : null;
   } catch {}
-  OWNER = owner; PRIVROOT = privRoot;
+  IS_OWNER = owner || FAMVIEW; OWNER = owner && !FAMVIEW;   // only an owner can turn the switch on, so a failed check never hides it
+  PRIVROOT = OWNER ? privRoot : null;
 }
 async function loadReview() {
   if (!OWNER) return;
@@ -4382,13 +4399,13 @@ async function loadTags() {
   const tags = new Map();
   for (const f of files) for (const [id, list] of Object.entries((f && f.tags) || {})) if (Array.isArray(list) && list.length) tags.set(id, list);
   TAGS = tags;
-  idb.set('tags:' + ROOT.id, [...TAGS]);                  // for the quick start next time
+  idb.set(tagsKey(), [...TAGS]);                  // for the quick start next time
 }
 let tagsTimer = 0;
 function saveTags() {
   if (DEMO || !OWNER) return;
   clearTimeout(tagsTimer);
-  idb.set('tags:' + ROOT.id, [...TAGS]);
+  idb.set(tagsKey(), [...TAGS]);
   tagsTimer = setTimeout(async () => {
     const priv = new Set(ITEMS.filter(it => it.priv).map(it => it.id));
     const shared = {}, mine = {};
@@ -7964,7 +7981,7 @@ async function loadFiles() {
   }
   if (F.loaded) { renderFiles(); if (Date.now() - F.when > REFRESH_AFTER) refreshFiles(false); return; }
   if (!F.roots) {
-    const rootsKey = 'froots2:' + (account.homeAccountId || account.username);
+    const rootsKey = 'froots2:' + (account.homeAccountId || account.username) + famSfx();
     const saved = await idb.get(rootsKey);
     const latest = async () => { const r = await filesRoots(); idb.set(rootsKey, { roots: r, when: Date.now() }); return r; };
     if (saved && saved.roots) {
@@ -8786,6 +8803,8 @@ function navSync() {
   const on = $(`#tabs [data-tab="${TAB}"]`);
   $('#crumb').textContent = on ? on.textContent.trim() : 'Photos';
   $('#whoRole').textContent = (OWNER ? 'Owner view' : 'Family view') + (DEMO ? ' · demo' : '');
+  const fam = IS_OWNER && FAMVIEW;
+  $$('.fam-btn').forEach(b => { b.hidden = !IS_OWNER; b.setAttribute('aria-pressed', fam); b.title = fam ? 'Back to your own view' : 'View as family'; });
 }
 const railOpen = open => { $('#rail').classList.toggle('open', open); $('#railScrim').hidden = !open; };
 function v3TopNav() {
@@ -8804,7 +8823,7 @@ function v3TopNav() {
   // theme and refresh move up into the menu bar; refresh becomes the coral button
   const foot = $('.rail-foot'), rf = $('#btnRefresh'), th = $('#btnTheme');
   rf.classList.add('v3-refresh'); rf.insertAdjacentHTML('beforeend', '<span>Refresh</span>');
-  foot.before(th, rf);
+  foot.before($('#btnFam'), th, rf);
   nav.addEventListener('click', e => {
     const t = e.target.closest('.v3-ddb');
     $$('#tabs .v3-dd').forEach(d => { const open = d === (t && t.parentElement) && !d.classList.contains('open'); d.classList.toggle('open', open); d.querySelector('.v3-ddb').setAttribute('aria-expanded', open); });
@@ -8813,6 +8832,11 @@ function v3TopNav() {
 }
 function bindShellUI() {
   v3TopNav();
+  // "View as family" (owner): starts the page again on the same screen, in the other view
+  $$('.fam-btn').forEach(b => { b.onclick = () => {
+    store.set(famKey(), !FAMVIEW);
+    history.replaceState(null, '', '#tab=' + (!FAMVIEW && OWNER_TABS.includes(TAB) ? 'home' : TAB)); location.reload();
+  }; });
   new MutationObserver(navSync).observe($('#tabs'), { attributes: true, attributeFilter: ['hidden'], subtree: true });
   $('#bottomNav').addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (!b) return; if (b.dataset.bn === 'more') railOpen(true); else setTab(b.dataset.bn); });
   $('#railScrim').onclick = () => railOpen(false);
@@ -8853,8 +8877,9 @@ async function main() {
 
   if (DEMO) {
     ROOT = { driveId: 'demo', id: 'demo', name: 'Photos' };
-    OWNER = new URLSearchParams(location.search).has('owner');   // preview the owner tools (actions need a real sign-in)
-    const demoFamily = new URLSearchParams(location.search).has('family');   // preview what a family member sees
+    IS_OWNER = new URLSearchParams(location.search).has('owner');   // preview the owner tools (actions need a real sign-in)
+    FAMVIEW = IS_OWNER && store.get(famKey(), false) === true; OWNER = IS_OWNER && !FAMVIEW;
+    const demoFamily = FAMVIEW || new URLSearchParams(location.search).has('family');   // preview what a family member sees
     $('#tabs').hidden = !(OWNER || demoFamily);
     PD_TABS.forEach(t => { $(`#tabs [data-tab="${t}"]`).hidden = !pdAllowed(t); });
     $('#whoName').textContent = 'Demo'; $('#avatar').textContent = 'D'; $('#btnSignOut').textContent = $('#btnSignOut3').textContent = 'Exit demo';
@@ -8878,20 +8903,21 @@ async function main() {
   $('#whoName').textContent = first.split(' ')[0];
   $('#avatar').textContent = first.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
 
-  const bootKey = 'boot1:' + (account.homeAccountId || account.username);
-  const saveBoot = () => idb.set(bootKey, { root: ROOT, owner: OWNER, priv: PRIVROOT, checked: Date.now() });
+  FAMVIEW = store.get(famKey(), false) === true;
+  const bootKey = 'boot1:' + (account.homeAccountId || account.username) + famSfx();
+  const saveBoot = () => idb.set(bootKey, { root: ROOT, owner: OWNER, real: IS_OWNER, priv: PRIVROOT, checked: Date.now() });
   // Quick start: this browser remembers the folder and owner status from last time. The page opens on its tab
   // right away; the photo catalog loads or builds behind it, and those details are confirmed in the background.
   const boot = await idb.get(bootKey).catch(() => null);
   const quick = !!(boot && boot.root);
   try {
     if (quick) {
-      ROOT = boot.root; OWNER = boot.owner; PRIVROOT = boot.priv;
+      ROOT = boot.root; OWNER = boot.owner && !FAMVIEW; IS_OWNER = boot.real ?? boot.owner; PRIVROOT = OWNER ? boot.priv : null;
       if (OWNER) {
         KEPT = new Set((await idb.get('kept:' + ROOT.id)) || []);
         COPIED = new Set((await idb.get('copied:' + ROOT.id)) || []);
       }
-      TAGS = new Map((await idb.get('tags:' + ROOT.id)) || []);
+      TAGS = new Map((await idb.get(tagsKey())) || []);
     } else {
       loading('Finding your folders…', 'Looking for the shared family folders in your OneDrive.');
       ROOT = await findRoot();
