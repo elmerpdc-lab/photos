@@ -6316,10 +6316,17 @@ function parsePagIbig(wb) {
   const rows = t.rows.filter(r => OWNER || r['Account Owner'] === mine).map(r => Object.fromEntries(keep.map(k => [k, r[k]])));
   return rows.length ? { rows } : null;
 }
+// Money paid into MP2, Pag-IBIG and SSS: contributions from the MP2 sheet; an account not listed there counts at its balance until it is added
+function phPaidIn(list) {
+  const t = (P.data.pagibig || {}).rows || [];
+  const key = v => { v = String(v || ''); const m = /\bMP2(-\d+)?\b/i.exec(v); return m ? m[0].toUpperCase() : /\bSSS\b/i.test(v) ? 'SSS' : /pag[- ]?ibig|regular savings/i.test(v) ? 'REG' : ''; };
+  return list.reduce((x, a) => { const k = key(a.Institution), r = k && t.find(q => q['Account Owner'] === a['Account Owner'] && key(q.Program) === k);
+    return x + (r && typeof r['Total Contributions'] === 'number' ? r['Total Contributions'] : a['Current Amount'] || 0); }, 0);
+}
 // Contributions and dividends earned on each Pag-IBIG account
 function phPagIbig() {
-  const t = P.data.pagibig;
-  if (!t || !t.rows.length) return '';
+  const t = { rows: ((P.data.pagibig || {}).rows || []).filter(r => !/\bSSS\b/i.test(r.Program || '')) };   // the SSS row only feeds the capital figure
+  if (!t.rows.length) return '';
   const mine = CFG.personalFile.accountsOwner, n = v => +v || 0;
   const rows = [...t.rows].sort((a, b) => (a['Account Owner'] === mine ? 0 : 1) - (b['Account Owner'] === mine ? 0 : 1) || String(a.Program).localeCompare(String(b.Program)))
     .map(r => ({ ...r, Earned: n(r['Total Contributions']) ? n(r['Total Dividends']) / n(r['Total Contributions']) : null }));
@@ -6466,7 +6473,7 @@ function renderAcct() {
   const groups = [...grp].map(([c, rows]) => ({ c, rows: rows.sort((x, y) => Math.abs(y['Peso Value']) - Math.abs(x['Peso Value'])) }))
     .sort((a, b) => (a.c === 'Debt') - (b.c === 'Debt') || ((order.indexOf(a.c) + 1 || 99) - (order.indexOf(b.c) + 1 || 99)));
   ACX = { groups, ccy, U, main, showOwner: OWNER, fx };
-  P.acShut = P.acShut || new Set();
+  P.acOpen = P.acOpen || new Set();   // every category starts collapsed
   const ccyTabs = fx ? `<div class="acx-ccy" role="tablist" aria-label="Display currency">${['PHP', 'USD', 'Both'].map(c => `<button class="acx-u${ccy === c.toUpperCase() ? ' on' : ''}" data-axccy="${c.toUpperCase()}">${c}</button>`).join('')}</div>` : '';
   const ringCenter = `<span id="acxDl">Net Total</span><b id="acxDv">${acxCompact(isU ? U(net) : net, ccy === 'USD' ? 'USD' : 'PHP')}</b><small id="acxDp">100.00%</small>`;
   ACX.ring = ring; ACX.net = net; ACX.pctN = pctN;
@@ -6524,7 +6531,7 @@ function acxLedger() {
     const rows = g.rows.filter(r => !q || [r['Account Owner'], r['Asset Class'], r.Subclass, r.Institution, r['Account Type'], r.Purpose, r.Currency].join(' ').toLowerCase().includes(q));
     if (!rows.length) return '';
     n += rows.length;
-    const sub = rows.reduce((a, r) => a + r['Peso Value'], 0), mx = Math.max(1, ...rows.map(r => Math.abs(r['Peso Value']))), shut = P.acShut.has(g.c);
+    const sub = rows.reduce((a, r) => a + r['Peso Value'], 0), mx = Math.max(1, ...rows.map(r => Math.abs(r['Peso Value']))), shut = !q && !P.acOpen.has(g.c);   // a search opens the categories it finds
     return `<div class="acx-g${shut ? ' shut' : ''}">
       <button class="acx-gh" data-axgrp="${esc(g.c)}"><span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg><i class="acx-k" style="${acxC(g.c)}"></i><h3>${esc(ACX_GRP[g.c] || g.c)}</h3><small>${rows.length}</small></span>
         <span class="${sub < 0 ? 'debt' : ''}">${v2(sub)}${ccy === 'BOTH' ? `<small>/ ${acxFmt(U(sub), 'USD')}</small>` : ''}</span></button>
@@ -6562,8 +6569,8 @@ function acxLedger() {
     const keep = () => { const y = scrollY; renderPD(); scrollTo(0, y); };
     if (t.dataset.axccy) { P.acCcy = t.dataset.axccy; return keep(); }
     if (t.dataset.axdim) { P.acDim = t.dataset.axdim; return keep(); }
-    if (t.dataset.axgrp !== undefined) { const g = t.dataset.axgrp; P.acShut.has(g) ? P.acShut.delete(g) : P.acShut.add(g); t.parentElement.classList.toggle('shut', P.acShut.has(g)); return; }
-    if (t.dataset.axall) { P.acShut = new Set(t.dataset.axall === 'shut' ? ACX.groups.map(g => g.c) : []); $('#acxGroups').innerHTML = acxLedger(); return; }
+    if (t.dataset.axgrp !== undefined) { const shut = t.parentElement.classList.toggle('shut'); if (!P.q) P.acOpen[shut ? 'delete' : 'add'](t.dataset.axgrp); return; }
+    if (t.dataset.axall) { const shut = t.dataset.axall === 'shut'; if (!P.q) P.acOpen = new Set(shut ? [] : ACX.groups.map(g => g.c)); body.querySelectorAll('#acxGroups .acx-g').forEach(g => g.classList.toggle('shut', shut)); return; }
     if (t.dataset.axreset !== undefined) { P.q = ''; P.acOwner = ''; const top = $('#q'); if (top) top.value = ''; return keep(); }
     if (t.hasAttribute('data-axrow')) t.classList.toggle('open');
   });
@@ -6741,7 +6748,7 @@ function ivxUSD(d, b, fm) {
       ['opt', 'Open Options', openOpts, [['Symbol', 'text'], ['Right', 'text'], ['Strike', 'price'], ['Expiry', 'date'], ['Contracts', 'qty'], ['Value (USD)', 'money', { label: 'Value' }], ['Unrealized', 'signed', { tone: 1 }], ['Alias', 'text', { label: 'Account' }]]]] };
 }
 function ivxPHP(d, b, fm) {
-  const t = d.accounts.total || {}, sumA = l => l.reduce((x, r) => x + (r['Current Amount'] || 0), 0), brok = t['Net Liquidity'] || 0, mp2 = sumA(b.pf.mp2), ret = sumA(b.pf.ret);
+  const t = d.accounts.total || {}, sumA = l => l.reduce((x, r) => x + (r['Current Amount'] || 0), 0), brok = t['Net Liquidity'] || 0, mp2 = sumA(b.pf.mp2), ret = sumA(b.pf.ret), mp2C = phPaidIn(b.pf.mp2), retC = phPaidIn(b.pf.ret);
   const nm = r => String(r['Fund Name'] || r.Code || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+Feeder Fund|\s+Fund$/i, '').trim();
   const day = (r, k) => (typeof r[k] === 'number' && r[k] ? r[k] : null);   // 1-day % (fraction) or ₱ change; funds without a daily feed carry 0
   const items = [...d.stocks.rows.map(r => ({ sym: String(r.Ticker || '').trim(), name: typeof r.Company === 'string' && !/^#/.test(r.Company) ? r.Company : '', acct: r.Account || '', val: +r.Value || 0, ret: +r.Unrealized || 0, retPct: +r['Unrealized %'] || 0, sh: +r.Holdings, price: +r.Price, avg: +r['Ave Price'], day: day(r, 'Change'), dayAmt: day(r, 'Day Change') })),
@@ -6755,7 +6762,7 @@ function ivxPHP(d, b, fm) {
   const accts = [...d.accounts.rows].sort((x, y) => (x.Status === 'Active' ? 0 : 1) - (y.Status === 'Active' ? 0 : 1)).map(r => ({ ...r, _dim: r.Status && r.Status !== 'Active' }));
   return {
     kpis: [['Net Liquidity', fm.f(brok + mp2 + ret), mp2 || ret ? `Brokerage ${fm.c(brok)}${mp2 ? ` · MP2 ${fm.c(mp2)}` : ''}${ret ? ` · Pag-IBIG/SSS ${fm.c(ret)}` : ''}` : ''],
-      ['Capital', fm.f(t.Capital || 0)], ['Unrealized', fm.sg(t.Unrealized || 0), '', t.Unrealized], ['Realized', fm.sg(t.Realized || 0), '', t.Realized], ['Cash', fm.f(t.Cash || 0)]],
+      ['Capital', fm.f((t.Capital || 0) + mp2C + retC), mp2C || retC ? `Brokerage ${fm.c(t.Capital || 0)}${mp2C ? ` · MP2 ${fm.c(mp2C)}` : ''}${retC ? ` · Pag-IBIG/SSS ${fm.c(retC)}` : ''}` : ''], ['Unrealized', fm.sg(t.Unrealized || 0), '', t.Unrealized], ['Realized', fm.sg(t.Realized || 0), '', t.Realized], ['Cash', fm.f(t.Cash || 0)]],
     perf: ivxPerfChart('php', ivxPerfRows(d.perf, bench.length ? bench : ['PSEi']), fm),
     bench: d.metrics.length ? { rows: d.metrics.map(x => ({ lab: ivxLab(x.label), v: x.v, b: x.b || {} })), names: bench.filter(n => d.metrics.some(x => typeof (x.b || {})[n] === 'number')) } : null,
     mix: { total: t.Realized || 0, items: [['Trading P&L', t['Trading Profit'], 'var(--ax-pos)'], ['Dividends', t.Dividends, 'var(--ax-sand)']], passive: t.Dividends || 0, scope: 'Philippine brokerage accounts' },
@@ -6823,6 +6830,7 @@ function ivxMY(b, fm) {
 // Total Portfolio tab: every country added up in one currency, all holdings in one treemap, one row per country
 function ivxAll(d, b, D) {
   const fx = b.fx, cv = (cur, n) => ivxMoney(cur, D, fx).conv(n), T = { usd: d.usd.accounts.total || {}, php: d.php.accounts.total || {}, sgd: d.sgd.accounts.total || {} };
+  const phC = phPaidIn([...b.pf.mp2, ...b.pf.ret]); if (phC) T.php = { ...T.php, Capital: (T.php.Capital || 0) + phC };   // these are in the Philippine value, so what was paid in is in the capital
   const sumK = k => ['usd', 'php', 'sgd'].reduce((a, c) => a + cv(IVX_LOC[c], T[c][k] || 0), 0);
   const total = b.segs.reduce((a, s) => a + cv('PHP', s.v), 0), own = c => ivxMoney(IVX_LOC[c], IVX_LOC[c], fx);
   const views = { usd: ivxUSD(d.usd, b, own('usd')), php: ivxPHP(d.php, b, own('php')), sgd: ivxSGD(d.sgd, b, own('sgd')) };
@@ -6831,7 +6839,7 @@ function ivxAll(d, b, D) {
     return { Country: IVX_NAME[s.k], Local: own(s.k).f(s.loc), 'Net Liquidity': cv('PHP', s.v), Capital: s.k === 'my' ? null : cv(L, t.Capital || 0), Unrealized: s.k === 'my' ? null : cv(L, t.Unrealized || 0),
       Realized: s.k === 'my' ? null : cv(L, t.Realized || 0), Cash: s.k === 'my' ? null : cv(L, t.Cash || 0), Share: total ? cv('PHP', s.v) / total : 0 }; });
   return {
-    kpis: [['Net Liquidity', ivxMoney(D, D, fx).f(total), `${b.segs.length} countries`], ['Capital', ivxMoney(D, D, fx).f(sumK('Capital')), 'Brokerage accounts'],
+    kpis: [['Net Liquidity', ivxMoney(D, D, fx).f(total), `${b.segs.length} countries`], ['Capital', ivxMoney(D, D, fx).f(sumK('Capital')), phC ? 'Brokerage, MP2, Pag-IBIG and SSS' : 'Brokerage accounts'],
       ['Unrealized', ivxMoney(D, D, fx).sg(sumK('Unrealized')), '', sumK('Unrealized')], ['Realized', ivxMoney(D, D, fx).sg(sumK('Realized')), '', sumK('Realized')], ['Cash', ivxMoney(D, D, fx).f(sumK('Cash'))]],
     holds: { items, groups: [...new Set(items.map(h => h.acct))], by: 'Country' },
     ledger: { title: 'Country Summary Ledger', rows, total: { Country: 'Total', 'Net Liquidity': total, Capital: sumK('Capital'), Unrealized: sumK('Unrealized'), Realized: sumK('Realized'), Cash: sumK('Cash'), Share: 1 },
