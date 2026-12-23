@@ -5022,7 +5022,7 @@ function bindBudgetUI() {
    in this page or on GitHub). Read-only: it shows the values Excel last saved. Sections are found by their
    labels, so added rows don't break anything. Downloaded only when the file has changed.
    ===================================================================== */
-const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 24;   // bump PD_V when parsePD changes, so saved copies are re-read
+const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp'], PD_V = 25;   // bump PD_V when parsePD changes, so saved copies are re-read
 const P = { data: null, eTag: '', saved: '', checked: 0, root: null, busy: false, prop: 'overview', sched: 'next', q: '', rtype: '', rall: false, ill: 0, inv: 'usd', hold: '', pstk: '', pfnd: '', acOwner: '', acClass: '', acZero: false, acSort: { k: 'Peso Value', d: -1 }, open: {} };
 // Always owner only, whatever config.js says; family members never receive these sheets
 const OWNER_TABS = ['nwp', 'exp'];
@@ -5111,6 +5111,17 @@ function pdMetrics(rows, at, to) {   // label + portfolio value, under "Return M
   out.bench = bench.map(x => x[0]);
   return out;
 }
+// The income plan on the php sheet: "Liquid Income Strategy" (Item / Target / Current / Gap) and "Gap with Income Reinvested" below it
+function pdIncomePlan(g) {
+  const at = rowOf(g, 0, 'Liquid Income Strategy');
+  if (at < 0) return null;
+  const re = rowOf(g, 0, 'Gap with Income Reinvested', at), num = v => (typeof v === 'number' ? v : null);
+  const row = (label, from) => { if (from < 0) return []; const i = rowOf(g, 0, label, from); return i >= 0 && i < from + 12 ? g[i] : []; };
+  const cap = row('Capital', at), inc = row('Income', at), yl = row('Yield', at);
+  const o = { date: num(row('Target Date', at)[1]), capT: num(cap[1]), cap: num(cap[2]), incT: num(inc[1]), inc: num(inc[2]), ylT: num(yl[1]), yl: num(yl[2]) };
+  if (re >= 0) { const w = l => num(row(l, re)[2]); Object.assign(o, { growth: num(row('Growth Rate', re)[1]), start: w('Capital Today'), fv: w('Target Date Value'), gap: w('Target Date Gap'), lump: w('Lump Sum Now'), monthly: w('Or Monthly Add') }); }
+  return o.incT && o.capT ? o : null;
+}
 function parseInv(wb) {
   const u = pdGrid(wb, 'usd'), iM = rowOf(u, 0, 'Return Metrics');
   const holds = [];
@@ -5121,7 +5132,7 @@ function parseInv(wb) {
   const h = pdGrid(wb, 'php'), iR = rowOf(h, 0, 'Return Metrics');
   const iD = rowOf(h, 3, 'Account');
   const php = { accounts: pdSection(h, '', 'Account Alias'), metrics: iR >= 0 ? pdMetrics(h, iR, rowOf(h, 0, 'STOCKS')) : [],
-    strategy: iD >= 0 ? pdObjs(pdTable(h, iD, 3, 12)) : null, stocks: pdSection(h, 'STOCKS', 'Ticker', 26), funds: pdSection(h, 'FUNDS', 'Account', 18), perf: pdSection(h, 'PERFORMANCE', 'Date', 12),
+    strategy: iD >= 0 ? pdObjs(pdTable(h, iD, 3, 12)) : null, stocks: pdSection(h, 'STOCKS', 'Ticker', 26), funds: pdSection(h, 'FUNDS', 'Account', 18), plan: pdIncomePlan(h), perf: pdSection(h, 'PERFORMANCE', 'Date', 12),
     stockTrades: pdSection(h, 'STOCK TRADES', 'Account', 26), fundTrades: pdSection(h, 'FUND TRADES', 'Account', 21), dividends: pdSection(h, 'DIVIDENDS', 'Account', 16), deposits: pdSection(h, 'DEPOSITS', 'Account', 4) };
   const g = pdGrid(wb, 'sgd'), iS = rowOf(g, 0, 'Return Metrics');
   const sgd = { accounts: pdSection(g, '', 'Account Alias'), metrics: iS >= 0 ? pdMetrics(g, iS, rowOf(g, 0, 'Symbol')) : [], holds: pdSection(g, '', 'Symbol', 16), perf: pdSection(g, 'PERFORMANCE', 'Date', 8), trades: pdSection(g, 'TRADES', 'Symbol', 9) };
@@ -6750,6 +6761,7 @@ function ivxPHP(d, b, fm) {
     mix: { total: t.Realized || 0, items: [['Trading P&L', t['Trading Profit'], 'var(--ax-pos)'], ['Dividends', t.Dividends, 'var(--ax-sand)']], passive: t.Dividends || 0, scope: 'Philippine brokerage accounts' },
     holds: { items, groups: [...new Set(items.map(h => h.acct))], by: 'Account' },
     builder: bl.length ? { total: tTot, rows: bl } : null,
+    plan: d.plan || null,
     extra: phRetire(),
     ledger: { rows: accts, total: { 'Account Alias': 'Total', 'Day Change': t['Day Change'], 'Net Liquidity': brok, Capital: t.Capital, Cash: t.Cash, Realized: t.Realized, Unrealized: t.Unrealized },
       cols: [['Account Alias', 'text', { label: 'Account', sub: 'Status' }], ['Broker', 'text'], ['Day Change', 'signed', { tone: 1 }], ['Net Liquidity', 'money'], ['Capital', 'money'], ['Cash', 'money'], ['Realized', 'signed', { tone: 1 }], ['Unrealized', 'signed', { tone: 1 }]] },
@@ -6913,6 +6925,19 @@ function renderInv() {
         <div class="ivx-tf">${g.length > 1 ? `<div class="ivx-tabs" role="tablist" aria-label="${v.holds.by} filter"><button class="acx-u${P.ivAcct ? '' : ' on'}" data-ivacct="">All (${fmtN(v.holds.items.length)})</button>${g.map(n => `<button class="acx-u${P.ivAcct === n ? ' on' : ''}" data-ivacct="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
           <label class="acx-q ivx-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="ivxQ" type="search" placeholder="Filter ticker..." value="${esc(P.q)}"></label></div></div>
       <div id="ivxTm">${ivxTree()}</div></section>`;
+  }
+  // income plan
+  if (v.plan) {
+    const I = v.plan, day = I.date ? new Date(Math.round((I.date - 25569) * 864e5)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+    const bar = (name, cv, tv) => { const p = tv ? (cv || 0) / tv * 100 : 0; return `<div class="ivx-hit" data-tip="${esc(`${name}: ${fm.f(cv || 0)} of ${fm.f(tv)} (${p.toFixed(2)}%)${cv < tv ? ` · ${fm.f(tv - cv)} to go` : ''}`)}" data-tip-sm>
+        <div><b>${esc(name)}</b></div><div class="ivx-bt"><i style="width:${Math.min(p, 100).toFixed(2)}%"></i></div>
+        <div class="ivx-bv"><b>${fm.f(cv || 0)}</b><span>/ ${fm.c(tv)} (${p.toFixed(2)}%)</span></div></div>`; };
+    const pc2 = x => +(x * 100).toFixed(2) + '%', tile = (l, x, n) => (x ? `<div><p>${esc(l)}</p><b>${x}</b>${n ? `<small>${esc(n)}</small>` : ''}</div>` : '');
+    const tiles = [tile('Yield', I.yl != null ? pc2(I.yl) : '', I.ylT != null ? `Plan ${pc2(I.ylT)}` : ''),
+      tile('Value by Target Date', I.fv != null ? fm.f(I.fv) : '', I.growth != null ? `Cash included, ${pc2(I.growth)} growth` : ''),
+      ...(I.gap > 0 ? [tile('Gap by Target Date', fm.f(I.gap)), tile('Lump Sum Needed Now', I.lump > 0 ? fm.f(I.lump) : ''), tile('Or Monthly Add-on', I.monthly > 0 ? fm.f(I.monthly) : '')] : [])].join('');
+    h += `<section class="acx-card">${ivxHead('Liquid Income Plan', day ? `Target date ${day}` : '', `<span>Target: ${fm.f(I.incT)} a month</span>`)}
+      <div class="ivx-bl">${bar('Monthly Income', I.inc, I.incT)}${bar('Capital', I.cap, I.capT)}</div>${tiles ? `<div class="ivx-kpis">${tiles}</div>` : ''}</section>`;
   }
   // portfolio builder
   if (v.builder) {
