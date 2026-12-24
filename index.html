@@ -8445,7 +8445,7 @@ function homeEvents() {
     const pr = d.sndk && d.sndk.payroll.rows.filter(r => +r['Net Pay'] && typeof r['Pay Date'] === 'number').slice(-1)[0];
     (d.keyd || []).forEach(x => {               // KeyDates: family dates repeat yearly; expiries and leases show early
       const yearly = /birthday|anniversary/i.test(x.type);
-      let date = x.date, sub = x.who, win = /lease/i.test(x.type) ? 90 : /expir/i.test(x.type) ? 180 : 45;
+      let date = x.date, sub = x.who, win = /lease|tax/i.test(x.type) ? 90 : /expir/i.test(x.type) ? 180 : 45;
       if (yearly) {
         const o = serialDate(x.date), ty = serialDate(t0).getUTCFullYear();
         let y = ty; date = Math.floor(Date.UTC(y, o.getUTCMonth(), o.getUTCDate()) / 864e5) + 25569;
@@ -8453,7 +8453,7 @@ function homeEvents() {
         const n = y - o.getUTCFullYear(), th = n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
         sub = /anniv/i.test(x.type) ? `${n}${th} anniversary` : `Turns ${n}`;
       } else if (date < t0 - 60) return;           // long-past expiries are old records
-      const rem = yearly ? 7 : /miles|points/i.test(x.type + ' ' + x.what) || /lease/i.test(x.type) ? 60 : /expir/i.test(x.type) ? 30 : 7;
+      const rem = yearly ? 7 : /miles|points/i.test(x.type + ' ' + x.what) || /lease|tax/i.test(x.type) ? 60 : /expir/i.test(x.type) ? 30 : 7;
       due.push({ date, k: 'key', title: yearly && /birthday/i.test(x.type) ? `${x.who}'s birthday` : x.what, sub: yearly ? sub : `${x.who} · ${x.type}`, amt: '', win: /miles|points/i.test(x.type + ' ' + x.what) ? 90 : win, rem, go: 'files' });
     });
     (d.cards || []).forEach(x => {               // card anniversaries repeat yearly in the expiry month, on the statement day
