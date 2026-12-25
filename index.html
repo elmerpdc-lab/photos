@@ -5114,7 +5114,7 @@ function bindBudgetUI() {
    in this page or on GitHub). Read-only: it shows the values Excel last saved. Sections are found by their
    labels, so added rows don't break anything. Downloaded only when the file has changed.
    ===================================================================== */
-const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp', 'ret'], PD_V = 27;   // bump PD_V when parsePD changes, so saved copies are re-read
+const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp', 'ret'], PD_V = 28;   // bump PD_V when parsePD changes, so saved copies are re-read
 const P = { data: null, eTag: '', saved: '', checked: 0, root: null, busy: false, prop: 'overview', sched: 'next', q: '', rtype: '', rall: false, ill: 0, inv: 'usd', hold: '', pstk: '', pfnd: '', acOwner: '', acClass: '', acZero: false, acSort: { k: 'Peso Value', d: -1 }, open: {} };
 // Always owner only, whatever config.js says; family members never receive these sheets
 const OWNER_TABS = ['nwp', 'ret', 'exp'];
@@ -5407,8 +5407,8 @@ function parseRet(wb) {
   if (T.length < 4) return null;
   const facts = (a, b, col, val, note) => { const o = []; for (let i = a; i < b; i++) { const r = g[i] || [], l = clean(r[col]); if (typeof l === 'string' && r[val] != null) o.push({ l, v: clean(r[val]), n: note != null && typeof r[note] === 'string' ? r[note].trim() : '' }); } return o; };
   const iA = rowOf(g, 1, 'ASSUMPTIONS'), iB = rowOf(g, 1, 'ASSET BASE'), iX = rowOf(g, 1, 'BEAR CASE'), iM = rowOf(g, 1, 'Metric'), iK = rowOf(g, 1, 'KEY DATES');
-  // KEY DATES rows (event, date, note) at the end of the sheet
-  const dates = []; for (let i = iK + 2; iK >= 0 && i < g.length && typeof (g[i] || [])[1] === 'string'; i++) if (num(g[i][2])) { const t = new Date(Math.round((g[i][2] - 25569) * 864e5)); dates.push({ l: g[i][1].trim(), y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() }); }
+  // KEY DATES rows (event, date, note, short label for the timeline) at the end of the sheet
+  const dates = []; for (let i = iK + 2; iK >= 0 && i < g.length && typeof (g[i] || [])[1] === 'string'; i++) if (num(g[i][2])) { const t = new Date(Math.round((g[i][2] - 25569) * 864e5)); dates.push({ l: g[i][1].trim(), s: typeof g[i][4] === 'string' ? g[i][4].trim() : '', y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() }); }
   return { dates, acc: T[0], draw: T[1], bacc: T[2], bdraw: T[3], asm: facts(iA + 1, iB, 1, 2, 3), house: facts(iA + 1, iB, 5, 7), sale: facts(iA + 1, iB, 8, 10), bear: iX >= 0 ? facts(iX + 1, iX + 8, 1, 2) : [],
     cmp: iM >= 0 ? g.slice(iM + 1, iM + 8).filter(r => r && r[1]).map(r => ({ l: String(r[1]).trim(), a: r[2], b: r[3] })) : [] };
 }
@@ -7900,12 +7900,12 @@ function renderRet() {
   const tabs = `<div class="nx-tabs" role="tablist" aria-label="Unit">${[['real', "Today's pesos"], ['nominal', 'Future pesos']].map(([k, l]) => `<button class="acx-u${k === u ? ' on' : ''}" data-rtu="${k}" aria-pressed="${k === u}">${l}</button>`).join('')}</div>`;
   const row = (l, sub, v, c) => `<div class="nx-mr"><div><p>${esc(l)}</p>${sub ? `<small>${esc(sub)}</small>` : ''}</div><b${c ? ` style="color:${c}"` : ''}>${v}</b></div>`;
   const spare = nest.a - need.a, tone = v => `var(${v >= 0 ? '--nx-sage' : '--nx-rose'})`;
-  const ratio = nest.a / need.a, state = ratio >= 1.1 ? 'On track' : ratio >= 1 ? 'Just on track' : 'Not on track';
+  const ratio = nest.a / need.a, state = ratio >= 1 ? 'On track' : 'Not on track';
   const day = e => `${e.d} ${MON[e.m]} ${e.y}`, when = p => d.dates.find(e => e.l.startsWith(p)), mv = when('Move'), lw = when('Last day of work');
   const mast = `<section class="acx-card nx-mast"><div class="nx-ml"><p class="acx-eb">Retiring at ${age(lastWork)}</p>
       <div class="prx-hr"><span class="acx-hero" style="color:${tone(spare)}">${state}</span></div>
-      <div class="nx-ch"><b>${phpM(Math.abs(spare))} ${spare >= 0 ? 'more' : 'less'} than you need</b><span>${outN < 0 ? `Money lasts past age ${age(endY)}` : `Money runs out at age ${age(Y[outN])}`}${outB > 0 ? `, or to ${age(Y[outB])} in the bad case` : ''}</span></div>
-      ${d.asm.some(x => /^Health insurance/i.test(x.l)) ? '' : '<p class="nx-note">Health insurance is not counted yet</p>'}
+      <div class="nx-ch"><b>${phpM(Math.abs(spare))} ${spare >= 0 ? 'more' : 'less'} than you need</b></div>
+      ${d.asm.some(x => /^Health insurance/i.test(x.l)) ? '' : '<p class="nx-note">Health insurance not counted</p>'}
     </div><div class="nx-mrs">
       ${mv ? row('Move to the Philippines', '', day(mv)) : ''}
       ${lw ? row('Last day of work', '', day(lw)) : ''}
@@ -7923,7 +7923,7 @@ function renderRet() {
     <text class="ax" x="${((L + xr) / 2).toFixed(1)}" y="${T - 12}" text-anchor="middle" style="font-weight:600">Working</text><text class="ax" x="${((xr + W - R) / 2).toFixed(1)}" y="${T - 12}" text-anchor="middle" style="font-weight:600">Retired</text>` + yAx(N1.top, N1.step);
   const pts = (a, r) => a.map((v, i) => (v == null ? null : `${x(i).toFixed(1)},${y1(v * f(i, r)).toFixed(1)}`)).filter(Boolean).join(' ');
   s += `<polyline points="${pts(bd, inflB)}" fill="none" style="stroke:var(--nx-coral)" stroke-width="2" stroke-dasharray="6,4"/><polyline points="${pts(nm)}" fill="none" style="stroke:var(--ax-ink)" stroke-width="2.2"/>`;
-  if (outB > 0) s += `<circle cx="${x(outB).toFixed(1)}" cy="${y1(0).toFixed(1)}" r="4.5" style="fill:var(--nx-coral)"/><text class="lb" x="${x(outB).toFixed(1)}" y="${(y1(0) - 12).toFixed(1)}" style="fill:var(--ax-ink)">Runs out at age ${age(Y[outB])}</text>`;
+  if (outB > 0) s += `<circle cx="${x(outB).toFixed(1)}" cy="${y1(0).toFixed(1)}" r="4.5" style="fill:var(--nx-coral)"/><text class="lb" x="${x(outB).toFixed(1)}" y="${(y1(0) - 12).toFixed(1)}" style="fill:var(--ax-ink)">Runs out at ${age(Y[outB])}</text>`;
   const cw = pw / (n - 1);
   Y.forEach((yr, i) => {
     const t = `${yr} · age ${age(yr)}\nNormal ${nm[i] == null ? 'runs out' : phpM(nm[i] * f(i))} · Bad ${bd[i] == null || i === outB ? 'runs out' : phpM(bd[i] * f(i, inflB))}`;
@@ -7947,20 +7947,29 @@ function renderRet() {
   const all = [...d.acc, ...d.draw], sum = (r, ks) => ks.reduce((a, k) => a + (r[k] || 0), 0), ev = [];
   const short = k => k.replace(/ (Pmt|Loan)$/, '');
   const loanK = Object.keys(d.acc[0]).filter(k => / Pmt$/.test(k)), loan1 = loanK[0], loan1D = Object.keys(d.draw[0]).find(k => / Loan$/.test(k));
-  d.dates.forEach(e => ev.push([e.y, e.l, '', e]));
+  d.dates.forEach(e => ev.push([e.y, e.l, '', e, e.s]));
   loanK.forEach(k => {
     const pay = all.map(r => [r.Year, sum(r, k === loan1 ? [k, loan1D] : [k])]).filter(p => p[1] > 0); if (!pay.length) return;
     const big = pay.reduce((a, b) => (b[1] > a[1] ? b : a)); ev.push([big[0], `${short(k)}: most to pay in one year`, phpM(big[1])]);
-    const z = pay[pay.length - 1]; ev.push([z[0], `${short(k)}: last payment`, '']);
+    const z = pay[pay.length - 1]; ev.push([z[0], `${short(k)}: last payment`, '', null, `${short(k)} paid`]);
   });
-  if (get(d.house, 'Include') === true) ev.push([get(d.house, 'Build year'), 'House build', phpM(get(d.house, 'Build cost'))]);
+  if (get(d.house, 'Include') === true) ev.push([get(d.house, 'Build year'), 'House build', phpM(get(d.house, 'Build cost')), null, 'Build house']);
   const sName = (d.sale.find(a => /^Liquidate /.test(a.l) && a.v === true) || { l: '' }).l.replace(/^Liquidate |\?$/g, '');
-  if (sName) ev.push([(d.sale.find(a => /sale year$/.test(a.l)) || {}).v, `${sName} sold`, '+' + phpM((d.sale.find(a => /value today/.test(a.l)) || {}).v)]);
+  if (sName) ev.push([(d.sale.find(a => /sale year$/.test(a.l)) || {}).v, `${sName} sold`, '+' + phpM((d.sale.find(a => /value today/.test(a.l)) || {}).v), null, `Sell ${sName}`]);
   const pen = ev.find(e => e[1] === 'SSS pension starts'); if (pen && A('SSS pension / month')) pen[2] = phpM(A('SSS pension / month')) + ' a month';
   all.slice(2).forEach((r, i) => { const was = all[i + 1].Insurance || 0, is = r.Insurance || 0; if (is < was) ev.push([r.Year, is ? 'Life insurance premiums fall' : 'Life insurance fully paid', is ? phpM(is) + ' a year' : '']); });
   [['Spending slows from', 0], ['Spending slows again', 1]].forEach(([p, j]) => { const a = A(p), sh = d.asm.filter(q => /Share of full spending/.test(q.l))[j]; if (a && sh) ev.push([born + a, `Spending drops to ${pc(sh.v)}`, '']); });
   const byY = new Map(); ev.filter(e => typeof e[0] === 'number').sort((a, b) => a[0] - b[0] || (a[3] ? a[3].m * 31 + a[3].d : 999) - (b[3] ? b[3].m * 31 + b[3].d : 999)).forEach(e => byY.set(e[0], [...(byY.get(e[0]) || []), e]));
-  const dates = prxSec('Key dates', '', '', [...byY].map(([y, l]) => `<div class="rt-d"><p>${y}<small>Age ${age(y)}</small></p><div>${l.map(e => `<div><span>${e[3] ? `<i>${e[3].d} ${MON[e[3].m]}</i>` : ''}${esc(e[1])}</span>${e[2] ? `<b>${e[2]}</b>` : ''}</div>`).join('')}</div></div>`).join(''));
+  // timeline: one point a year, evenly spaced like the payment runway; diamonds mark the move and the last day of work
+  const TL = [...byY].map(([y, l]) => ({ y, l: l.filter(e => e[4]) })).filter(p => p.l.length), big = [mv && mv.y, lw && lw.y];
+  const most = Math.max(...TL.map(p => p.l.length)), mid = 40 + most * 20, TH = mid + 62, gap = TL.length > 1 ? (W - 160) / (TL.length - 1) : 0;
+  const timeline = TL.length ? prxSec('Key events', '', '', `<div class="ivx-ch ivx-chs prx-ch"><svg viewBox="0 0 ${W} ${TH}" role="img" aria-label="Key events by year"><line x1="80" x2="${W - 80}" y1="${mid}" y2="${mid}" style="stroke:var(--ax-rule)" stroke-width="2"/>${TL.map((p, i) => {
+    const cx = 80 + i * gap, B = big.includes(p.y), tip = `${p.y} · age ${age(p.y)}\n${byY.get(p.y).map(e => `${e[3] ? `${e[3].d} ${MON[e[3].m]} ` : ''}${e[1]}${e[2] ? ' ' + e[2] : ''}`).join('\n')}`;
+    return `<g class="hit" data-tip="${esc(tip)}" data-tip-sm><rect x="${(cx - 70).toFixed(1)}" y="0" width="140" height="${TH}" fill="transparent"/>${B ? `<rect x="${(cx - 8).toFixed(1)}" y="${mid - 8}" width="16" height="16" transform="rotate(45 ${cx.toFixed(1)} ${mid})" style="fill:var(--nx-coral)"/>` : `<circle cx="${cx.toFixed(1)}" cy="${mid}" r="5.5" style="fill:var(--nx-steel)"/>`}
+      ${p.l.map((e, j) => `<text class="lb" x="${cx.toFixed(1)}" y="${mid - 22 - (p.l.length - 1 - j) * 20}" text-anchor="middle" style="fill:var(--ax-ink);font-size:14.5px">${esc(e[4])}</text>`).join('')}
+      <text class="xl" x="${cx.toFixed(1)}" y="${mid + 30}" text-anchor="middle" style="font-weight:600;font-size:14px">${p.y}</text><text class="xl" x="${cx.toFixed(1)}" y="${mid + 48}" text-anchor="middle" style="font-size:13px">Age ${age(p.y)}</text></g>`;
+  }).join('')}</svg></div>`) : '';
+  const dates = invMore('r-dates', 'All key dates', [...byY].map(([y, l]) => `<div class="rt-d"><p>${y}<small>Age ${age(y)}</small></p><div>${l.map(e => `<div><span>${e[3] ? `<i>${e[3].d} ${MON[e[3].m]}</i>` : ''}${esc(e[1])}</span>${e[2] ? `<b>${e[2]}</b>` : ''}</div>`).join('')}</div></div>`).join(''));
 
   // yearly spending in retirement
   const parts = [['Living Expenses', 'Living costs', '--nx-steel'], [loan1D, short(loan1D || ''), '--nx-coral'], ['Insurance', 'Life insurance', '--nx-sage'], ['Home Build', 'House build', '--nx-slate'], [Object.keys(d.draw[0]).find(k => / Pmt$/.test(k)), '', '--nx-sand']].filter(p => p[0] && d.draw.some(r => r[p[0]] > 0)).map(p => [p[0], p[1] || short(p[0]), p[2]]);
@@ -7981,7 +7990,7 @@ function renderRet() {
   const asm = `<div class="pd-facts" style="margin:10px 0 0"><div class="b-card">
       ${fact("Monthly spending, today's pesos", phpM(A('Retirement spend') / 12))}${fact('Inflation', pc(infl))}${fact('Return before retiring', pc(A('Accumulation return')))}${fact('Return after retiring', pc(A('Post-retirement return')))}</div><div class="b-card">
       ${phw ? fact(phw.l.replace(/ gross income \/ mo/, ' salary a month'), phpM(phw.v)) : ''}${fact('SSS pension a month', phpM(A('SSS pension / month')), nt('SSS pension / month'))}${fact('Life insurance a year', phpM(A('Life insurance premiums')), nt('Life insurance premiums'))}</div></div>`;
-  return `${mast}${chart}${dates}${cmpT}${spend}${invMore('r-years', `Year by year · ${y0} – ${endY}`, ledger)}${invMore('r-asm', 'Assumptions', asm)}`;
+  return `${mast}${timeline}${chart}${cmpT}${spend}${dates}${invMore('r-years', `Year by year · ${y0} – ${endY}`, ledger)}${invMore('r-asm', 'Assumptions', asm)}`;
 }
 
 function renderPD() {
