@@ -1588,7 +1588,23 @@ aside.filters .chip.on { background: linear-gradient(145deg, var(--k-f5a487, #f5
   #app #budgetLayout { padding-top: 292px !important; }
   #app #photosLayout { padding-top: 153px !important; }
 }
-@media (max-width: 860px) { #app #pdLayout:is([data-tab="nwp"], [data-tab="ins"], [data-tab="rwd"], [data-tab="sndk"]) { padding-top: 58px !important; } }
+/* phones: the whole photo (16:9) across the top, fading out behind the title, and the first card right below it */
+@media (max-width: 860px) {
+  #app { --ph: min(56vw, 300px); }
+  #app :is(#photosLayout, #filesLayout, #pdLayout, #budgetLayout)::before { height: var(--ph); opacity: 1; background-position: right center;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.12), #000 62%), linear-gradient(180deg, #000 84%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, rgba(0,0,0,.12), #000 62%), linear-gradient(180deg, #000 84%, transparent); mask-composite: intersect; }
+  #app :is(#pdLayout, #budgetLayout) { padding-top: calc(var(--ph) - 84px) !important; }
+  #app #pdLayout:is([data-tab="nwp"], [data-tab="ins"], [data-tab="rwd"], [data-tab="sndk"]) { padding-top: calc(var(--ph) - 43px) !important; }
+  /* Investments and Properties: the tabs go below the photo so they stay readable */
+  #app #pdLayout[data-tab="inv"] { padding-top: calc(var(--ph) - 50px) !important; }
+  #app #pdLayout[data-tab="props"] { padding-top: calc(var(--ph) - 46px) !important; }
+  #app #filesLayout { padding-top: calc(var(--ph) - 190px) !important; }
+  .v3-jump { padding-top: calc(var(--ph) - 48px); }
+  .v3-jump::before { inset: 0 0 auto 0; height: var(--ph); opacity: 1; background-position: right center;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.15), #000 70%), linear-gradient(180deg, #000 80%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, rgba(0,0,0,.15), #000 70%), linear-gradient(180deg, #000 80%, transparent); mask-composite: intersect; }
+}
 
 @media (min-width: 861px) {
   #app #pdLayout:is([data-tab="props"], [data-tab="inv"], [data-tab="sndk"])::before {
@@ -2351,8 +2367,8 @@ aside.filters .chip.on { background: linear-gradient(145deg, var(--k-f5a487, #f5
 :root[data-skin="space"] #app :is(#photosLayout, #filesLayout, #pdLayout, #budgetLayout)::before { background-image: var(--sp-hero); background-position: right 32%; opacity: .8; }
 :root[data-skin="space"] :is(.vj-card, #photosLayout .panel, #filesLayout .flist), :root[data-skin="space"] #app :is(#pdLayout, #budgetLayout) :is(.b-card, .b-kpi) { box-shadow: 0 0 0 1px var(--sp-edge), 0 18px 44px rgba(2,3,16,.45); }
 :root[data-skin="space"] .v3-warm .vh-row small em.soon { color: #c4a1ff; } :root[data-skin="space"] .v3-warm .vh-row small em.late { color: #ff9a92; }
-@media (max-width: 860px) { :root[data-skin="space"] .v3-jump::before { background-image: linear-gradient(90deg, rgba(8,10,28,.8), rgba(8,10,28,.35) 60%, transparent 80%), var(--sp-hero); background-size: 100% 100%, auto 225px; background-position: 0 0, right -38px top -44px; -webkit-mask-image: linear-gradient(180deg, #000 90px, transparent 180px); mask-image: linear-gradient(180deg, #000 90px, transparent 180px); }
-  :root[data-skin="space"] #app :is(#photosLayout, #filesLayout, #pdLayout, #budgetLayout)::before { opacity: .9; } }
+@media (max-width: 860px) {
+  :root[data-skin="space"] #app :is(#photosLayout, #filesLayout, #pdLayout, #budgetLayout)::before { opacity: 1; background-position: right center; } }
 :root[data-skin="space"] #pdLayout[data-tab="sndk"] :is(.acx-sh > *, .b-scroll) { letter-spacing: -.022em; }
 :root[data-skin="space"] #pdLayout[data-tab="sndk"] .b-scroll th { letter-spacing: 0; }
 </style>
