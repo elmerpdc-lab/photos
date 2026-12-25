@@ -8906,6 +8906,8 @@ function bindShellUI() {
   thMenu.onclick = e => {
     const b = e.target.closest('[data-th]'); if (!b) return;
     const k = b.dataset.th, skin = k !== 'light' && k !== 'dark';
+    // leaving Space: start from a fresh page, because some browsers keep its artwork on screen after the switch
+    if (root.dataset.skin === 'space' && k !== 'space') { store.set('theme', k); location.reload(); return; }
     root.dataset.theme = k === 'space' ? 'dark' : skin ? 'light' : k;
     if (skin) root.dataset.skin = k; else delete root.dataset.skin;
     store.set('theme', k); thClose(); thBtn.focus({ preventScroll: true });
