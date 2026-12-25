@@ -7902,14 +7902,14 @@ function renderRet() {
   const row = (l, sub, v, c) => `<div class="nx-mr"><div><p>${esc(l)}</p>${sub ? `<small>${esc(sub)}</small>` : ''}</div><b${c ? ` style="color:${c}"` : ''}>${v}</b></div>`;
   const spare = nest.a - need.a, tone = v => `var(${v >= 0 ? '--nx-sage' : '--nx-rose'})`;
   const ratio = nest.a / need.a, state = ratio >= 1 ? 'On track' : 'Not on track';
-  const day = e => `${e.d} ${MON[e.m]} ${e.y}`, when = p => d.dates.find(e => e.l.startsWith(p)), mv = when('Move'), lw = when('Last day of work');
-  const mast = `<section class="acx-card nx-mast"><div class="nx-ml"><p class="acx-eb">Retiring at ${age(lastWork)}</p>
+  const day = e => `${e.d} ${MON[e.m]} ${e.y}`, when = p => d.dates.find(e => e.l.startsWith(p)), mv = when('Move'), lw = when('Extra income goal ends'), xi = A('Extra income goal / mo'), xa = A('Extra income until age'), sdY = A('Malaysia last year');
+  const mast = `<section class="acx-card nx-mast"><div class="nx-ml"><p class="acx-eb">Retirement plan</p>
       <div class="prx-hr"><span class="acx-hero" style="color:${tone(spare)}">${state}</span></div>
       <div class="nx-ch"><b>${phpM(Math.abs(spare))} ${spare >= 0 ? 'more' : 'less'} than you need</b></div>
       ${d.asm.some(x => /^Health insurance/i.test(x.l)) ? '' : '<p class="nx-note">Health insurance not counted</p>'}
     </div><div class="nx-mrs">
       ${mv ? row('Move to the Philippines', '', day(mv)) : ''}
-      ${lw ? row('Last day of work', '', day(lw)) : ''}
+      ${xi ? row('Extra income goal, a month', `After tax, until age ${xa}`, phpM(xi)) : ''}
       ${row(`Savings at end of ${lastWork}`, `${phpM(real(nest.a, lastWork))} in today's pesos`, phpM(nest.a))}
       ${row('Needed by then', '', phpM(need.a))}
     </div></section>`;
@@ -7918,10 +7918,10 @@ function renderRet() {
   const W = 1280, H = 360, L = 72, R = 84, T = 40, Bt = 36, pw = W - L - R, ph = H - T - Bt, x = i => L + i / (n - 1) * pw;
   const yAx = (top, step) => { let s = ''; const y = v => T + (1 - v / top) * ph; for (let v = 0; v <= top + step / 2; v += step) s += `<line class="${v ? 'g' : 'z'}" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ax" x="${L - 10}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">₱${+(v / 1e6).toFixed(1)}${v ? 'M' : ''}</text>`; return s; };
   const N1 = prxNice(Math.max(...Y.map((_, i) => Math.max((nm[i] || 0) * f(i), (bd[i] || 0) * f(i, inflB)))), 5), y1 = v => T + (1 - v / N1.top) * ph;
-  const xr = (x(iR) + x(iR + 1)) / 2;
+  const iS = Math.max(0, Y.indexOf(sdY)), xr = (x(iS) + x(iS + 1)) / 2;
   let s = `<rect x="${L}" y="${T}" width="${(xr - L).toFixed(1)}" height="${ph}" style="fill:var(--nx-ph-b)"/><rect x="${xr.toFixed(1)}" y="${T}" width="${(W - R - xr).toFixed(1)}" height="${ph}" style="fill:var(--nx-ph-c)"/>
     <line x1="${xr.toFixed(1)}" x2="${xr.toFixed(1)}" y1="${T}" y2="${H - Bt}" style="stroke:var(--ax-rule)" stroke-dasharray="3,3"/>
-    <text class="ax" x="${((L + xr) / 2).toFixed(1)}" y="${T - 12}" text-anchor="middle" style="font-weight:600">Working</text><text class="ax" x="${((xr + W - R) / 2).toFixed(1)}" y="${T - 12}" text-anchor="middle" style="font-weight:600">Retired</text>` + yAx(N1.top, N1.step);
+    <text class="ax" x="${((L + xr) / 2).toFixed(1)}" y="${T - 12}" text-anchor="middle" style="font-weight:600">Sandisk</text><text class="ax" x="${((xr + W - R) / 2).toFixed(1)}" y="${T - 12}" text-anchor="middle" style="font-weight:600">After Sandisk</text>` + yAx(N1.top, N1.step);
   const pts = (a, r) => a.map((v, i) => (v == null ? null : `${x(i).toFixed(1)},${y1(v * f(i, r)).toFixed(1)}`)).filter(Boolean).join(' ');
   s += `<polyline points="${pts(bd, inflB)}" fill="none" style="stroke:var(--nx-coral)" stroke-width="2" stroke-dasharray="6,4"/><polyline points="${pts(nm)}" fill="none" style="stroke:var(--ax-ink)" stroke-width="2.2"/>`;
   if (outB > 0) s += `<circle cx="${x(outB).toFixed(1)}" cy="${y1(0).toFixed(1)}" r="4.5" style="fill:var(--nx-coral)"/><text class="lb" x="${x(outB).toFixed(1)}" y="${(y1(0) - 12).toFixed(1)}" style="fill:var(--ax-ink)">Runs out at ${age(Y[outB])}</text>`;
@@ -7973,13 +7973,13 @@ function renderRet() {
   const dates = invMore('r-dates', 'All key dates', [...byY].map(([y, l]) => `<div class="rt-d"><p>${y}<small>Age ${age(y)}</small></p><div>${l.map(e => `<div><span>${e[3] ? `<i>${e[3].d} ${MON[e[3].m]}</i>` : ''}${esc(e[1])}</span>${e[2] ? `<b>${e[2]}</b>` : ''}</div>`).join('')}</div></div>`).join(''));
 
   // yearly spending in retirement
-  const parts = [['Living Expenses', 'Living costs', '--nx-steel'], [loan1D, short(loan1D || ''), '--nx-coral'], ['Insurance', 'Life insurance', '--nx-sage'], ['Home Build', 'House build', '--nx-slate'], [Object.keys(d.draw[0]).find(k => / Pmt$/.test(k)), '', '--nx-sand']].filter(p => p[0] && d.draw.some(r => r[p[0]] > 0)).map(p => [p[0], p[1] || short(p[0]), p[2]]);
+  const parts = [['Living Expenses', 'Living costs', '--nx-steel'], [loan1D, short(loan1D || ''), '--nx-coral'], ['Health Insurance', 'Health insurance', '--nx-sand'], ['Insurance', 'Life insurance', '--nx-sage'], ['Home Build', 'House build', '--nx-slate'], [Object.keys(d.draw[0]).find(k => / Pmt$/.test(k)), '', '--nx-sand']].filter(p => p[0] && d.draw.some(r => r[p[0]] > 0)).map(p => [p[0], p[1] || short(p[0]), p[2]]);
   const o = iR + 1, m = d.draw.length, bw = pw / m, N2 = prxNice(Math.max(...d.draw.map((r, i) => sum(r, parts.map(p => p[0])) * f(o + i))), 5), y2 = v => T + (1 - v / N2.top) * ph;
   let s2 = yAx(N2.top, N2.step);
   d.draw.forEach((r, i) => {
-    let b = 0; const k = f(o + i), bx = L + i * bw + 2, tot = sum(r, parts.map(p => p[0])) * k, inc = sum(r, ['SSS Pension', 'Rental Income']) * k;
+    let b = 0; const k = f(o + i), bx = L + i * bw + 2, tot = sum(r, parts.map(p => p[0])) * k, inc = sum(r, ['SSS Pension', 'Rental Income', 'Extra Income']) * k;
     const bars = parts.map(([q, , c]) => { const v = (r[q] || 0) * k; if (!v) return ''; const h = `<rect x="${bx.toFixed(1)}" y="${y2(b + v).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${Math.max(0, y2(b) - y2(b + v)).toFixed(1)}" style="fill:var(${c})"/>`; b += v; return h; }).join('');
-    const t = `${r.Year} · age ${age(r.Year)}\nSpending ${phpM(tot)}${inc ? ` · Pension and rent ${phpM(inc)}` : ''}\n${parts.filter(p => r[p[0]]).map(p => `${p[1]} ${phpM(r[p[0]] * k)}`).join(' · ')}`;
+    const t = `${r.Year} · age ${age(r.Year)}\nSpending ${phpM(tot)}${inc ? ` · Income ${phpM(inc)}` : ''}\n${parts.filter(p => r[p[0]]).map(p => `${p[1]} ${phpM(r[p[0]] * k)}`).join(' · ')}`;
     s2 += `<g class="hit" data-tip="${esc(t)}" data-tip-sm>${bars}<rect class="col" x="${(L + i * bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ph}" fill="transparent"/></g>`;
     if (i % 5 === 0 || i === m - 1 && (m - 1) % 5 > 1) s2 += `<text class="xl" x="${(L + (i + .5) * bw).toFixed(1)}" y="${H - 12}" text-anchor="middle">${r.Year}</text>`;
   });
@@ -7987,10 +7987,10 @@ function renderRet() {
 
   const ledger = `<div class="b-scroll"><table class="b-t"><thead><tr><th>Year</th><th>Age</th><th class="r">Normal</th><th class="r">Bad</th><th class="r b-hide-m">Normal, today's pesos</th></tr></thead><tbody>${Y.map((yr, i) => `<tr class="${i === iR ? 'pd-next' : ''}"><td>${yr}</td><td>${age(yr)}</td><td class="r">${phpM(nm[i])}</td><td class="r">${phpM(bd[i])}</td><td class="r b-hide-m">${nm[i] == null ? '' : phpM(real(nm[i], yr))}</td></tr>`).join('')}</tbody></table></div>`;
   const fact = (l, v, note) => (v == null || v === '' ? '' : `<div class="pd-fact"><span>${esc(l)}${note ? `<small class="nw-n">${esc(note)}</small>` : ''}</span><b>${v}</b></div>`), nt = p => (d.asm.find(a => a.l.startsWith(p)) || { n: '' }).n;
-  const phw = d.asm.find(a => /gross income \/ mo/.test(a.l));
+
   const asm = `<div class="pd-facts" style="margin:10px 0 0"><div class="b-card">
       ${fact("Monthly spending, today's pesos", phpM(A('Retirement spend') / 12))}${fact('Inflation', pc(infl))}${fact('Return before retiring', pc(A('Accumulation return')))}${fact('Return after retiring', pc(A('Post-retirement return')))}</div><div class="b-card">
-      ${phw ? fact(phw.l.replace(/ gross income \/ mo/, ' salary a month'), phpM(phw.v)) : ''}${fact('SSS pension a month', phpM(A('SSS pension / month')), nt('SSS pension / month'))}${fact('Life insurance a year', phpM(A('Life insurance premiums')), nt('Life insurance premiums'))}</div></div>`;
+      ${xi ? fact('Extra income goal a month', phpM(xi), `Until age ${xa}, after tax`) : ''}${fact('Health insurance a year', phpM(A('Health insurance')))}${fact('SSS pension a month', phpM(A('SSS pension / month')), nt('SSS pension / month'))}${fact('Life insurance a year', phpM(A('Life insurance premiums')), nt('Life insurance premiums'))}</div></div>`;
   return `${mast}${timeline}${chart}${cmpT}${spend}${dates}${invMore('r-years', `Year by year · ${y0} – ${endY}`, ledger)}${invMore('r-asm', 'Assumptions', asm)}`;
 }
 
