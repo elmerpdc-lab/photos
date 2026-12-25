@@ -1582,6 +1582,13 @@ aside.filters .chip.on { background: linear-gradient(145deg, var(--k-f5a487, #f5
     -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(180deg, #000 86%, transparent); mask-composite: intersect; }
   #app :is(#filesLayout, #pdLayout, #budgetLayout) { padding-top: 236px !important; }
 }
+/* pages without a row of tabs: the first card starts as low as on Investments, so the whole photo shows */
+@media (min-width: 861px) {
+  #app #pdLayout:is([data-tab="nwp"], [data-tab="ins"], [data-tab="rwd"], [data-tab="sndk"]) { padding-top: 279px !important; }
+  #app #budgetLayout { padding-top: 292px !important; }
+  #app #photosLayout { padding-top: 153px !important; }
+}
+@media (max-width: 860px) { #app #pdLayout:is([data-tab="nwp"], [data-tab="ins"], [data-tab="rwd"], [data-tab="sndk"]) { padding-top: 58px !important; } }
 
 @media (min-width: 861px) {
   #app #pdLayout:is([data-tab="props"], [data-tab="inv"], [data-tab="sndk"])::before {
