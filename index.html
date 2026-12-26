@@ -5150,7 +5150,7 @@ function bindBudgetUI() {
    in this page or on GitHub). Read-only: it shows the values Excel last saved. Sections are found by their
    labels, so added rows don't break anything. Downloaded only when the file has changed.
    ===================================================================== */
-const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp', 'ret'], PD_V = 28;   // bump PD_V when parsePD changes, so saved copies are re-read
+const PD_TABS = ['props', 'ins', 'rwd', 'inv', 'acct', 'sndk', 'nwp', 'ret'], PD_V = 29;   // bump PD_V when parsePD changes, so saved copies are re-read
 const P = { data: null, eTag: '', saved: '', checked: 0, root: null, busy: false, prop: 'overview', sched: 'next', q: '', rtype: '', rall: false, ill: 0, inv: 'usd', hold: '', pstk: '', pfnd: '', acOwner: '', acClass: '', acZero: false, acSort: { k: 'Peso Value', d: -1 }, open: {} };
 // Always owner only, whatever config.js says; family members never receive these sheets
 const OWNER_TABS = ['nwp', 'ret', 'exp'];
@@ -5445,7 +5445,7 @@ function parseRet(wb) {
   const iA = rowOf(g, 1, 'ASSUMPTIONS'), iB = rowOf(g, 1, 'ASSET BASE'), iX = rowOf(g, 1, 'BEAR CASE'), iM = rowOf(g, 1, 'Metric'), iK = rowOf(g, 1, 'KEY DATES');
   // KEY DATES rows (event, date, note, short label for the timeline) at the end of the sheet
   const dates = []; for (let i = iK + 2; iK >= 0 && i < g.length && typeof (g[i] || [])[1] === 'string'; i++) if (num(g[i][2])) { const t = new Date(Math.round((g[i][2] - 25569) * 864e5)); dates.push({ l: g[i][1].trim(), s: typeof g[i][4] === 'string' ? g[i][4].trim() : '', y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() }); }
-  return { dates, acc: T[0], draw: T[1], bacc: T[2], bdraw: T[3], asm: facts(iA + 1, iB, 1, 2, 3), house: facts(iA + 1, iB, 5, 7), sale: facts(iA + 1, iB, 8, 10), bear: iX >= 0 ? facts(iX + 1, iX + 8, 1, 2) : [],
+  return { dates, acc: T[0], draw: T[1], bacc: T[2], bdraw: T[3], asm: facts(iA + 1, iB, 1, 2, 3), house: facts(iA + 1, iB, 5, 7), sale: facts(iA + 1, iB, 8, 10), bear: iX >= 0 ? facts(iX + 1, iX + 10, 1, 2) : [],
     cmp: iM >= 0 ? g.slice(iM + 1, iM + 8).filter(r => r && r[1]).map(r => ({ l: String(r[1]).trim(), a: r[2], b: r[3] })) : [] };
 }
 function parsePD(wb) {
@@ -7985,9 +7985,9 @@ function renderRet() {
   const cmpT = prxSec('Normal and bad case', '', '', `<div class="b-scroll"><table class="b-t"><thead><tr><th></th><th class="r">Normal</th><th class="r">Bad</th></tr></thead><tbody>
       ${vsRow(`Savings at end of ${lastWork}`, phpM(nest.a), phpM(nest.b))}${vsRow('Needed by then', phpM(need.a), phpM(need.b))}
       ${vsRow('Money lasts until', outN < 0 ? `Past age ${age(endY)}` : `Age ${age(Y[outN])}`, outB < 0 ? `Past age ${age(endY)}` : `Age ${age(Y[outB])}`)}
-      ${both('Return after retiring', 'Post-retirement return')}${both('Inflation', 'Inflation rate', 'Inflation')}
+      ${both('Return after retiring', 'Post-retirement return')}${both('Inflation', 'Inflation rate', 'Inflation')}${both('Health insurance increase a year', 'Health insurance increase')}
       ${A('Retirement spend') != null && B('Retirement spend') != null ? vsRow("Monthly spending, today's pesos", phpM(A('Retirement spend') / 12), phpM(B('Retirement spend') / 12)) : ''}
-      ${B('Market shock') != null ? vsRow('Market drop at retirement', 'None', pc(B('Market shock'))) : ''}</tbody></table></div>`);
+      ${B('Market shock') != null ? vsRow(B('Market shock year') ? `Market drop in ${B('Market shock year')}` : 'Market drop at retirement', 'None', pc(B('Market shock'))) : ''}</tbody></table></div>`);
 
   // key dates, all read from the yearly tables
   const all = [...d.acc, ...d.draw], sum = (r, ks) => ks.reduce((a, k) => a + (r[k] || 0), 0), ev = [];
