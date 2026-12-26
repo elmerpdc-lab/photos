@@ -1273,6 +1273,14 @@ button.ac-gh { display: flex; align-items: center; gap: 10px; width: 100%; paddi
 .vr-card .vh-row small em { font-style: normal; font-size: inherit; color: inherit; }
 .vr-card .vh-row small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (min-width: 861px) { .vr-card .vj-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; } }
+/* Reminders: tick to mark done */
+.vr-item { display: flex; align-items: center; gap: 8px; min-width: 0; border-bottom: 1px solid var(--vj-line); } .vr-item:last-child { border-bottom: 0; }
+.vr-item .vj-row { flex: 1; min-width: 0; border-bottom: 0; } .vr-card .vr-item .vh-row span b { white-space: normal; line-height: 1.3; }
+.vr-ok { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-right: 6px; padding: 0; border: 1.5px solid var(--vj-mut); border-radius: 50%; background: none; color: var(--vj-mut); cursor: pointer; }
+.vr-ok svg { width: 18px; height: 18px; } .vr-ok:hover { border-color: var(--k-c8623f, #c8623f); color: var(--k-c8623f, #c8623f); }
+.vr-undo { margin-left: auto; padding: 8px 14px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--k-c8623f, #c8623f); cursor: pointer; }
+.vr-card .vh-row small em.late { color: #c0453a; font-weight: 500; } :root[data-theme="dark"] .vr-card .vh-row small em.late { color: #f0a597; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vr-card .vh-row small em.late { color: #f0a597; } }
 /* Home: Coming up / Latest updates / Status, in the Explore card style */
 .vu { padding-top: 8px; }
 .vu .vj-top { margin-bottom: 26px; }
@@ -4132,7 +4140,7 @@ function bindUI() {
   $('#scrim').onclick = () => toggleDrawer(false);
   $('#btnSignIn').onclick = signIn;
   $('#btnSignOut').onclick = $('#btnSignOut2').onclick = $('#btnSignOut3').onclick = () => { if (DEMO) location.href = location.pathname; else signOut(); };
-  $('#btnRefresh').onclick = async () => { if (TAB === 'home') return loadHome(true); if (PD_TABS.includes(TAB)) return loadPD(true); if (TAB === 'budget') return loadBudget(true); if (TAB === 'files') return refreshFiles(true); placesRead = null; placesForce = true; await Promise.all([loadReview(), loadTags()]); await refresh(true, true); loadInbox(true); };
+  $('#btnRefresh').onclick = async () => { if (TAB === 'home') return loadHome(true); if (PD_TABS.includes(TAB)) return loadPD(true); if (TAB === 'budget') return loadBudget(true); if (TAB === 'files') return refreshFiles(true); placesRead = null; placesForce = true; await Promise.all([loadReview(), loadTags(), loadRem(true)]); await refresh(true, true); loadInbox(true); };
   $('#bannerBtn').onclick = () => { $('#banner').hidden = true; if (PENDING) { const p = PENDING; PENDING = null; useCatalog(p.raw, p.when); } };
   $('#btnLink').onclick = async () => {
     const link = $('#linkInput').value.trim();
@@ -8648,8 +8656,53 @@ const hCal = (n, soon) => { const d = serialDate(n); return `<span class="h-cal$
 
 // Everything with a date, from the personal dashboard workbook and the expense tracker
 const pctPaid = f => `${(f * 100).toFixed(f > 0 && f < .1 ? 1 : 0)}% paid`;
+/* Reminders stay on Home until the owner marks them done, even after the date. What is done is kept in the Photos folder
+   (hashed names only), so every device agrees; ticks not saved yet wait in this browser. */
+const REM_FILE = 'dashboard-reminders.json', REM_FROM = 46356;   // 30 Nov 2026: nothing older is brought back
+const REM = { done: new Set(store.get('remdone', [])), pend: store.get('rempend', {}), when: 0, undo: null, busy: null };
+const remKey = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (const ch of s) { const c = ch.codePointAt(0); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+const remMerge = list => { const s = new Set(list); for (const [k, on] of Object.entries(REM.pend)) if (on) s.add(k); else s.delete(k); return s; };
+async function remRead() {                     // unlike readJsonFile, a failed read throws, so it can never be saved back as an empty list
+  let meta;
+  try { meta = await graph(`/drives/${ROOT.driveId}/items/${ROOT.id}:/${REM_FILE}`); } catch (e) { if (e.status === 404) return []; throw e; }
+  const r = await fetch(meta['@microsoft.graph.downloadUrl']);
+  if (!r.ok) throw new Error('Request failed (' + r.status + ')');
+  const j = await r.json();
+  return Array.isArray(j.done) ? j.done : [];
+}
+async function loadRem(force = false) {
+  if (DEMO || !ROOT || (!force && Date.now() - REM.when < 3e5)) return;
+  REM.when = Date.now();
+  try { REM.done = remMerge(await remRead()); store.set('remdone', [...REM.done]); } catch (e) { REM.when = 0; console.warn('Could not read the reminders list', e); return; }
+  if (TAB === 'home') renderHome();
+  if (OWNER && Object.keys(REM.pend).length) msalApp.acquireTokenSilent({ scopes: WRITE_SCOPES, account }).then(() => remSave(true), () => {});
+}
+function remSave(quiet) {                      // one save at a time: read the latest list, apply this browser's ticks, write it back
+  if (DEMO) { REM.pend = {}; return; }
+  REM.busy = (REM.busy || Promise.resolve()).then(async () => {
+    const sent = { ...REM.pend };
+    if (!Object.keys(sent).length) return;
+    await token(WRITE_SCOPES);
+    const done = [...remMerge(await remRead())];
+    await graph(`/drives/${ROOT.driveId}/items/${ROOT.id}:/${REM_FILE}:/content`, { method: 'PUT', scopes: WRITE_SCOPES, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ about: 'Reminders marked done on the Family Dashboard.', done }) });
+    for (const [k, on] of Object.entries(sent)) if (REM.pend[k] === on) delete REM.pend[k];
+    store.set('rempend', REM.pend);
+  }).catch(e => { console.warn('Reminders not saved yet', e); if (!quiet) alert('Not saved to OneDrive yet: ' + e.message + '\nIt is kept on this device and will be saved the next time you open the page.'); });
+}
+function remSet(key, on) {
+  REM.pend[key] = on; if (on) REM.done.add(key); else REM.done.delete(key);
+  REM.undo = on ? key : null;
+  store.set('rempend', REM.pend); store.set('remdone', [...REM.done]);
+  renderHome(); remSave();
+}
 function homeEvents() {
-  const d = P.data, b = B.data, t0 = todaySerial(), due = [], feed = [], prog = [];
+  const d = P.data, b = B.data, t0 = todaySerial(), due = [], feed = [], prog = [], rem = [];
+  const ser = (y, m, day) => Math.floor(Date.UTC(y, m, day) / 864e5) + 25569, Y0 = serialDate(REM_FROM).getUTCFullYear(), Y1 = serialDate(t0).getUTCFullYear() + 1;
+  const years = Array.from({ length: Y1 - Y0 + 1 }, (_, i) => Y0 + i);
+  const keep = (x, who) => { x.key = remKey(`${x.title}|${who}|${x.date}`); if (x.rem && x.date >= REM_FROM && x.date - t0 <= x.rem && !REM.done.has(x.key)) rem.push(x); return x; };   // inside its lead time, or passed and not marked done
   if (d) {
     const pol = d.ins.policies, pc = n => pol.head.indexOf(n), who = new Map();
     pol.rows.forEach(r => {
@@ -8686,23 +8739,30 @@ function homeEvents() {
         const o = serialDate(x.date), ty = serialDate(t0).getUTCFullYear();
         let y = ty; date = Math.floor(Date.UTC(y, o.getUTCMonth(), o.getUTCDate()) / 864e5) + 25569;
         if (date < t0) { y++; date = Math.floor(Date.UTC(y, o.getUTCMonth(), o.getUTCDate()) / 864e5) + 25569; }
-        const n = y - o.getUTCFullYear(), th = n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
-        sub = /anniv/i.test(x.type) ? `${n}${th} anniversary` : `Turns ${n}`;
-      } else if (date < t0 - 60) return;           // long-past expiries are old records
+        const lbl = n => { const th = n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; return /anniv/i.test(x.type) ? `${n}${th} anniversary` : `Turns ${n}`; };
+        sub = lbl(y - o.getUTCFullYear());
+        years.forEach(v => keep({ date: ser(v, o.getUTCMonth(), o.getUTCDate()), k: 'key', title: /birthday/i.test(x.type) ? `${x.who}'s birthday` : x.what, sub: lbl(v - o.getUTCFullYear()), amt: '', rem: 7, go: 'files' }, x.who));
+      }
       const rem = yearly ? 7 : /miles|points/i.test(x.type + ' ' + x.what) || /lease|tax/i.test(x.type) ? 60 : /expir/i.test(x.type) ? 30 : 7;
-      due.push({ date, k: 'key', title: yearly && /birthday/i.test(x.type) ? `${x.who}'s birthday` : x.what, sub: yearly ? sub : `${x.who} · ${x.type}`, amt: '', win: /miles|points/i.test(x.type + ' ' + x.what) ? 90 : win, rem, go: 'files' });
+      const it = { date, k: 'key', title: yearly && /birthday/i.test(x.type) ? `${x.who}'s birthday` : x.what, sub: yearly ? sub : `${x.who} · ${x.type}`, amt: '', win: /miles|points/i.test(x.type + ' ' + x.what) ? 90 : win, rem, go: 'files' };
+      if (yearly) it.key = remKey(`${it.title}|${x.who}|${date}`); else keep(it, x.who);
+      if (yearly || date >= t0) due.push(it);          // passed ones stay under Reminders
     });
     (d.cards || []).forEach(x => {               // card anniversaries repeat yearly in the expiry month, on the statement day
       const o = serialDate(x.exp), ty = serialDate(t0).getUTCFullYear(), m = o.getUTCMonth();
       const at = y => Math.floor(Date.UTC(y, m, Math.min(x.day, new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / 864e5) + 25569;
       let date = at(ty); if (date < t0) date = at(ty + 1);
-      due.push({ date, k: 'key', title: `${x.card} anniversary`, sub: x.waived ? 'Annual fee waived' : 'Annual fee · ask for a waiver', amt: '', win: 60, rem: x.waived ? 0 : 30, go: 'acct' });
+      const card = date => ({ date, k: 'key', title: `${x.card} anniversary`, sub: x.waived ? 'Annual fee waived' : 'Annual fee · ask for a waiver', amt: '', win: 60, rem: x.waived ? 0 : 30, go: 'acct' });
+      years.forEach(v => keep(card(at(v)), ''));
+      const nx = card(date); nx.key = remKey(`${nx.title}||${date}`); due.push(nx);
     });
     (d.subs || []).forEach(x => {                // yearly subscriptions: roll the Next Due forward a year at a time once it has passed
       const o = serialDate(x.due); let y = o.getUTCFullYear(), date = x.due;
       while (date < t0) { y++; date = Math.floor(Date.UTC(y, o.getUTCMonth(), o.getUTCDate()) / 864e5) + 25569; }
       const sym = { PHP: '₱', USD: 'US$', MYR: 'RM ', SGD: 'S$' }[x.ccy] || x.ccy + ' ';
-      due.push({ date, k: 'key', title: `${x.name} renewal`, sub: `Yearly subscription${x.via && x.via !== '—' ? ' · ' + x.via : ''}`, amt: x.amt ? sym + x.amt.toLocaleString('en-US', { maximumFractionDigits: x.amt % 1 ? 2 : 0 }) : '', win: 45, rem: 14, go: 'budget' });
+      const sb = date => ({ date, k: 'key', title: `${x.name} renewal`, sub: `Yearly subscription${x.via && x.via !== '—' ? ' · ' + x.via : ''}`, amt: x.amt ? sym + x.amt.toLocaleString('en-US', { maximumFractionDigits: x.amt % 1 ? 2 : 0 }) : '', win: 45, rem: 14, go: 'budget' });
+      years.map(v => ser(v, o.getUTCMonth(), o.getUTCDate())).filter(v => v >= x.due).forEach(v => keep(sb(v), ''));   // a later Next Due in the sheet means the earlier one was paid
+      const nx = sb(date); nx.key = remKey(`${nx.title}||${date}`); due.push(nx);
     });
     if (pr) feed.push({ date: pr['Pay Date'], k: 'pay', title: 'Sandisk pay', sub: String(pr['Pay Period'] || 'Payslip'), amt: rm(pr['Net Pay'], 2), inflow: true, go: 'sndk' });
   }
@@ -8714,7 +8774,8 @@ function homeEvents() {
     month = { spent: list.reduce((a, t) => a + t.myr, 0), avg: b.avgTotal, n: list.length, dayF: now.getDate() / days, day: now.getDate(), days, check: b.check };
   }
   due.sort((a, b) => a.date - b.date); feed.sort((a, b) => b.date - a.date);
-  return { due, feed, prog, month };
+  rem.sort((a, b) => a.date - b.date);
+  return { due, feed, prog, month, rem };
 }
 
 function homeAlerts(ev) {
@@ -8842,6 +8903,7 @@ const JMP_IC = {
   receipt: '<path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
   camera: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.3"/>',
   cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 16.5h.01M12 16.5h.01"/>',
+  umbrella: '<path d="M12 12v6.5a2 2 0 0 1-4 0M3.5 12a8.5 8.5 0 0 1 17 0zM12 3.5V2.5"/>',
   heart: '<path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/>',
   doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" transform="translate(-.5 0)"/><path d="M13.5 3.5V8h4M9.5 12h6M9.5 15.5h6"/>',
 };
@@ -8863,7 +8925,7 @@ function homeJump() {
         ['props', 'Cars', 'Vehicles and loan', 'car', { pp: 'car' }], ['props', 'All Properties', 'Overview', 'grid', { pp: 'overview' }]] },
     { name: 'Family', sub: 'Insurance, rewards & more', ic: 'people', head: ['ins'],
       hero: { img: 'living', t: 'Family First', s: 'Plan for a secure tomorrow.', go: ['photos'] },
-      rows: [['ins', 'Insurance', 'Policies and premiums', 'shield'], ['rwd', 'Rewards', 'Card points', 'gift'], ['sndk', 'Work', 'Pay and equity', 'receipt'],
+      rows: [['ins', 'Insurance', 'Policies and premiums', 'shield'], ['rwd', 'Rewards', 'Card points', 'gift'], ['sndk', 'Work', 'Pay and equity', 'receipt'], ['ret', 'Retirement', 'Plan and key dates', 'umbrella'],
         ['photos', 'Photos', 'All photos', 'camera'], ['files', 'Files', 'All documents', 'doc']] },
   ];
   [cards[0], cards[2]] = [cards[2], cards[0]];   // Family left, Money right
@@ -8879,12 +8941,12 @@ function homeJump() {
   return html ? `<section class="v3-jump" style="--vj-decor:url(${JMP_IMG.decor})"><div class="vj-top"><div class="vj-eyebrow">Explore</div><p>Quick access to what matters most.</p></div>${(pdAllowed('ins') || budgetAllowed()) ? homeReminders() : ''}<div class="vj-cards">${html}</div></section>` : '';
 }
 function homeReminders() {               // key dates inside their lead time: card anniversaries, renewals, expiring miles, family dates
-  const t0 = todaySerial(), list = homeEvents().due.filter(x => x.rem && x.date >= t0 && x.date - t0 <= x.rem).slice(0, 6);
-  if (!list.length) return '';
+  const t0 = todaySerial(), list = homeEvents().rem, undo = OWNER && REM.undo;
+  if (!list.length && !undo) return '';
   const mon = d => d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
-  return `<article class="vj-card vu-card vr-card"><div class="vj-head"><span class="vj-ic">${jic('cal', 1.7)}</span><span class="vj-ht"><b>Reminders</b><small>${list.length} date${list.length === 1 ? '' : 's'} to act on</small></span></div>
+  return `<article class="vj-card vu-card vr-card"><div class="vj-head"><span class="vj-ic">${jic('cal', 1.7)}</span><span class="vj-ht"><b>Reminders</b>${list.length ? `<small>${list.length} date${list.length === 1 ? '' : 's'} to act on</small>` : ''}</span>${undo ? `<button class="vr-undo" data-remundo="${undo}">Undo</button>` : ''}</div>
     <div class="vj-rows">${list.map(x => { const d = serialDate(x.date), k = x.date - t0;
-      return `<button class="vj-row vh-row" data-go="${x.go}"${x.pp ? ` data-pp="${x.pp}"` : ''}><span class="vh-d${k <= 7 ? ' soon' : ''}"><b>${d.getUTCDate()}</b><small>${mon(d)}</small></span><span><b>${esc(x.title)}</b><small><em>${esc(hIn(x.date))}</em>${x.sub ? ' · ' + esc(x.sub) : ''}</small></span><strong>${esc(x.amt || '')}</strong></button>`; }).join('')}</div></article>`;
+      return `<div class="vr-item"><button class="vj-row vh-row" data-go="${x.go}"${x.pp ? ` data-pp="${x.pp}"` : ''}><span class="vh-d${k < 0 ? ' late' : k <= 7 ? ' soon' : ''}"><b>${d.getUTCDate()}</b><small>${mon(d)}</small></span><span><b>${esc(x.title)}</b><small><em${k < 0 ? ' class="late"' : ''}>${esc(hIn(x.date))}</em>${x.sub ? ' · ' + esc(x.sub) : ''}</small></span><strong>${esc(x.amt || '')}</strong></button>${OWNER ? `<button class="vr-ok" data-remok="${x.key}" title="Mark done" aria-label="Mark done: ${esc(x.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 12.5 3.7 3.7 7.3-8"/></svg></button>` : ''}</div>`; }).join('')}</div></article>`;
 }
 function homeFiles() {
   if (!filesAllowed()) return '';
@@ -8928,7 +8990,7 @@ function renderHome() {
   const h = new Date().getHours(), name = ($('#whoName').textContent || '').trim();
   const ev = homeEvents(), t0 = todaySerial();
   const pdOK = pdAllowed('ins'), money = pdOK || budgetAllowed();
-  const allDue = ev.due.filter(x => x.date - t0 <= (x.win || 45)), due = allDue.slice(0, 8), feed = ev.feed.slice(0, 6);
+  const allDue = ev.due.filter(x => x.date - t0 <= (x.win || 45) && !(x.key && REM.done.has(x.key))), due = allDue.slice(0, 8), feed = ev.feed.slice(0, 6);
   const soon = ev.due.filter(x => x.date >= t0 && x.date - t0 <= 7).length, late = ev.due.filter(x => x.date < t0).length;
   const photos = homePhotos();                       // also fills H.otd / H.recent / H.coll
   const feat = (H.otd && H.otd[0]) ? { it: H.otd[0], list: H.otd, cap: 'On this day', sub: (n => `${H.otd[0].y} · ${n} year${n === 1 ? '' : 's'} ago`)(new Date().getFullYear() - H.otd[0].y) }
@@ -8981,7 +9043,7 @@ function renderHome() {
 
 async function loadHome(force = false) {
   renderHome();
-  const jobs = [];
+  const jobs = [loadRem(force)];
   if (pdAllowed('ins')) jobs.push(loadPD(force));
   if (budgetAllowed()) jobs.push(loadBudget(force));
   if (filesAllowed()) jobs.push(force ? refreshFiles(true) : loadFiles());
@@ -9005,6 +9067,9 @@ function bindHomeUI() {
     if (hf) { H.ftab = hf.dataset.hftab; return renderHome(); }
     const hs = e.target.closest('[data-hstrip]');
     if (hs) { H.strip = hs.dataset.hstrip; return renderHome(); }
+    const ro = e.target.closest('[data-remok]'), ru = e.target.closest('[data-remundo]');
+    if (ro) return remSet(ro.dataset.remok, true);
+    if (ru) return remSet(ru.dataset.remundo, false);
     const g = e.target.closest('[data-go]');
     if (g && !e.target.closest('.tile')) {
       if (g.dataset.go === 'props') { P.prop = g.dataset.pp || 'overview'; P.sched = 'next'; }   // open the property the row is about
@@ -9214,12 +9279,12 @@ async function main() {
           return location.reload();
         }
         const before = JSON.stringify([[...TAGS], KEPT.size]);
-        await Promise.all([loadReview(), loadTags()]);
+        await Promise.all([loadReview(), loadTags(), loadRem(true)]);
         saveBoot();
         if (had && before !== JSON.stringify([[...TAGS], KEPT.size])) { ITEMS = processCatalog(RAW); apply({ keepGrid: true }); }   // changes made elsewhere
       }
     } else {
-      await Promise.all([loadReview(), loadTags()]);
+      await Promise.all([loadReview(), loadTags(), loadRem(true)]);
       await showSavedCatalog();
     }
     if (!CATALOG_WHEN || Date.now() - CATALOG_WHEN >= REFRESH_AFTER) refresh(true);   // first read, or only what changed
